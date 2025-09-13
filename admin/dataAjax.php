@@ -1,0 +1,21 @@
+<?php
+session_start();
+if ((isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin') || !isset($_SESSION['u_type'])) {
+	header("location:../student/index.php");
+} else {
+	include("connection.php");
+	if (isset($_GET['examid'])) {
+		$examid = $_GET['examid'];
+		$qry1 = "SELECT * from exam_link where examid='$examid'";
+		//echo $qry1;
+		$res = $conn->query($qry1);
+		$count = $res->rowCount();
+		//$row=$rs->fetch_assoc();
+		//$rowcount = mysqli_num_rows($res);		
+		if ($count > 0) {
+			$row = $res->fetch(PDO::FETCH_ASSOC);
+			echo $row['description'];
+		}
+	}
+	//<Undefined variable: description in <b>C:\xampp\htdocs\CODERUSH\admin\viewMapStudents.php</b> on line <b>77</b><br />
+}

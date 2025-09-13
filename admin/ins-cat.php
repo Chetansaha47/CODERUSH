@@ -1,0 +1,16 @@
+<?php
+session_start();
+if ((isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin') || !isset($_SESSION['u_type'])) {
+    header("location:../student/index.php");
+} else {
+    include("db.php");
+    $n = $_POST['cname'];
+    $d = $_POST['cdes'];
+    $t = $_POST['ctime'];
+    $buf = $_FILES['catimg']['tmp_name'];
+    $fm = time() . $_FILES['catimg']['name'];
+    move_uploaded_file($buf, "upload/" . $fm);
+    $ins = "INSERT INTO category SET cname='$n',cdescription='$d', ctime='$t',catimg='$fm'";
+    $con->query($ins);
+    header("location:addc.php");
+}

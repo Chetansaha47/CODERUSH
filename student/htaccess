@@ -1,0 +1,5 @@
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
+#RewriteRule ^question_each/(.*)$ question_each.php?Qno=$1 [NC,L,QSA]
+

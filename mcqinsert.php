@@ -1,0 +1,77 @@
+<?php
+include("connection.php");
+session_start();
+
+if (isset($_REQUEST['Q_id']) && isset($_SESSION['user_type']) && ($_SESSION['user_type'] == 'teacher' or $_SESSION['user_type'] == 'admin')) {
+  $Q_ID = trim($_REQUEST['Q_id']);
+  $C_ID = trim(preg_replace('/\s\s+/', '', $_REQUEST['CQ_id']));
+  $U_ID = trim($_SESSION['email']);
+  $Question = trim($_REQUEST['question']);
+
+
+  $CODE = $_REQUEST['code'];
+  $ANS1 = trim($_REQUEST['ans1']);
+  $ANS2 = trim($_REQUEST['ans2']);
+  $ANS3 = trim($_REQUEST['ans3']);
+  $ANS4 = trim($_REQUEST['ans4']);
+  $CORRECT = trim($_REQUEST['correct']);
+  $D_Level = trim($_REQUEST['level']);
+  $v_lock = 'v';
+  $put_date = date("d/m/Y");
+  $nameF = "";
+  if (isset($_FILES['image']) && $_FILES['image']['error'] === 0) {
+    $uploadDir = "/opt/lampp/htdocs/CODERUSH/";
+
+    if (!is_dir($uploadDir)) {
+      mkdir($uploadDir, 0777, true);
+    }
+
+    $originalName = preg_replace("/[^a-zA-Z0-9\._-]/", "_", $_FILES['image']['name']);
+
+    $nameF = "uploads_mcq/" . $_SESSION['user_id'] . "_" . time() . "_" . $originalName;
+
+    $fileName = "$uploadDir$nameF";
+
+    move_uploaded_file($_FILES['image']['tmp_name'], $fileName);
+  }
+
+  $put_time = new DateTime('now', new DateTimeZone('Asia/Kolkata'));
+  $put_time = $put_time->format("H:i:s A");
+  $_SESSION['CODE'] = $CODE;
+
+  $STH = $conn->prepare("select c_id from tab_category where c_name='$C_ID' and v_type='v'");
+  $exe = $STH->execute();
+  $result = $STH->fetch(PDO::FETCH_ASSOC);
+  if ($result) {
+    $c_id = $result['c_id'];
+  } else {
+    $Message = "Category is not selected....";
+  }
+  $STH = $conn->prepare("select user_id from tab_userprof where email='$U_ID' and user_type!='student' and v_lock='v'");
+  $exe = $STH->execute();
+  if ($result = $STH->fetch(PDO::FETCH_ASSOC)) {
+    if (!empty($result['user_id'])) {
+      $U_ID = $result['user_id'];
+    }
+  }
+
+  $sql = "select * from tab_mcq where Question='$Question' and C_ID='$C_ID' and CORRECT= trim('$CORRECT') and v_lock='v' ";
+  $data = $conn->query($sql)->fetchAll(PDO::FETCH_BOTH);
+  if ($data) {
+    echo -2;
+    die;
+  } else {
+    $sql = "INSERT INTO tab_mcq (Q_ID,	C_ID,	U_ID, D_Level,	Question,	code, ANS1,	ANS2,	ANS3,	ANS4,	CORRECT,	v_lock,	put_date,	put_time, img) VALUES($Q_ID,$c_id,$U_ID ,'$D_Level', '$Question','$CODE',	'$ANS1',	'$ANS2',	'$ANS3',	'$ANS4',	'$CORRECT',	'$v_lock',	'$put_date',	'$put_time', '$nameF')";
+    // echo $sql; die;
+    if ($conn->query($sql)) {
+      echo 1;
+      die;
+    }
+    echo -1;
+    die;
+  }
+
+} else {
+  echo "You are not allowed to access this file.";
+  die;
+}

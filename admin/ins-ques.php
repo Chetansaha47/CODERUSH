@@ -1,0 +1,20 @@
+<?php
+session_start();
+if ((isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin') || !isset($_SESSION['u_type'])) {
+    header("location:../student/index.php");
+} else {
+    include("db.php");
+    $c = $_POST['question'];
+    $p = $_POST['aques'];
+    $buf = $_FILES['aphoto']['tmp_name'];
+    $fm = time() . $_FILES['aphoto']['name'];
+    move_uploaded_file($buf, "upload/" . $fm);
+    $pp = $_POST['opt1'];
+    $d = $_POST['opt2'];
+    $e = $_POST['opt3'];
+    $f = $_POST['opt4'];
+    $g = $_POST['Ans'];
+    $ins = "INSERT INTO question SET category='$c',qname='$p',aphoto='$fm', op1='$pp',op2='$d',op3='$e',op4='$f',answer='$g'";
+    $con->query($ins);
+    header("location:addquestion.php");
+}
