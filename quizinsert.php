@@ -472,7 +472,7 @@ $email = $_SESSION['email'];
     });
   });
 
-  const table = new DataTable("#quiz-insert-view", {const table = new DataTable("#quiz-insert-view", {
+  const table = new DataTable("#quiz-insert-view", {
     dom: 'Bfrtip',
     buttons: [
       {
@@ -482,6 +482,7 @@ $email = $_SESSION['email'];
       }
     ]
   });
+
   document.getElementById("photo").addEventListener("change", function (event) {
     const [file] = event.target.files;
     if (file) {
@@ -514,15 +515,6 @@ $email = $_SESSION['email'];
       modal.style.display = "none";
     }
   }
-    dom: 'Bfrtip',
-    buttons: [
-      {
-        extend: 'pdfHtml5',
-        title: 'My Table Export',
-        text: 'Download PDF'
-      }
-    ]
-  });
   document.getElementById("photo").addEventListener("change", function (event) {
     const [file] = event.target.files;
     if (file) {
