@@ -9,7 +9,7 @@ if( !isset($_SESSION['u_type']) ) {
 } else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "teacher") {
   header("location:" . $_SESSION['base_url'] . "container.php");
 } else {
-  include('dashboard.php');
+  include 'dashboard.php';
   //$username = $_SESSION['role'];
 ?>
   <title>Admin Dashboard</title>
@@ -31,5 +31,5 @@ if( !isset($_SESSION['u_type']) ) {
   </div>
 
 
-<?php include("footer.php");
+<?php include "footer.php";
 } ?>
