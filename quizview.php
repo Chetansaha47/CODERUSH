@@ -110,6 +110,7 @@ $email = $_SESSION['email'];
                   <thead>
                     <tr>
                       <th>Q ID</th>
+                      <th>MCQ-Category</th>
                       <th>Level</th>
                       <th>Question</th>
                       <th>Code</th>
@@ -125,25 +126,29 @@ $email = $_SESSION['email'];
                   <tbody>
                     <?php
                     include("connection.php");
-                    // $sql="SELECT * FROM tab_mcq where v_lock='v'";
                     $sql = "SELECT * FROM tab_mcq where U_ID=(SELECT user_id FROM `tab_userprof` where email='$email' and v_lock='v' and user_type!='student') and v_lock='v'";
-                    //$index = mysqli_query($conn,$sql);
-                    //echo $sql;
-                    //$index=$conn->prepare($sql);
-                    //$exe=$index->execute();
-                    //if($exe > 0)
-                    //{
                     $slash = array("\\");
 
                     $data = $conn->query($sql)->fetchAll(PDO::FETCH_BOTH);
                     if ($data > 0) {
-                      //while ($row = $index->fetchAll(PDO::FETCH_ASSOC)) {
                       $i = 0;
                       foreach ($data as $row) {
                         $i++;
                         ?>
                         <tr>
                           <td><?php echo $row['Q_ID']; ?></td>
+                          <td>
+                            <?php
+                              $sql = "SELECT * FROM `tab_category` WHERE `C_ID` = " . $row['C_ID'] . ";";
+                              $data = $conn->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+                              $cat = "";
+                              if (!empty($data) && isset($data[0]['C_NAME'])) {
+                                echo $data[0]['C_NAME'];
+                              } else {
+                                echo '-?-';
+                              }
+                            ?>
+                          </td>
                           <td><?php echo $row['D_Level']; ?></td>
                           <td><?php echo $row['Question']; ?></td>
                           <td><?php echo $row['code']; ?></td>

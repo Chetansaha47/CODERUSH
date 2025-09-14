@@ -242,8 +242,6 @@ $email = $_SESSION['email'];
                   <input type="text" class="form-control" name="correct" id="QC_Ans" placeholder="Enter corect answer">
                 </div>
                 <input type="button" class="btn btn-success" id="savedata" value="Save Record">
-                <!-- <button type="submit" class="btn btn-success mr-2"  id="submitFormData"  onclick="SubmitFormData();" name="insert" value="submit">Submit</button>
-                         <button type="button" id="submitFormData"  onClick="SubmitFormData();" class="btn btn-success">Save Record</button>-->
                 <button type="button" class="btn btn-danger" name="reset" id="resetdata">Cancel</button>
 
               </form>
@@ -271,6 +269,7 @@ $email = $_SESSION['email'];
                   <thead>
                     <tr>
                       <th>Q ID</th>
+                      <th>MCQ-Category</th>
                       <th>Level</th>
                       <th>Question</th>
                       <th>Code</th>
@@ -288,21 +287,28 @@ $email = $_SESSION['email'];
                     <?php
                     include("connection.php");
                     $sql = "SELECT * FROM tab_mcq where U_ID=(SELECT user_id FROM `tab_userprof` where email='$email' and v_lock='v' and user_type!='student') and v_lock='v'";
-                    //$index = mysqli_query($conn,$sql);
-                    //echo $sql;
-                    //$index=$conn->prepare($sql);
-                    //$exe=$index->execute();
-                    //if($exe > 0)
-                    //{
+
                     $data = $conn->query($sql)->fetchAll(PDO::FETCH_BOTH);
                     if ($data > 0) {
                       $i = 0;
-                      //while ($row = $index->fetchAll(PDO::FETCH_ASSOC)) {
-                      foreach ($data as $row) { 
+
+                      foreach ($data as $row) {
                         $i++;
                         ?>
                         <tr>
                           <td><?php echo $row['Q_ID']; ?></td>
+                          <td>
+                            <?php
+                              $sql = "SELECT * FROM `tab_category` WHERE `C_ID` = " . $row['C_ID'] . ";";
+                              $data = $conn->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+                              $cat = "";
+                              if (!empty($data) && isset($data[0]['C_NAME'])) {
+                                echo $data[0]['C_NAME'];
+                              } else {
+                                echo '-?-';
+                              }
+                            ?>
+                          </td>
                           <td><?php echo $row['D_Level']; ?></td>
                           <td><?php echo $row['Question']; ?></td>
                           <td><?php echo $row['code']; ?></td>
@@ -355,11 +361,8 @@ $email = $_SESSION['email'];
         return false;
       }
       else {
-        //var dlevel=dlevel_check;
-        //alert (dlevel_check);
         var qid = $("#Q_id").val();
         var cname = $("#CQ_id").val();
-        //var c_name=$("#cname").id();
         var ques = $("#question").val();
         var code = $("#Q_Code").val();
         var ans1 = $("#QA1").val();
@@ -368,7 +371,6 @@ $email = $_SESSION['email'];
         var ans4 = $("#QA4").val();
         var correct = $("#QC_Ans").val();
         var uid = $("#u_id").val();
-        //var formData = $('#myForm').serialize();
         ans1 = addslashes(ans1);
         ans2 = addslashes(ans2);
         ans3 = addslashes(ans3);

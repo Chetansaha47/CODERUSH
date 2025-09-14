@@ -70,7 +70,7 @@ if (isset($_SESSION['user_type']) && ($_SESSION['user_type'] == 'teacher' || $_S
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
 
-  
+
 
   <div class="container-scroller">
     <!-- partial:partials/_navbar.html -->

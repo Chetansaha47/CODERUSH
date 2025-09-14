@@ -2,7 +2,7 @@
 session_start();
 include("connection.php");
 $mail = $_REQUEST['mail'];
-$pass = $_REQUEST['pass'];
+$pass = md5(base64_encode($_REQUEST['pass']));
 
 $sql = "SELECT * FROM `tab_userprof` WHERE email=:mail and pass=:pass and user_type='admin' and v_lock='v'";
 $data = $conn->prepare($sql);
