@@ -15,7 +15,7 @@ if((isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin') || !isset($_SE
 /** @noinspection PhpStrFunctionsInspection */
 /** @noinspection AccessModifierPresentedInspection */
 
-namespace Shuchkin;
+// namespace Shuchkin;
 
 /**
  * Class SimpleXLSXGen

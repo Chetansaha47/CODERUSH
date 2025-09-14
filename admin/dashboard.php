@@ -2,22 +2,23 @@
 
 // session_start(['cookie_lifetime'=>10]);
 //echo $_SESSION['photo'];
-if ((isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin') || !isset($_SESSION['u_type'])) {
-  header("location:" . $_SESSION['base_url'] . "student/index.php");
+if( !isset($_SESSION['u_type']) ) {
+    header('http://localhost/student/index.php');
+} else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "student") {
+  header("location:" . $_SESSION['base_url'] . "student/container.php");
+} else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "teacher") {
+  header("location:" . $_SESSION['base_url'] . "container.php");
 } else {
   if (isset($_SESSION['email'])) {
     $sess = $_SESSION['email'];
 
-    if ($_SESSION['photo'] != null) {
-      $image = "profile-images\\" . $_SESSION['photo'];
-    } else {
-      $image = "images\Default_Profile_Image.jpg";
-    }
+    $image = ($_SESSION['photo'] != null) ? "profile-images\\" . $_SESSION['photo'] : "images\Default_Profile_Image.jpg";
     //$image ="images\\".$_SESSION['photo'];
     //echo "<script>alert($sess);</script>";
-?>
+    ?>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
 
     <!-- Required meta tags -->
@@ -25,8 +26,10 @@ if ((isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin') || !isset($_S
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+      integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
     <!-- plugins:css -->
     <link rel="stylesheet" href="assets/vendors/iconfonts/mdi/css/materialdesignicons.min.css">
     <link rel="stylesheet" href="assets/vendors/iconfonts/ionicons/dist/css/ionicons.css">
@@ -43,8 +46,10 @@ if ((isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin') || !isset($_S
     <link rel="stylesheet" href="assets/css/demo_1/style.css">
     <!-- End Layout styles -->
     <link rel="shortcut icon" href="assets/images/favicon.ico" />
-    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
+      integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct" crossorigin="anonymous"></script>
 
     <!-- Data Table By Smarak using Jquery -->
 
@@ -54,7 +59,9 @@ if ((isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin') || !isset($_S
     <!-- End Data table -->
 
     <!-- Sweet Alert CDN By Smarak -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js" integrity="sha512-AA1Bzp5Q0K1KanKKmvN/4d3IRKVlv9PYgwFPvm32nPO6QS8yH1HO7LbgB1pgiOxPtfeg5zEn2ba64MUcqJx6CA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"
+      integrity="sha512-AA1Bzp5Q0K1KanKKmvN/4d3IRKVlv9PYgwFPvm32nPO6QS8yH1HO7LbgB1pgiOxPtfeg5zEn2ba64MUcqJx6CA=="
+      crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <!-- End Sweet Alert -->
 
     <!-- Smarak JS Start -->
@@ -74,7 +81,8 @@ if ((isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin') || !isset($_S
           <ul class="navbar-nav">
             <li class="nav-item font-weight-semibold d-none d-lg-block">Help : +91 9433555690</li>
             <li class="nav-item dropdown language-dropdown">
-              <a class="nav-link dropdown-toggle px-2 d-flex align-items-center" id="LanguageDropdown" href="#" data-toggle="dropdown" aria-expanded="false">
+              <a class="nav-link dropdown-toggle px-2 d-flex align-items-center" id="LanguageDropdown" href="#"
+                data-toggle="dropdown" aria-expanded="false">
                 <div class="d-inline-flex mr-0 mr-md-3">
                   <div class="flag-icon-holder">
                     <i class="flag-icon flag-icon-in"></i>
@@ -113,11 +121,13 @@ if ((isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin') || !isset($_S
           </form>
           <ul class="navbar-nav ml-auto">
             <li class="nav-item dropdown">
-              <a class="nav-link count-indicator" id="messageDropdown" href="#" data-toggle="dropdown" aria-expanded="false">
+              <a class="nav-link count-indicator" id="messageDropdown" href="#" data-toggle="dropdown"
+                aria-expanded="false">
                 <i class="mdi mdi-bell-outline"></i>
                 <span class="count">0</span>
               </a>
-              <div class="dropdown-menu dropdown-menu-right navbar-dropdown preview-list pb-0" aria-labelledby="messageDropdown">
+              <div class="dropdown-menu dropdown-menu-right navbar-dropdown preview-list pb-0"
+                aria-labelledby="messageDropdown">
                 <a class="dropdown-item py-3">
                   <p class="mb-0 font-weight-medium float-left">You have 0 unread mails </p>
                   <span class="badge badge-pill badge-primary float-right">View all</span>
@@ -157,7 +167,8 @@ if ((isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin') || !isset($_S
                 <i class="mdi mdi-email-outline"></i>
                 <span class="count bg-success">0</span>
               </a>
-              <div class="dropdown-menu dropdown-menu-right navbar-dropdown preview-list pb-0" aria-labelledby="notificationDropdown">
+              <div class="dropdown-menu dropdown-menu-right navbar-dropdown preview-list pb-0"
+                aria-labelledby="notificationDropdown">
                 <a class="dropdown-item py-3 border-bottom">
                   <p class="mb-0 font-weight-medium float-left">You have 0 new notifications </p>
                   <span class="badge badge-pill badge-primary float-right">View all</span>
@@ -196,11 +207,12 @@ if ((isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin') || !isset($_S
                 <img class="img-xs rounded-circle" src=<?php echo $image ?> alt="Profile image"> </a>
               <div class="dropdown-menu dropdown-menu-right navbar-dropdown" aria-labelledby="UserDropdown">
                 <div class="dropdown-header text-center">
-                  <img class="img-md rounded-circle" src=<?php echo  $image ?> alt="Profile image">
+                  <img class="img-md rounded-circle" src=<?php echo $image ?> alt="Profile image">
                   <p class="mb-1 mt-3 font-weight-semibold"><?php echo $_SESSION['client'] ?></p>
                   <p class="font-weight-light text-muted mb-0"><?php echo $_SESSION['email'] ?></p>
                 </div>
-                <a class="dropdown-item">My Profile <span class="badge badge-pill badge-danger">0</span><i class="dropdown-item-icon ti-dashboard"></i></a>
+                <a class="dropdown-item">My Profile <span class="badge badge-pill badge-danger">0</span><i
+                    class="dropdown-item-icon ti-dashboard"></i></a>
                 <a class="dropdown-item">Messages<i class="dropdown-item-icon ti-comment-alt"></i></a>
                 <a class="dropdown-item">Activity<i class="dropdown-item-icon ti-location-arrow"></i></a>
                 <a class="dropdown-item">FAQ<i class="dropdown-item-icon ti-help-alt"></i></a>
@@ -208,7 +220,8 @@ if ((isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin') || !isset($_S
               </div>
             </li>
           </ul>
-          <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
+          <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button"
+            data-toggle="offcanvas">
             <span class="mdi mdi-menu"></span>
           </button>
         </div>
@@ -220,7 +233,7 @@ if ((isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin') || !isset($_S
             <li class="nav-item nav-profile">
               <a href="#" class="nav-link">
                 <div class="profile-image">
-                  <img class="img-xs rounded-circle" src=<?php echo  $image;  ?> alt="profile image">
+                  <img class="img-xs rounded-circle" src=<?php echo $image; ?> alt="profile image">
                   <div class="dot-indicator bg-success"></div>
                 </div>
                 <div class="text-wrapper">
@@ -259,7 +272,8 @@ if ((isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin') || !isset($_S
             </li>
 
             <li class="nav-item">
-              <a class="nav-link" data-toggle="collapse" href="#ui-createtest" aria-expanded="false" aria-controls="ui-test">
+              <a class="nav-link" data-toggle="collapse" href="#ui-createtest" aria-expanded="false"
+                aria-controls="ui-test">
                 <i class="menu-icon typcn typcn-coffee"></i>
                 <span class="menu-title">Test Setup</span>
                 <i class="menu-arrow"></i>
@@ -390,35 +404,28 @@ if ((isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin') || !isset($_S
             <li class="nav-item">
               <a class="nav-link" data-toggle="collapse" href="#auth" aria-expanded="false" aria-controls="auth">
                 <i class="menu-icon typcn typcn-document-add"></i>
-                <span class="menu-title">User Pages</span>
+                <span class="menu-title">User Management</span>
                 <i class="menu-arrow"></i>
               </a>
               <div class="collapse" id="auth">
                 <ul class="nav flex-column sub-menu">
                   <li class="nav-item">
-                    <a class="nav-link" href="blank-page.php"> Blank Page </a>
+                    <a class="nav-link" href="stu_details.php"> Student Management </a>
                   </li>
                   <li class="nav-item">
-                    <a class="nav-link" href="stu_details.php"> Student Management </a>
+                    <a class="nav-link" href="teachers_approval.php"> Teacher Approval </a>
                   </li>
                   <li class="nav-item">
                     <a class="nav-link" href="tec_details.php"> Teacher Management </a>
                   </li>
-                  <li class="nav-item">
-                    <a class="nav-link" href="error-404.php"> 404 </a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link" href="error-500.php"> 500 </a>
-                  </li>
                 </ul>
-
               </div>
             </li>
             <li class="nav-item">
               <p class="nav-link" data-toggle="collapse" href="#auth0" aria-expanded="false" aria-controls="auth0">
                 <i class="menu-icon typcn typcn-document-add"></i>
                 <span class="menu-title">Today is : <?php echo date("d/m/Y");
-                                                    $_SESSION['date'] = date("d/m/Y") ?></span>
+                $_SESSION['date'] = date("d/m/Y") ?></span>
                 <i class="menu-arrow"></i>
               </p>
             </li>
@@ -451,5 +458,5 @@ if ((isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin') || !isset($_S
             </li>
           </ul>
         </nav>
-    <?php }
+      <?php }
 } ?>

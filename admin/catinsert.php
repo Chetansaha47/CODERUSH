@@ -2,8 +2,12 @@
 session_start();
 //echo $_SESSION['user_id'];
 //echo "<script>alert($_SESSION[user_id])</script>";
-if ((isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin') || !isset($_SESSION['u_type'])) {
-  header("location:" . $_SESSION['base_url'] . "student/index.php");
+if( !isset($_SESSION['u_type']) ) {
+    header('http://localhost/student/index.php');
+} else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "student") {
+  header("location:" . $_SESSION['base_url'] . "student/container.php");
+} else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "teacher") {
+  header("location:" . $_SESSION['base_url'] . "container.php");
 } else {
   include("dashboard.php");
 ?>

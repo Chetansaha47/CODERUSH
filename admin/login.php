@@ -1,5 +1,9 @@
-<?php if ((isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin') || !isset($_SESSION['u_type'])) {
-  header("location:../student/index.php");
+<?php if( !isset($_SESSION['u_type']) ) {
+    header('http://localhost/student/index.php');
+} else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "student") {
+  header("location:" . $_SESSION['base_url'] . "student/container.php");
+} else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "teacher") {
+  header("location:" . $_SESSION['base_url'] . "container.php");
 } else { ?>
 
   <!DOCTYPE html>
