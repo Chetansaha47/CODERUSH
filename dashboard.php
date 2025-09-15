@@ -32,22 +32,22 @@ if (isset($_SESSION['user_type']) && ($_SESSION['user_type'] == 'teacher' || $_S
     crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- plugins:css -->
-  <link rel="stylesheet" href="assets/vendors/iconfonts/mdi/css/materialdesignicons.min.css">
-  <link rel="stylesheet" href="assets/vendors/iconfonts/ionicons/dist/css/ionicons.css">
-  <link rel="stylesheet" href="assets/vendors/iconfonts/flag-icon-css/css/flag-icon.min.css">
-  <link rel="stylesheet" href="assets/vendors/css/vendor.bundle.base.css">
-  <link rel="stylesheet" href="assets/vendors/css/vendor.bundle.addons.css">
-  <script src="assets/js/shared/jquery.cookie.js"></script>
+  <link rel="stylesheet" href="<?= $_SESSION['base_url']; ?>assets/vendors/iconfonts/mdi/css/materialdesignicons.min.css">
+  <link rel="stylesheet" href="<?= $_SESSION['base_url']; ?>assets/vendors/iconfonts/ionicons/dist/css/ionicons.css">
+  <link rel="stylesheet" href="<?= $_SESSION['base_url']; ?>assets/vendors/iconfonts/flag-icon-css/css/flag-icon.min.css">
+  <link rel="stylesheet" href="<?= $_SESSION['base_url']; ?>assets/vendors/css/vendor.bundle.base.css">
+  <link rel="stylesheet" href="<?= $_SESSION['base_url']; ?>assets/vendors/css/vendor.bundle.addons.css">
+  <script src="<?= $_SESSION['base_url']; ?>assets/js/shared/jquery.cookie.js"></script>
   <!-- endinject -->
   <!-- plugin css for this page -->
   <!-- End plugin css for this page -->
   <!-- inject:css -->
-  <link rel="stylesheet" href="assets/css/shared/style.css">
+  <link rel="stylesheet" href="<?= $_SESSION['base_url']; ?>assets/css/shared/style.css">
   <!-- endinject -->
   <!-- Layout styles -->
-  <link rel="stylesheet" href="assets/css/demo_1/style.css">
+  <link rel="stylesheet" href="<?= $_SESSION['base_url']; ?>assets/css/demo_1/style.css">
   <!-- End Layout styles -->
-  <link rel="shortcut icon" href="assets/images/favicon.ico" />
+  <link rel="shortcut icon" href="<?= $_SESSION['base_url']; ?>assets/images/favicon.ico" />
   <!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 <link rel="stylesheet" href="https://cdn.datatables.net/2.3.4/css/dataTables.dataTables.min.css">
 <script src="https://cdn.datatables.net/2.3.4/js/dataTables.min.js"></script> -->
@@ -385,7 +385,7 @@ if (isset($_SESSION['user_type']) && ($_SESSION['user_type'] == 'teacher' || $_S
   exit();
   //echo $_SESSION['user_id'];
 } else {
-  header("location:http://localhost/CODERUSH/login.php");
+  header("location:http://localhost/CODERUSH/student/index.php");
   exit();
 }
 ?>

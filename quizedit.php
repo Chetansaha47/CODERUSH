@@ -7,7 +7,7 @@ if (isset($_SESSION['user_type']) && ($_SESSION['user_type'] == 'teacher' || $_S
   header("location:http://localhost/CODERUSH/student/container.php");
   exit();
 } else {
-  header("location:http://localhost/CODERUSH/login.php");
+  header("location:http://localhost/CODERUSH/student/index.php");
   exit();
 }
 if (session_status() == PHP_SESSION_NONE) {

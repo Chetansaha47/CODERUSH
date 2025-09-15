@@ -31,21 +31,21 @@ if (!isset($_SESSION['u_type'])) {
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
           integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
         <!-- plugins:css -->
-        <link rel="stylesheet" href="assets/vendors/iconfonts/mdi/css/materialdesignicons.min.css">
-        <link rel="stylesheet" href="assets/vendors/iconfonts/ionicons/dist/css/ionicons.css">
-        <link rel="stylesheet" href="assets/vendors/iconfonts/flag-icon-css/css/flag-icon.min.css">
-        <link rel="stylesheet" href="assets/vendors/css/vendor.bundle.base.css">
-        <link rel="stylesheet" href="assets/vendors/css/vendor.bundle.addons.css">
+        <link rel="stylesheet" href="<?= $_SESSION['base_url']; ?>assets/vendors/iconfonts/mdi/css/materialdesignicons.min.css">
+        <link rel="stylesheet" href="<?= $_SESSION['base_url']; ?>assets/vendors/iconfonts/ionicons/dist/css/ionicons.css">
+        <link rel="stylesheet" href="<?= $_SESSION['base_url']; ?>assets/vendors/iconfonts/flag-icon-css/css/flag-icon.min.css">
+        <link rel="stylesheet" href="<?= $_SESSION['base_url']; ?>assets/vendors/css/vendor.bundle.base.css">
+        <link rel="stylesheet" href="<?= $_SESSION['base_url']; ?>assets/vendors/css/vendor.bundle.addons.css">
         <!-- endinject -->
         <!-- plugin css for this page -->
         <!-- End plugin css for this page -->
         <!-- inject:css -->
-        <link rel="stylesheet" href="assets/css/shared/style.css">
+        <link rel="stylesheet" href="<?= $_SESSION['base_url']; ?>assets/css/shared/style.css">
         <!-- endinject -->
         <!-- Layout styles -->
-        <link rel="stylesheet" href="assets/css/demo_1/style.css">
+        <link rel="stylesheet" href="<?= $_SESSION['base_url']; ?>assets/css/demo_1/style.css">
         <!-- End Layout styles -->
-        <link rel="shortcut icon" href="assets/images/favicon.ico" />
+        <link rel="shortcut icon" href="<?= $_SESSION['base_url']; ?>assets/images/favicon.ico" />
         <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
           integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"
@@ -66,7 +66,6 @@ if (!isset($_SESSION['u_type'])) {
 
         <!-- Smarak JS Start -->
         <script src="./JS/admin.js"></script>
-        <script src="../main.js"></script>
         <!-- Smarak JS End -->
 
         <div class="container-scroller">
@@ -228,9 +227,9 @@ if (!isset($_SESSION['u_type'])) {
       </nav> -->
           <nav class="navbar default-layout col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
             <div class="text-center navbar-brand-wrapper d-flex align-items-top justify-content-center">
-              <a class="navbar-brand brand-logo" href="index.html">
+              <a class="navbar-brand brand-logo" href="container.php">
                 <img class="rounded-circle" src="<?= $_SESSION['base_url']; ?>assets/images/ca-dept-fiem.svg" alt="logo" height="110%" width="110%"> </a>
-              <a class="navbar-brand brand-logo-mini" href="index.html">
+              <a class="navbar-brand brand-logo-mini" href="container.php">
                 <img src="assets/images/logo-mini.svg" alt="logo"> </a>
             </div>
             <div class="navbar-menu-wrapper d-flex align-items-center">

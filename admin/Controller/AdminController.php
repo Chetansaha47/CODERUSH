@@ -1,10 +1,12 @@
 <?php
-// session_start();
+session_start();
 
 class AdminController
 {
 
-    public function __construct() {}
+    public function __construct()
+    {
+    }
 
     public function insertTestType($data, PDO $conn)
     {
@@ -63,5 +65,199 @@ class AdminController
         $res = $query->fetch(PDO::FETCH_ASSOC);
 
         return $res['C_NAME'];
+    }
+
+    public function admin_teacher_action($data, PDO $conn)
+    {
+        $type = $data['type'] ?? '';
+        $req_id = $data['req_id'] ?? '';
+
+        if($type == '' || $req_id == ''){
+            return '-3';
+        } else if($type == 1){
+            try {
+
+                $sql = "SELECT * FROM teacher_profile_req WHERE req_id=$req_id and v_lock='t';";
+
+                $query = $conn->prepare($sql);
+
+                $query->execute();
+
+                $res = $query->fetch(PDO::FETCH_ASSOC);
+
+                if (!empty($res)) {
+
+                    $mail = $res['email'];
+
+                    $qry1 = "SELECT * FROM tab_userprof WHERE email='$mail';";
+
+                    $rs = $conn->query($qry1)->fetchAll(PDO::FETCH_BOTH);
+                    $count = count($rs);
+
+                    $qry2 = "SELECT * FROM `user_login` WHERE uname='$mail';";
+
+                    $rs2 = $conn->query($qry2)->fetchAll(PDO::FETCH_BOTH);
+
+                    $count2 = count($rs2);
+
+                    if ($count > 0 || $count2 > 0) {
+                        return -5;
+                    } else {
+                        $STH = $conn->prepare("SELECT count(*)+1 as 'ID' FROM tab_userprof;");
+
+                        if ($STH->execute()) {
+                            $result = $STH->fetch(PDO::FETCH_ASSOC);
+
+                            if (!empty($result['ID'])) {
+                                $_SESSION['S_id'] = $result['ID'];
+                            }
+                            $S_ID = $_SESSION['S_id'];
+                        }
+                        // echo 'ID- '.$S_ID;
+                        $S_ID = $_SESSION['S_id'];
+
+                        $res1 = ['user_id' => $S_ID, 'name' => $res['name'], 'dept' => $res['dept'], 'admission_year' => $res['admission_year'], 'classroll' => $res['classroll'], 'uniroll' => $res['uniroll'], 'email' => $res['email'], 'pass' => $res['pass'], 'user_type' => 'teacher', 'v_lock' => 'v', 'o_pass' => $res['o_pass']]; // tab_userprof data array
+
+                        $res2 = ['id' => $S_ID, 'uname' => $mail, 'upass' => $res['pass'], 'user_type' => 'teacher', 'v_lock' => 'v']; // user_login data array
+
+                        $sql = "INSERT INTO tab_userprof (user_id,	name,	dept,	admission_year,	classroll,	uniroll,	email,	pass,	user_type,	v_lock,	o_pass) VALUES(:user_id,	:name,	:dept,	:admission_year, :classroll,	:uniroll,	:email,	:pass,	:user_type,	:v_lock,	:o_pass)";
+
+                        $query = $conn->prepare($sql);
+
+                        if ($query->execute($res1)) {
+                            $sql = "INSERT INTO user_login (id,	uname,	upass,	user_type,	v_lock) VALUES(:id,	:uname,	:upass,	:user_type,	:v_lock)";
+
+                            $query = $conn->prepare($sql);
+
+                            $ul_lid = $conn->lastInsertId();
+
+                            if ($query->execute($res2)) {
+                                $sql = "UPDATE teacher_profile_req SET v_lock='a' WHERE req_id=:req_id";
+                                $query = $conn->prepare($sql);
+                                $query->bindParam(":req_id", $req_id, PDO::PARAM_INT);
+                                if ($query->execute()) {
+
+                                    // $sql = "SELECT * FROM tab_userprof WHERE user_id=:user_id;";
+                                    // $query = $conn->prepare($sql);
+                                    // $query->bindParam("", $req_id, PDO::    PARAM_INT);
+                                    // if($query->execute()){
+
+                                        // Email sending code commented for troubleshooting
+                                        // foreach ($query->fetchAll(PDO::FETCH_BOTH) as $row) {
+                                        //     $to = $row['email'];
+                                        //     $subject = "Teacher Profile Approved - CODERUSH";
+
+                                        //     $message = "<html>
+                                        //     <head>
+                                        //     <title>Teacher Profile Approved - CODERUSH</title>
+                                        //     </head>
+                                        //     <body>
+                                        //     <p>Dear " . $row['name'] . ",</p>
+                                        //     <p>Your teacher profile has been approved. You can now log in to the CODERUSH platform using the following credentials:</p>
+                                        //     <table>
+                                        //     <tr>
+                                        //     <th>Email</th><td>" . $row['email'] . "</td>
+                                        //     </tr>
+                                        //     <tr>
+                                        //     <th>Password</th><td>" . $row['o_pass'] . "</td>
+                                        //     </tr>
+                                        //     </table>
+                                        //     <p>Please change your password after your first login for security purposes.</p>
+                                        //     <p>Best regards,<br>CODERUSH Team</p>
+                                        //     </body>
+                                        //     </html>";
+
+                                        //     // Always set content-type when sending HTML email
+                                        //     $headers = "MIME-Version: 1.0\r\n";
+                                        //     $headers .= "Content-type:text/html;charset=UTF-8\r\n";
+
+                                        //     // More headers
+                                        //     $headers .= "From: CODERUSH<smarak.haldar.official@gmail.com>\r\n";
+
+                                        //     if (mail($to, $subject, $message, $headers)) {
+                                        //         return 1;
+                                        //     } else {
+                                        //         return -2;
+                                        //     }
+
+                                        // } 
+
+
+                                    //     return 1;
+
+                                    // } else {
+                                    //     return '-4';
+                                    // }
+
+                                    return 1;
+
+                                } else {
+
+                                    $sql = "DELETE FROM tab_userprof WHERE user_id=:user_id";
+                                    $query = $conn->prepare($sql);
+                                    $query->bindParam(":user_id", $S_ID, PDO::PARAM_INT);
+                                    $query->execute();
+
+                                    $sql = "DELETE FROM user_login WHERE id=:id";
+                                    $query = $conn->prepare($sql);
+                                    $query->bindParam(":id", $ul_lid, PDO::PARAM_INT);
+                                    $query->execute();
+
+                                    return '-4';
+                                }
+                            } else {
+
+                                $sql = "DELETE FROM tab_userprof WHERE user_id=:user_id";
+                                $query = $conn->prepare($sql);
+                                $query->bindParam(":user_id", $S_ID, PDO::PARAM_INT);
+                                $query->execute();
+
+                                return '-4';
+
+                            }
+                        } else {
+                            return '-4';
+                        }
+                    }
+
+                } else {
+                    return '-1';
+                }
+            } catch (Exception $e) {
+                // print_r($e); die;
+                return '-4';
+            }
+        } else if($type == 2){
+            try {
+
+                $sql = "SELECT * FROM teacher_profile_req WHERE req_id=$req_id and v_lock='t';";
+
+                $query = $conn->prepare($sql);
+
+                $query->execute();
+
+                $res = $query->fetch(PDO::FETCH_ASSOC);
+
+                if (!empty($res)) {
+
+                    $sql = "UPDATE teacher_profile_req SET v_lock='r' WHERE req_id=:req_id";
+                    $query = $conn->prepare($sql);
+                    $query->bindParam(":req_id", $req_id, PDO::PARAM_INT);
+                    if ($query->execute()) {
+                        return '1';
+                    } else {
+                        return '-4';
+                    }
+
+                } else {
+                    return '-1';
+                }
+            } catch (Exception $e) {
+                return '-4';
+            }
+
+        } else {
+            return '-3';
+        }
     }
 }

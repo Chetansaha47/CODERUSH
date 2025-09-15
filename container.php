@@ -15,7 +15,7 @@ else if(isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'student') {
   //echo $_SESSION['user_id'];
 } 
 else {
-  header("location:http://localhost/CODERUSH/login.php");
+  header("location:http://localhost/CODERUSH/student/index.php");
   exit();
 } 
 //include("dashboard.php");
