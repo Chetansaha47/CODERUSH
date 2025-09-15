@@ -26,7 +26,7 @@
         }
         
     }
-    if(isset(trim($_POST['alt_contact'])))
+    if(isset($_POST['alt_contact']))
     {
         $alt_contact = trim($_POST['contact']);
         $qry1="UPDATE tab_userprof SET alt_phone='$alt_contact' where email='$sid' and v_lock='v'";

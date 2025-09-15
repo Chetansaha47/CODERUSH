@@ -11,4 +11,8 @@ if(isset($data['functionName']) && $data['functionName'] == '1'){
     
     echo $result;
 
+} else if(isset($data['functionName']) && $data['functionName'] == '2'){
+    // $result = $adminController->admin_teacher_action($data, $conn);
+    $result = 1;
+    echo $result;
 }

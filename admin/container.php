@@ -3,7 +3,7 @@ session_start();
 //$msg=$_SESSION['user_id'];
 //echo "<script type='text/javascript'>alert('Container Page');</script>";
 if( !isset($_SESSION['u_type']) ) {
-    header('http://localhost/student/index.php');
+    header($_SESSION['base_url'] . 'student/index.php');
 } else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "student") {
   header("location:" . $_SESSION['base_url'] . "student/container.php");
 } else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "teacher") {

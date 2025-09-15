@@ -2,7 +2,7 @@
 include("connection.php");
 session_start();
 if( !isset($_SESSION['u_type']) ) {
-    header('http://localhost/student/index.php');
+    header($_SESSION['base_url'] . 'student/index.php');
 } else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "student") {
   header("location:" . $_SESSION['base_url'] . "student/container.php");
 } else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "teacher") {
@@ -68,7 +68,7 @@ if( !isset($_SESSION['u_type']) ) {
                               //$id =$row['C_ID'];
                               //$_SESSION['c_id']*/
                             ?>
-                            <!--<option value="<? php // echo $examtype; 
+                            <!--<option value="<?php // echo $examtype; 
                                                 ?>"><?php //echo $examtype; 
                                                     ?> </option>-->
                             <?php //}}}

@@ -2,6 +2,7 @@
 <?php
 session_start();
 //include("db.php");
+include "connection.php";
 ?>
 <html lang="en">
 
@@ -53,21 +54,30 @@ session_start();
         return false;
       }
       else {
-        var form_data = new FormData(document.querySelector("form"));
+        var form_data = new FormData(document.getElementById("form1"));
         var valid = true;
+        let form = document.getElementById("form1");
         if (!form_data.has("category[]")) {
           valid = confirm('You have not select any single subject choice');
           document.getElementById("chechsub").style.visibility = "visible";
-          return valid;
+          return false;
         }
         else {
           document.getElementById("chechsub").style.visibility = "hidden";
           return valid;
         }
-        return valid;
 
       }
     }
+
+    document.getElementById('form1').addEventListener('submit', function (event) {
+      // Perform your validation logic here
+      const isValid = validateForm(); // A function that returns true if valid, false otherwise
+
+      if (!isValid) {
+        event.preventDefault(); // Stop the form from submitting
+      }
+    });
 
     function lenCheck() {
       var pass = document.forms["form1"]["Password"].value;
@@ -110,7 +120,7 @@ session_start();
           <div class="col-lg-4 mx-auto">
             <h3 class="text-center mb-4">Teacher Registration Form</h3>
             <div class="auto-form-wrapper">
-              <form action="stu_sign.php" method="post" name="form1" onsubmit="return (validateForm());">
+              <form action="stu_sign.php" method="post" name="form1" id="form1">
                 <div class="form-group">
                   <div class="input-group">
                     <input type="text" class="form-control" name="studentname" placeholder="Full Name">
@@ -172,30 +182,29 @@ session_start();
                     </div>
                   </div>
                 </div>
-                <div class="form-group">
-                  <div class="input-group">
+                <!-- <div class="form-group"> -->
+                  <!-- <div class="input-group">
                     <p style="text-align:left; font-size: 14px; color:black; font-weight:bold">Preffered
                       Area:&nbsp;&nbsp;&nbsp;</p>
-                    <label class="form-check-label"><br>
+                    <label class="form-check-label"><br> -->
                       <?php
-                      include("connection.php");
-                      $sql = "SELECT * FROM tab_category where v_type='v'";
-                      $data = $conn->query($sql)->fetchAll(PDO::FETCH_BOTH);
-                      if ($data > 0) {
-                        foreach ($data as $row) {
+                      // $sql = "SELECT * FROM tab_category where v_type='v'";
+                      // $data = $conn->query($sql)->fetchAll(PDO::FETCH_BOTH);
+                      // if ($data > 0) {
+                      //   foreach ($data as $row) {
                           ?>
-                          <br>
+                          <!-- <br>
 
-                          <input type="checkbox" name="category[]" value="<?php echo $row['C_NAME']; ?>">
-                          <?php echo $row['C_NAME']; ?>
+                          <input type="checkbox" name="category[]" value="<?php echo $row['C_NAME']; ?>"> -->
+                          <?php // echo $row['C_NAME']; ?>
                           <?php
-                        }
-                      }
+                      //   }
+                      // }
                       ?>
-                    </label>
+                    <!-- </label>
                   </div>
-                </div>
-                <br><br>
+                </div> -->
+                <!-- <br><br> -->
 
                 <!-- <div class="form-group row">
                             <label class="col-sm-3 col-form-label">User Type</label>
@@ -225,18 +234,18 @@ session_start();
                   <input class="btn btn-primary submit-btn btn-block" type="submit" value="Register" name="submit">
                 </div>
                 <?php
-                  if (isset($_SESSION['message_pass'])) {
-                    echo $_SESSION['message_pass'] . "<br>";
-                    unset($_SESSION['message_pass']);
-                  }
-                  if (isset($_SESSION['message_unique'])) {
-                    echo $_SESSION['message_unique'] . "<br>";
-                    unset($_SESSION['message_unique']);
-                  }
-                  if (isset($_SESSION['success'])) {
-                    echo $_SESSION['success'] . "<br>";
-                    unset($_SESSION['success']);
-                  }
+                if (isset($_SESSION['message_pass'])) {
+                  echo $_SESSION['message_pass'] . "<br>";
+                  unset($_SESSION['message_pass']);
+                }
+                if (isset($_SESSION['message_unique'])) {
+                  echo $_SESSION['message_unique'] . "<br>";
+                  unset($_SESSION['message_unique']);
+                }
+                if (isset($_SESSION['success'])) {
+                  echo $_SESSION['success'] . "<br>";
+                  unset($_SESSION['success']);
+                }
                 ?>
                 <div class="text-block text-center my-3">
                   <span class="text-small font-weight-semibold">Already have and account ?</span>
