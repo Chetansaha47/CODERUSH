@@ -67,7 +67,7 @@ if ($data > 0) {
                                 <div class="card">
                                     <div class="card-body">
                                         <h4 class="card-title">Change Password</h4>
-                                        <form class="forms-sample" action="profileaction_dash.php" method="post">
+                                        <form class="forms-sample" action="editprofileaction_dash.php" method="post">
                                             <div class="form-group">
                                                 <div class="table-responsive">
                                                     <div class="form-group">
@@ -143,7 +143,7 @@ if ($data > 0) {
                                     <img src="<?php echo $image; ?>" class="img-thumbnail float-right" alt="Profile Picture"
                                         style="width:200px; height: 200px;">
                                 </div>
-                                <form action="profileaction_dash.php" method="post" enctype="multipart/form-data">
+                                <form action="editprofileaction_dash.php" method="post" enctype="multipart/form-data">
 
                                     <div class="form-group">
                                         <input class="form-control" type="file" id="formFile" name="studentphoto">
@@ -169,7 +169,7 @@ if ($data > 0) {
                         <div class="card">
                             <div class="card-body">
                                 <h4 class="card-title">Area of Interest</h4><br>
-                                <form action="profileaction_dash.php" method="post">
+                                <form action="editprofileaction_dash.php" method="post">
                                     <?php
                                     $checked_arr = array();
                                     $checked_value = array();
