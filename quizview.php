@@ -4,15 +4,17 @@ include("connection.php");
 if (session_status() == PHP_SESSION_NONE) {
   session_start();
 }
-if (isset($_SESSION['user_type']) && ($_SESSION['user_type'] == 'teacher' || $_SESSION['user_type'] == 'admin')) {
+if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 1) {
   include "dashboard.php";
+} else if(isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 0) { 
+  header("location:".$_SESSION['base_url']."editprofile.php");
 } else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'student') {
   //echo 'My session..';
-  header("location:http://localhost/CODERUSH/student/container.php");
+  header("location:".$_SESSION['base_url']."student/container.php");
   exit();
   //echo $_SESSION['user_id'];
 } else {
-  header("location:http://localhost/CODERUSH/student/index.php");
+  header("location:".$_SESSION['base_url']."student/index.php");
   exit();
 }
 $email = $_SESSION['email'];
@@ -153,7 +155,7 @@ $email = $_SESSION['email'];
                           <td><?php echo $row['Question']; ?></td>
                           <td><?php echo $row['code']; ?></td>
                           <td><?php if (isset($row['img']) && $row['img'] != "") { ?><img
-                                src="http://localhost/CODERUSH/<?= $row['img']; ?>" alt="<?= "Question - " . $row['Q_ID']; ?>" class="thumb" id="myImg_<?= $i; ?>" onload="myFunc(this.id);"><?php } else {
+                                src="<?= $_SESSION['base_url'].$row['img']; ?>" alt="<?= "Question - " . $row['Q_ID']; ?>" class="thumb" id="myImg_<?= $i; ?>" onload="myFunc(this.id);"><?php } else {
                             echo "---";
                           } ?></td>
                           <td><?php echo $row['ANS1']; ?></td>
@@ -185,16 +187,7 @@ $email = $_SESSION['email'];
   <img class="modal-content" id="modalImg" src="">
 </div>
 <script>
-  const table = new DataTable("#quiz-view-view", {
-    dom: 'Bfrtip',
-    buttons: [
-      {
-        extend: 'pdfHtml5',
-        title: 'My Table Export',
-        text: 'Download PDF'
-      }
-    ]
-  });
+  const table = new DataTable("#quiz-view-view");
 
   var modal = document.getElementById("imgModal");
   var modalImg = document.getElementById("modalImg");

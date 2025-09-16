@@ -71,7 +71,7 @@ try {
 
 								<script>
 									swal({ 'title': 'Request Sent!', 'text': "Your request [ ID - <?= $conn->lastInsertId(); ?> ]  for having a teacher's account in CODERUSH (by CA Department FIEM) has been sent to the organizational head successfully. You will be able to access your account once your request is verified and accepted by the head of the department. Thank You!", 'type': 'success' }, () => {
-										window.location.href = "http://localhost/CODERUSH/index.php";
+										window.location.href = $_SESSION['base_url']."index.php";
 									});
 								</script>
 
@@ -97,7 +97,7 @@ try {
 
 								<script>
 									swal({ 'title': 'Technical Exception (2025A) Occured!', 'text': "We are sorry, due to some technical break through we cannot make you registered in our portal! Kindly try after some time...", 'type': 'error' }, () => {
-										window.location.href = "http://localhost/CODERUSH/register.php";
+										window.location.href = $_SESSION['base_url']."register.php";
 									});
 								</script>
 
@@ -125,7 +125,7 @@ try {
 
 							<script>
 								swal({ 'title': 'Technical Exception (2025B) Occured!', 'text': "We are sorry, due to some technical break through we cannot make you registered in our portal! Kindly try after some time...", 'type': 'error' }, () => {
-									window.location.href = "http://localhost/CODERUSH/register.php";
+									window.location.href = $_SESSION['base_url']."register.php";
 								});
 							</script>
 

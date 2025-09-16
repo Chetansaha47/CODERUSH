@@ -1,123 +1,146 @@
-<?php  
-    session_start();
-    include("connection.php");
-    if(!isset($_SESSION['email'])){
-        header("location:index.php");
-    }
-    $sid = $_SESSION['email'];
-    if(isset($_POST['updatepass']))
-    {
-        $new_password = trim($_POST['new_password']);
-        $confirm_password =trim( $_POST['confirm_password']);
-        if($new_password == $confirm_password)
-        {
-            $qry1="UPDATE user_login SET upass='$confirm_password' where uname='$sid' and v_lock='v'";
-            echo $qry1;
-            $con->query($qry1);
-            $qry2="UPDATE tab_userprof SET pass='$confirm_password' where email='$sid' and v_lock='v'";
-            $con->query($qry2);
-            $_SESSION['pass'] = "<span style='color:green'>Password updated successfully</span>";
-            header("location:container.php");
-        }
-        else
-        {
-            $_SESSION['pass'] = "<span style='color:red'>Password not matched</span>";
-            header("location:container.php");
-        }
-        
-    }
-    if($_POST['alt_contact'])
-    {
-        $alt_contact = $_POST['contact'];
-        if($alt_contact == '')
-        {
-            header("location:editprofile_dash.php");
-        }
-        else
-        {
-            $alt_contact = trim($alt_contact);
-            $qry1="UPDATE tab_userprof SET alt_phone='$alt_contact' where email='$sid' and v_lock='v'";
-            echo $qry1;
-            $con->query($qry1);
-            $_SESSION['msg'] = "<span style='color:green'>Phone Number updated successfully</strong>";
-            header("location:container.php");
-        }
-    }
+<?php
+session_start();
+include "connection.php";
 
-    // $buf=$_FILES['studentphoto']['tmp_name'];
-    // $fm=time().$_FILES['studentphoto']['name'];
-    // move_uploaded_file($buf,"upload/".$fm);
+if (isset($_POST) && $_POST['valid'] == 'v') {
+    unset($_POST['valid']);
 
-    if(isset($_FILES['studentphoto']) && isset($_POST['upload_file']))
-    {
-        $file_name = $_FILES['studentphoto']['name'];
-        $file_type = $_FILES['studentphoto']['type'];
-        $file_tmp = $_FILES['studentphoto']['tmp_name'];
-        $file_name_final=time().$file_name;
-        //move_uploaded_file($file_tmp,"profile-images/".$file_name_final);
-        
-        if($file_type == "image/jpeg" || $file_type == "image/jpg" )
-        {
-            if(move_uploaded_file($file_tmp,"profile-images/".$file_name_final))
-            {
-                $qry1="UPDATE tab_userprof  SET photo='$file_name_final' where email='$sid' and v_lock='v'";
-                $con->query($qry1);
-                $_SESSION['status'] = "<span style='color:green'>Picture uploaded successfully</span>";
-                header("location:container.php");
-            }
-            else
-            {
-                $_SESSION['status'] = "<span style='color:red'>Picture not uploaded successfully</span>";
-                header("location:container.php");
+    if (!empty($_POST)) {
+        // print_r($_POST); die;
+
+        $img = "";
+        $phn = "";
+        $pass = "";
+        $o_pass = "";
+
+        if (isset($_POST['new_password']) && $_POST['new_password'] != "") {
+            if (strlen($_POST["new_password"]) < 5) {
+                echo -2;
+                die;
+            } else {
+                if (isset($_POST['confirm_password']) && $_POST['confirm_password'] == $_POST['new_password']) {
+                    $pass = md5(base64_encode($_POST['new_password']));
+                    $o_pass = $_POST['new_password'];
+                } else {
+                    echo -3;
+                    die;
+                }
             }
         }
-        else
-        {
-            $_SESSION['status'] = "<span style='color:red'>File extention must be .jpeg or .jpg</strong>";
-            header("location:container.php");
-        }
 
-
-
-        //move_uploaded_file($file_name,"profile-images/".$file_name);
-        
-        // $buf=$_FILES['studentphoto']['tmp_name'];
-        // $fm=time().$_FILES['studentphoto']['name'];
-        // move_uploaded_file($buf,"upload/".$fm);
-    }
-    
-	if(isset($_POST['sub_area']))
-    {
-		//$qry1 = "DELETE FROM category_student where sid='$sid'";
-		//echo $qry1;
-		if(!empty($_POST['category'])) {    
-			$qry1 = "delete from category_student where sid='$sid'";
-			$conn->query($qry1);
-            foreach($_POST['category'] as $value)
-			{
-				echo $value;				
-                $qry2="INSERT INTO category_student SET sid='$sid', cname='$value'";
-                $conn->query($qry2);
-				//$_SESSION['domain'] = "<span style='color:green'>Interested Area Updated</strong>";
+        if (isset($_POST['contact']) && $_POST['contact'] != '') {
+            if (strlen($_POST['contact'] < 10) || !preg_match('/^[6-9]\d{9}$/', $_POST['contact'])) {
+                echo -4;
+                die;
+            } else {
+                $phn = $_POST['contact'];
             }
-			header("location:container.php");
-
         }
-		else
-		{
-			//$_SESSION['msg'] = "<span style='color:green'>Interested Area Not Selected</strong>";
-			
-			$qry1 = "SELECT * FROM category_student WHERE sid='$sid'";
-			//echo $qry1;
-			$rs=$conn->query($qry1);
-			if($rs->num_rows > 0)
-			{
-				echo "hello";
-				$qry2 = "delete from category_student where sid='$sid'";
-				$conn->query($qry2);
-			}
-			header("location:container.php");
-		}
+
+        // print_r($_FILES); die;
+
+        if (isset($_FILES['studentphoto']) && $_FILES['studentphoto']['error'] == 0 && !empty($_FILES['studentphoto'])) {
+            // $uploadDir = "/opt/lampp/htdocs/CODERUSH/";   
+            $file_name = preg_replace("/[^a-zA-Z0-9\._-]/", "_", $_FILES['studentphoto']['name']);;
+            $file_tmp = $_FILES['studentphoto']['tmp_name'];
+
+            if (!is_dir("{$uploadDir}teachers_profile_pic")) {
+                mkdir("{$uploadDir}teachers_profile_pic", 0777, true);
+            }
+
+            $file_name_final = "teachers_profile_pic/" . $_SESSION['user_id'] . "_" . time() . "_" . basename($file_name);
+            $uploadPath = "$uploadDir$file_name_final";
+
+            if (isset($_SESSION['photo']) && $_SESSION['photo'] != "") {
+                $oldPhotoPath = $uploadDir . $_SESSION['photo'];
+                if (is_file($oldPhotoPath)) {
+                    unlink($oldPhotoPath);
+                }
+            }
+
+            // Move uploaded file
+            if (move_uploaded_file($file_tmp, $uploadPath)) {
+                $img = $file_name_final;
+            } else {
+                echo -5;
+                die;
+            }
+        }
+
+        if (!empty($_POST['category'])) {
+            $sid = $_SESSION['email'];
+        
+            try {
+                $qry1 = "delete from category_student where sid='$sid'";
+                $conn->query($qry1);
+
+                foreach ($_POST['category'] as $value) {
+                    $sql = "SELECT `C_ID` FROM `tab_category` WHERE `C_NAME`='$value';";
+
+                    $cid = $conn->query($sql)->fetchAll(PDO::FETCH_ASSOC)[0]["C_ID"];
+
+                    $qry2 = "INSERT INTO category_student SET sid='$sid', cname='$value', cid='$cid'";
+                    $conn->query($qry2);
+                }
+
+            } catch (Exception $e) {
+                echo $e->getMessage();
+                echo -1;
+                die;
+            }
+
+            $sid = $_SESSION["user_id"];
+
+            $qry = "";
+
+            $qry = ($pass != "" && $o_pass != "") ? "UPDATE `tab_userprof` SET `pass`='$pass', `o_pass`='$o_pass', `photo`='$img', `alt_phone`='$phn', `view_f`=1 WHERE `user_id`=$sid;" : "UPDATE `tab_userprof` SET `photo`='$img', `alt_phone`='$phn', `view_f`=1 WHERE `user_id`=$sid;";
+
+            try {
+                if ($conn->query($qry)) {
+
+                    $sql = "SELECT * FROM `tab_userprof` WHERE `user_id` = $sid;";
+
+                    $res = $conn->query($sql)->fetchAll(PDO::FETCH_ASSOC)[0];
+
+                    session_unset();
+                
+                    foreach ($res as $key => $value) {
+                        $_SESSION[$key] = $value;
+                    }
+
+                    echo 1;
+                    die;
+
+                }
+            } catch (Exception $e) {
+                echo $e->getMessage();
+                echo -1;
+                die;
+            }
+
+
+        } else {
+            echo -6;
+            die;
+        }
+    } else {
+        echo -1;
+        die;
     }
-    
-?>
+
+} else {
+    if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher') {
+        header("location:" . $_SESSION['base_url'] . "container.php");
+    } else if (isset($_SESSION["user_type"]) && $_SESSION["user_type"] == "admin") {
+        header("location:" . $_SESSION['base_url'] . "admin/container.php");
+        exit();
+    } else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 0) {
+        header("location:" . $_SESSION['base_url'] . "editprofile.php");
+    } else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'student') {
+        header("location:" . $_SESSION['base_url'] . "student/container.php");
+        exit();
+    } else {
+        header("location:" . $_SESSION['base_url'] . "student/index.php");
+        exit();
+    }
+}

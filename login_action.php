@@ -28,18 +28,28 @@ if (isset($_REQUEST['mail']) && !empty($_REQUEST['mail'])) {
 								case $pass:
 									$sql = "SELECT * FROM `tab_userprof` WHERE email='$mail' and pass='$pass' and user_type='teacher' and  v_lock='v';";
 									$data = $conn->query($sql)->fetchAll(PDO::FETCH_BOTH);
-									if ($data) {
+									if (!empty($data)) {
 										foreach ($data as $res) {
 											$_SESSION['client'] = $res['name'];
 											$_SESSION['user_id'] = $res['user_id'];
 											$_SESSION['email'] = $res['email'];
 											$_SESSION['photo'] = $res['photo'];
 											$_SESSION['user_type'] = $res['user_type'];
+											$_SESSION['v_lock'] = $res['v_lock'];
+											$_SESSION['view_f'] = $res['view_f'];
 										}
 										$image = "images\\" . $_SESSION['photo'];
+
+										if ($_SESSION['view_f'] == 0) {
+											echo "<script>window.location.href='editprofile.php'</script>";
+											die;
+										} else {
+											echo "<script>window.location.href='container.php'</script>";
+										}
+
 										echo "<script>window.location.href='container.php'</script>";
 									} else {
-										echo "<script>alert('Your Credential is not available in main database! Contact DBA for furthur process.');window.location.reload();</script>";
+										echo "<script>alert('Your credential is not available in main database! Contact DBA for furthur process.');	history.back();</script>";
 									}
 									break;
 								default:

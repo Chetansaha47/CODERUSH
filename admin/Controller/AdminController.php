@@ -116,11 +116,11 @@ class AdminController
                         // echo 'ID- '.$S_ID;
                         $S_ID = $_SESSION['S_id'];
 
-                        $res1 = ['user_id' => $S_ID, 'name' => $res['name'], 'dept' => $res['dept'], 'admission_year' => $res['admission_year'], 'classroll' => $res['classroll'], 'uniroll' => $res['uniroll'], 'email' => $res['email'], 'pass' => $res['pass'], 'user_type' => 'teacher', 'v_lock' => 'v', 'o_pass' => $res['o_pass']]; // tab_userprof data array
+                        $res1 = ['user_id' => $S_ID, 'name' => $res['name'], 'dept' => $res['dept'], 'admission_year' => $res['admission_year'], 'classroll' => $res['classroll'], 'uniroll' => $res['uniroll'], 'email' => $res['email'], 'pass' => $res['pass'], 'user_type' => 'teacher', 'v_lock' => 'v', 'o_pass' => $res['o_pass'], 'view_f' => 0]; // tab_userprof data array
 
                         $res2 = ['id' => $S_ID, 'uname' => $mail, 'upass' => $res['pass'], 'user_type' => 'teacher', 'v_lock' => 'v']; // user_login data array
 
-                        $sql = "INSERT INTO tab_userprof (user_id,	name,	dept,	admission_year,	classroll,	uniroll,	email,	pass,	user_type,	v_lock,	o_pass) VALUES(:user_id,	:name,	:dept,	:admission_year, :classroll,	:uniroll,	:email,	:pass,	:user_type,	:v_lock,	:o_pass)";
+                        $sql = "INSERT INTO tab_userprof (user_id,	name,	dept,	admission_year,	classroll,	uniroll,	email,	pass,	user_type,	v_lock,	o_pass, view_f) VALUES(:user_id,	:name,	:dept,	:admission_year, :classroll,	:uniroll,	:email,	:pass,	:user_type,	:v_lock,	:o_pass, :view_f)";
 
                         $query = $conn->prepare($sql);
 

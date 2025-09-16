@@ -3,6 +3,18 @@
 session_start();
 //include("db.php");
 include "connection.php";
+if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 1) {
+  header("location:" . $_SESSION['base_url'] . "container.php");
+} else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 0) {
+  header("location:" . $_SESSION['base_url'] . "editprofile.php");
+} else if(isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 0) { 
+  header("location:".$_SESSION['base_url']."editprofile.php");
+} else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'student') {
+  //echo 'My session..';
+  header("location:" . $_SESSION['base_url'] . "student/container.php");
+  exit();
+  //echo $_SESSION['user_id'];
+} else {
 ?>
 <html lang="en">
 
@@ -290,3 +302,5 @@ include "connection.php";
 </body>
 
 </html>
+
+<?php } ?>

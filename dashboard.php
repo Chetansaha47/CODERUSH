@@ -5,12 +5,12 @@ if (empty($session)) {
   //echo 'session..';
 }
 //session_start();
-if (isset($_SESSION['user_type']) && ($_SESSION['user_type'] == 'teacher' || $_SESSION['user_type'] == 'admin')) {
+if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 1) {
 
   $sess = $_SESSION['email'];
 
   if ($_SESSION['photo'] != null) {
-    $image = "profile-images\\" . $_SESSION['photo'];
+    $image = $_SESSION['base_url'] . $_SESSION['photo'];
   } else {
     $image = "images\Default_Profile_Image.jpg";
   }
@@ -242,7 +242,7 @@ if (isset($_SESSION['user_type']) && ($_SESSION['user_type'] == 'teacher' || $_S
                 <div class="dot-indicator bg-success"></div>
               </div>
               <div class="text-wrapper">
-                <p class="profile-name"><?php echo $_SESSION['client'] ?></p>
+                <p class="profile-name"><?php echo $_SESSION['name'] ?></p>
                 <p class="designation">User Id :<?php echo $_SESSION['user_id'] ?></p>
 
               </div>
@@ -250,7 +250,7 @@ if (isset($_SESSION['user_type']) && ($_SESSION['user_type'] == 'teacher' || $_S
           </li>
           <li class="nav-item nav-category">Main Menu</li>
           <li class="nav-item">
-            <a class="nav-link" href="http://localhost/CODERUSH/container.php">
+            <a class="nav-link" href="<?= $_SESSION['base_url']; ?>container.php">
               <i class="menu-icon typcn"></i>
               <span class="menu-title">Dashboard</span>
               <i class="menu-arrow"></i>
@@ -379,13 +379,15 @@ if (isset($_SESSION['user_type']) && ($_SESSION['user_type'] == 'teacher' || $_S
         </ul>
       </nav>
       <?php
+} else if(isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 0) { 
+  header("location:".$_SESSION['base_url']."editprofile.php");
 } else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'student') {
   //echo 'My session..';
-  header("location:http://localhost/CODERUSH/student/container.php");
+  header("location:".$_SESSION['base_url']."student/container.php");
   exit();
   //echo $_SESSION['user_id'];
 } else {
-  header("location:http://localhost/CODERUSH/student/index.php");
+  header("location:".$_SESSION['base_url']."student/index.php");
   exit();
 }
 ?>

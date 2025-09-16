@@ -1,21 +1,22 @@
 <?php
 session_start();
-if (isset($_SESSION['user_type']) && ($_SESSION['user_type'] == 'teacher' || $_SESSION['user_type'] == 'admin')) {
+if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 1) {
     include "dashboard.php";
-} else if(isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'student') {
-  //echo 'My session..';
-  header("location:http://localhost/CODERUSH/student/container.php") ;
-  exit();
-  //echo $_SESSION['user_id'];
-} 
-else {
-  header("location:http://localhost/CODERUSH/student/index.php");
-  exit();
-} 
-include("connection.php");
+} else if(isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 0) { 
+  header("location:".$_SESSION['base_url']."editprofile.php");
+} else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'student') {
+    //echo 'My session..';
+    header("location:".$_SESSION['base_url']."student/container.php");
+    exit();
+    //echo $_SESSION['user_id'];
+} else {
+    header("location:".$_SESSION['base_url']."student/index.php");
+    exit();
+}
+include "connection.php";
 $email_id = $_SESSION['email'];
 //echo $student_id;
-$sel = "SELECT * FROM tab_userprof WHERE email='$email_id' and v_lock='v'";
+$sel = "SELECT * FROM tab_userprof WHERE email='$email_id' and v_lock='v';";
 $data = $conn->query($sel)->fetchAll(PDO::FETCH_BOTH);
 if ($data > 0) {
     foreach ($data as $row) {
