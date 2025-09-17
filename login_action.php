@@ -30,7 +30,7 @@ if (isset($_REQUEST['mail']) && !empty($_REQUEST['mail'])) {
 									$data = $conn->query($sql)->fetchAll(PDO::FETCH_BOTH);
 									if (!empty($data)) {
 										foreach ($data as $res) {
-											$_SESSION['client'] = $res['name'];
+											$_SESSION['client'] = $_SESSION['name'] = $res['name'];
 											$_SESSION['user_id'] = $res['user_id'];
 											$_SESSION['email'] = $res['email'];
 											$_SESSION['photo'] = $res['photo'];

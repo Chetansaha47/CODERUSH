@@ -76,8 +76,8 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
     <!-- partial:partials/_navbar.html -->
     <nav class="navbar default-layout col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
       <div class="text-center navbar-brand-wrapper d-flex align-items-top justify-content-center">
-        <a class="navbar-brand brand-logo" href="index.html">
-          <img class="rounded-circle" src="assets/images/ca-dept-fiem.svg" alt="logo" height="110%" width="110%" /> </a>
+        <a class="brand-logo" href="index.html">
+          <img class="rounded-circle" src="assets/images/ca-main.png" alt="logo" height="100%" width="100%"/> </a>
         <a class="navbar-brand brand-logo-mini" href="index.html">
           <img src="assets/images/logo-mini.svg" alt="logo" /> </a>
       </div>
@@ -92,28 +92,33 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
                   <i class="flag-icon flag-icon-in"></i>
                 </div>
               </div>
-              <span class="profile-text font-weight-medium d-none d-md-block">English</span>
+              <span class="profile-text font-weight-medium d-none d-md-block">English (IND)</span>
             </a>
             <div class="dropdown-menu dropdown-menu-left navbar-dropdown py-2" aria-labelledby="LanguageDropdown">
               <a class="dropdown-item">
                 <div class="flag-icon-holder">
                   <i class="flag-icon flag-icon-us"></i>
-                </div>English
+                </div>English (USA)
               </a>
               <a class="dropdown-item">
                 <div class="flag-icon-holder">
                   <i class="flag-icon flag-icon-fr"></i>
-                </div>French
+                </div>Française
               </a>
               <a class="dropdown-item">
                 <div class="flag-icon-holder">
                   <i class="flag-icon flag-icon-ae"></i>
-                </div>Arabic
+                </div>عربي
               </a>
               <a class="dropdown-item">
                 <div class="flag-icon-holder">
                   <i class="flag-icon flag-icon-ru"></i>
-                </div>Russian
+                </div>русский
+              </a>
+              <a class="dropdown-item">
+                <div class="flag-icon-holder">
+                  <i class="flag-icon flag-icon-in"></i>
+                </div>বাংলা
               </a>
             </div>
           </li>
@@ -215,8 +220,7 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
                 <p class="mb-1 mt-3 font-weight-semibold"><?php echo $_SESSION['client'] ?></p>
                 <p class="font-weight-light text-muted mb-0"><?php echo $_SESSION['email'] ?></p>
               </div>
-              <a class="dropdown-item">My Profile <span class="badge badge-pill badge-danger">0</span><i
-                  class="dropdown-item-icon ti-dashboard"></i></a>
+              <a class="dropdown-item" href="<?= $_SESSION['base_url']; ?>editprofile_dash.php">My Profile <!-- <span class="badge badge-pill badge-danger">0</span> --> <i class="dropdown-item-icon ti-dashboard"></i></a>
               <a class="dropdown-item">Messages<i class="dropdown-item-icon ti-comment-alt"></i></a>
               <a class="dropdown-item">Activity<i class="dropdown-item-icon ti-location-arrow"></i></a>
               <a class="dropdown-item">FAQ<i class="dropdown-item-icon ti-help-alt"></i></a>
@@ -236,15 +240,14 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
       <nav class="sidebar sidebar-offcanvas" id="sidebar">
         <ul class="nav">
           <li class="nav-item nav-profile">
-            <a href="#" class="nav-link">
+            <a href="<?= $_SESSION['base_url'] ?>editprofile_dash.php" class="nav-link">
               <div class="profile-image">
                 <img class="img-xs rounded-circle" src=<?php echo $image ?> alt="profile image">
                 <div class="dot-indicator bg-success"></div>
               </div>
               <div class="text-wrapper">
-                <p class="profile-name"><?php echo $_SESSION['name'] ?></p>
-                <p class="designation">User Id :<?php echo $_SESSION['user_id'] ?></p>
-
+                <p class="profile-name"><?php echo $_SESSION['client'] ?? $_SESSION['name']; ?></p>
+                <p class="designation">User Id: <?php echo $_SESSION['user_id'] ?></p>
               </div>
             </a>
           </li>

@@ -208,8 +208,9 @@ $email = $_SESSION['email'];
                   $sql = "SELECT * FROM tab_mcq where U_ID=(SELECT user_id FROM `tab_userprof` where email='$email' and v_lock='v' and user_type!='student') and v_lock='v'";
                   $data = $conn->query($sql)->fetchAll(PDO::FETCH_BOTH);
                   if (!empty($data)) {
-                    $rowID = 1;
+                    $rowID = 0;
                     foreach ($data as $row) {
+                      $rowID++;
                       $id = $row['Q_ID'];
                       ?>
                       <tr class="delete_mem<?php echo $id ?>">

@@ -93,7 +93,7 @@ if (isset($_POST) && $_POST['valid'] == 'v') {
 
             $qry = "";
 
-            $qry = ($pass != "" && $o_pass != "") ? "UPDATE `tab_userprof` SET `pass`='$pass', `o_pass`='$o_pass', `photo`='$img', `alt_phone`='$phn', `view_f`=1 WHERE `user_id`=$sid;" : "UPDATE `tab_userprof` SET `photo`='$img', `alt_phone`='$phn', `view_f`=1 WHERE `user_id`=$sid;";
+            $qry = ($pass != "" && $o_pass != "") ? "UPDATE `tab_userprof` SET `pass`='$pass', `o_pass`='$o_pass', `photo`='$img', `alt_phone`='$phn', `view_f`=1 WHERE `user_id`=$sid; UPDATE `user_login` SET `upass`='$pass' WHERE `id`=$sid;" : "UPDATE `tab_userprof` SET `photo`='$img', `alt_phone`='$phn', `view_f`=1 WHERE `user_id`=$sid;";
 
             try {
                 if ($conn->query($qry)) {
