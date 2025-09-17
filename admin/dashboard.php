@@ -486,10 +486,7 @@ if (!isset($_SESSION['u_type'])) {
                         <a class="nav-link" href="catinsert.php">Insert</a>
                       </li>
                       <li class="nav-item">
-                        <a class="nav-link" href="#">Update</a>
-                      </li>
-                      <li class="nav-item">
-                        <a class="nav-link" href="#">View</a>
+                        <a class="nav-link" href="update_category.php">Update</a>
                       </li>
                     </ul>
                   </div>

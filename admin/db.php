@@ -1,2 +1,2 @@
 <?php
-$con = mysqli_connect("localhost", "root", "5ThOctober2003", "quiz_db4");
+$con = mysqli_connect("localhost", "root", "", "quiz_db4");

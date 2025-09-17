@@ -1,326 +1,137 @@
 <?php
+// Start output buffering to prevent header errors
+ob_start();
+include("connection.php");
 session_start();
-include("db.php");
-if( !isset($_SESSION['u_type']) ) {
-    header($_SESSION['base_url'] . 'student/index.php');
-} else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "student") {
-  header("location:" . $_SESSION['base_url'] . "student/container.php");
-} else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "teacher") {
-  header("location:" . $_SESSION['base_url'] . "container.php");
+if (!isset($_SESSION['email'])) {
+    ob_end_clean();
+    header("location:index.php");
+    exit();
 } else {
-  $id = $_GET['qid'];
-  $sel = "SELECT * FROM question WHERE qid='$id'";
-  $rs = $con->query($sel);
-  $row = $rs->fetch_assoc();
+    include("dashboard.php");
+}
 
+// Check if Q_ID is provided
+if (!isset($_GET['Q_ID'])) {
+    ob_end_clean();
+    header("location:select-question.php");
+    exit();
+}
+
+$Q_ID = $_GET['Q_ID'];
+
+// Fetch the question details
+$sel = "SELECT m.*, c.C_ID, c.C_NAME FROM tab_mcq m
+        JOIN tab_category c ON m.C_ID = c.C_ID
+        WHERE m.Q_ID = :Q_ID";
+$stmt = $conn->prepare($sel);
+$stmt->bindParam(':Q_ID', $Q_ID);
+$stmt->execute();
+$question = $stmt->fetch(PDO::FETCH_ASSOC);
+
+// If question not found, redirect back
+if (!$question) {
+    ob_end_clean();
+    header("location:select-question.php");
+    exit();
+}
+
+// Handle form submission for update
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $Question = $_POST['Question'];
+    $ANS1 = $_POST['ANS1'];
+    $ANS2 = $_POST['ANS2'];
+    $ANS3 = $_POST['ANS3'];
+    $ANS4 = $_POST['ANS4'];
+    $CORRECT = $_POST['CORRECT'];
+    try {
+        $qry1 = "UPDATE tab_mcq SET
+                 Question = :Question,
+                 ANS1 = :ANS1,
+                 ANS2 = :ANS2,
+                 ANS3 = :ANS3,
+                 ANS4 = :ANS4,
+                 CORRECT = :CORRECT
+                 WHERE Q_ID = :Q_ID";
+        $stmt = $conn->prepare($qry1);
+        $stmt->bindParam(':Question', $Question);
+        $stmt->bindParam(':ANS1', $ANS1);
+        $stmt->bindParam(':ANS2', $ANS2);
+        $stmt->bindParam(':ANS3', $ANS3);
+        $stmt->bindParam(':ANS4', $ANS4);
+        $stmt->bindParam(':CORRECT', $CORRECT);
+        $stmt->bindParam(':Q_ID', $Q_ID);
+        $stmt->execute();
+        // Clean the output buffer before redirecting
+        ob_end_clean();
+        // Redirect back to select-question.php with the category ID
+        header("location:select-question.php?category=" . $question['C_ID'] . "&button=1");
+        exit();
+    } catch (PDOException $e) {
+        $error = "Error updating question: " . $e->getMessage();
+    }
+}
 ?>
-  <!DOCTYPE html>
-  <html lang="en">
-
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
-    <script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
-    <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
-    <link rel="stylesheet" type="text/css" href="style.css">
-    <style>
-      body {
-        font-family: 'lato' !important;
-        background-color: white;
-      }
-
-      /*navbar start*/
-
-      @media(min-width:768px) {
-
-        body {
-          margin-top: 50px;
-        }
-      }
-
-      #wrapper {
-        padding-left: 0;
-      }
-
-      #page-wrapper {
-        width: 100%;
-        padding: 0;
-      }
-
-      /* Side Navigation */
-
-      @media(min-width:768px) {
-
-        #wrapper {
-          padding-left: 225px;
-        }
-
-        #page-wrapper {
-          padding: 2px 10px;
-        }
-
-        .side-nav {
-          position: fixed;
-          top: -21px;
-          left: 225px;
-          width: 225px;
-          margin-left: -225px;
-          border: none;
-          border-radius: 0;
-          overflow-y: auto;
-          background-color: #1c4e80;
-          bottom: 0;
-          overflow-x: hidden;
-          padding-bottom: 40px;
-          margin-top: 20px;
-        }
-
-        .side-nav>li>a {
-          width: 225px;
-          border-bottom: 1px solid #6C7278;
-          margin-top: 15px;
-        }
-      }
-
-      .navbar-inverse .navbar-collapse,
-      .navbar-inverse .navbar-form {
-        border-color: #616060 !important;
-      }
-
-      .navbar-ex1-collapse {
-        background-color: #fff;
-      }
-
-      .logostyle {
-        width: 60%;
-
-        max-width: 186px;
-        margin-top: 10px;
-        margin-left: 55px;
-      }
-
-      .navbar-inverse .navbar-nav>li>.active {
-        border-left: 3px solid white;
-      }
-
-      .nav>li>a {
-        position: relative;
-        display: block;
-        padding: 12px 15px;
-        margin-right: 15px;
-      }
-
-      .nav .open>a,
-      .nav .open>a:focus,
-      .nav .open>a:hover {
-        background-color: transparent;
-        border-color: white;
-      }
-
-      a {
-        color: white !important;
-        text-decoration: none;
-      }
-
-      .form-control-serch {
-        height: 32px;
-        padding: 0px 12px;
-        font-size: 14px;
-        line-height: 1.42857143;
-        color: #555;
-        background-color: #fff;
-        background-image: none;
-        border: 1px solid #ccc;
-        border-radius: 0px 22px 22px 0px;
-        box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075);
-        transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
-      }
-
-      .search-btn-icon {
-        background-color: #fff;
-        border: 1px solid #E8E8E8;
-        border-right: transparent !important;
-        border-top-left-radius: 30px;
-        border-bottom-left-radius: 30px;
-        height: 32px;
-        margin-left: 200px;
-      }
-
-      .search-box {
-        border-left: transparent !important;
-        border-top-right-radius: 30px;
-        border-bottom-right-radius: 30px;
-        border: 1px solid #E8E8E8;
-        height: 32px;
-      }
-
-      .fasett {
-        display: inline-block;
-        font: normal normal normal 14px/1 FontAwesome;
-        font-size: 25px;
-        text-rendering: auto;
-        color: white;
-        margin-top: 10px;
-        margin-right: 30px;
-        cursor: pointer;
-      }
-
-      a:hover {
-        background-color: transparent !important;
-      }
-
-      .editpro h5 {
-        margin-right: 15px;
-        margin-top: 15px;
-        color: white;
-      }
-
-      /*navbar end*/
-      @media screen and (max-device-width: 640px) {
-
-        .search-btn-icon {
-          background-color: #fff;
-          border: 1px solid #E8E8E8;
-          border-right: transparent !important;
-          border-top-left-radius: 30px;
-          border-bottom-left-radius: 30px;
-          height: 32px;
-          margin-left: 115px;
-        }
-
-        .editpro h5 {
-          margin-right: 12px;
-          margin-top: 15px;
-          color: white;
-          margin-left: 158px;
-        }
-
-        .dashhead h1 {
-          margin-top: 180px;
-        }
-      }
-    </style>
-  </head>
-
-  <body>
-    <div id="throbber" style="display:none; min-height:120px;"></div>
-    <div id="noty-holder"></div>
-
-    <div id="wrapper">
-
-      <!-- Navigation -->
-      <nav class="navbar navbar-inverse navbar-fixed-top" role="navigation">
-        <!-- Brand and toggle get grouped for better mobile display -->
-        <div class="navbar-header">
-          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-ex1-collapse">
-            <span class="sr-only">Toggle navigation</span>
-            <i class="fa fa-bars" aria-hidden="true" style="color: white;"></i>
-          </button>
-          <div class="navbar-brand">
-          </div>
-        </div>
-
-        <form action="" class="navbar-form navbar-left">
-          <div class="input-group">
-            <div class="input-group-btn">
-              <button class="btn  search-btn-icon">
-                <i class="fa fa-search" aria-hidden="true"></i>
-              </button>
-            </div>
-            <input type="Search" placeholder="Search..." class="form-control-serch search-box" />
-          </div>
-        </form>
-
-        <!-- Top Menu Items -->
-        <div class="items">
-          <ul class="nav navbar-right top-nav">
-            <li class="editpro">
-              <i class="fasett fa-cog" aria-hidden="true" class="menu-button" id="menu-button"></i>
-              <h3 class="pull-left login-person-head" style="color:white;">Welcome Admin</h3>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Sidebar Menu Items - These collapse to the responsive navigation menu on small screens -->
-        <div class="collapse navbar-collapse navbar-ex1-collapse" style="background-color:#1c4e80; border:1px solid #1c4e80;">
-          <ul class="nav navbar-nav side-nav">
-            <a href="list_qs.php"><img class="logostyle" src="img/logo.png" alt="LOGO""></a>
-                <li>
-                   <a class=" active" href="addquestion.php" data-toggle="collapse" data-target="#submenu-1"><i class="fa fa-home" aria-hidden="true"></i>   <span style="color:white;font-size:20px;"> Add Question </span></a>
-            </li>
-            <li>
-              <a class="#" href="addc.php" data-toggle="collapse" data-target="#submenu-1"><i class="fa fa-cogs" aria-hidden="true"></i>   <span style="color:white;font-size:20px;"> Add Category </span></a>
-            </li>
-            <li>
-              <a class="#" href="select-question.php" data-toggle="collapse" data-target="#submenu-1"><i class="fa fa-user-o" aria-hidden="true"></i>   <span style="color:white;font-size:20px;"> List of Questions </span></a>
-            </li>
-            <li>
-              <a class="#" href="aresult.php" data-toggle="collapse" data-target="#submenu-1"><i class="fa fa-calendar" aria-hidden="true"></i>   <span style="color:white;font-size:20px;"> Results </span></a>
-            </li>
-            <li>
-              <a class="#" href="registered.php" data-toggle="collapse" data-target="#submenu-1"><i class="fa fa-envelope" aria-hidden="true"></i>  <span style="color:white;font-size:20px;"> Registered Student </span></a>
-            </li>
-            <li>
-              <a class="#" href="adminsetexam.php" data-toggle="collapse" data-target="#submenu-1"><i class="fa fa-envelope" aria-hidden="true"></i>  <span style="color:white;font-size:20px;"> Set Test </span></a>
-            </li>
-            <li>
-              <a class="#" href="examinfo.php" data-toggle="collapse" data-target="#submenu-1"><i class="fa fa-envelope" aria-hidden="true"></i>  <span style="color:white;font-size:20px;"> Control Test </span></a>
-            </li>
-            <li>
-              <a class="#" href="logout.php" data-toggle="collapse" data-target="#submenu-1"><i class="fa fa-cogs" aria-hidden="true"></i>   <span style="color:white;font-size:20px;"> Logout </span></a>
-            </li>
-          </ul>
-        </div>
-        <!-- /.navbar-collapse -->
-      </nav>
-
-
-      <div class="container-fluid">
-        <div class="row text-center">
-          <div class="col-md-12 dashhead">
-            <h1> ADD QUESTION</h1>
-            <form action="upd-ques.php" method="post">
-              <input type="hidden" name="id" value="<?php echo $row['qid']; ?>" />
-              <p><label style="font-size:20px; color:blue;">Select Category</label></p>
-              <p><select name="question" class="box">
-                  <option>---Select Here---</option>
-                  <option <?php if ($row['category'] == "Python") {
-                            echo "selected";
-                          } ?> value="Python">Python</option>
-                  <option <?php if ($row['category'] == "C") {
-                            echo "selected";
-                          } ?> value="C">C</option>
-                  <option <?php if ($row['category'] == "C++") {
-                            echo "selected";
-                          } ?> value="C++">C++</option>
-                  <option <?php if ($row['category'] == "Linux") {
-                            echo "selected";
-                          } ?> value="Linux">Linux</option>
-                </select></p>
-              <p><label style="font-size:20px; color:blue;">Enter The Question:</label></p>
-              <p><input type="text" name="aques" placeholder="Enter the question" class="box" value="<?php echo $row['qname']; ?>"></p>
-              <p><label style="font-size:20px; color:blue;">Option 1:</label></p>
-              <p><input type="text" name="opt1" placeholder="Option 1" class="box" value="<?php echo $row['op1']; ?>"></p>
-              <p><label style="font-size:20px; color:blue;">Option 2:</label></p>
-              <p><input type="text" name="opt2" placeholder="Option 2" class="box" value="<?php echo $row['op2']; ?>"></p>
-              <p><label style="font-size:20px; color:blue;">Option 3:</label></p>
-              <p><input type="text" name="opt3" placeholder="Option 3" class="box" value="<?php echo $row['op3']; ?>"></p>
-              <p><label style="font-size:20px; color:blue;">Option 4:</label></p>
-              <p><input type="text" name="opt4" placeholder="Option 4" class="box" value="<?php echo $row['op4']; ?>"></p>
-              <p><label style="font-size:20px; color:blue;">Answer:</label></p>
-              <p><input type="text" name="Ans" placeholder="Answer" class="box" value="<?php echo $row['answer']; ?>"></p>
-              <p><input type="submit" name="submit" value="Edit Question" class="btn btn-primary"></p>
-            </form>
-          </div>
+<title>Edit Question</title>
+<div class="main-panel">
+  <div class="content-wrapper">
+    <!-- Page Title Header Starts-->
+    <div class="row page-title-header">
+      <div class="col-12">
+        <div class="page-header">
+          <h4 class="page-title">Edit Question</h4>
         </div>
       </div>
+    </div>
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12">
+          <?php if (isset($error)): ?>
+            <div class="alert alert-danger"><?php echo $error; ?></div>
+          <?php endif; ?>
+          <form method="post">
+            <div class="form-group">
+              <label style="font-size:16px; color:blue;">Question:</label>
+              <textarea class="form-control" name="Question" rows="3" required style="width:100%;"><?php echo htmlspecialchars($question['Question']); ?></textarea>
+            </div>
 
-    </div><!-- /#wrapper -->
-  </body>
+            <div class="form-group">
+              <label style="font-size:16px; color:blue;">Option 1:</label>
+              <input type="text" class="form-control" name="ANS1" value="<?php echo htmlspecialchars($question['ANS1']); ?>" required style="width:100%;">
+            </div>
 
-  </html>
+            <div class="form-group">
+              <label style="font-size:16px; color:blue;">Option 2:</label>
+              <input type="text" class="form-control" name="ANS2" value="<?php echo htmlspecialchars($question['ANS2']); ?>" required style="width:100%;">
+            </div>
 
+            <div class="form-group">
+              <label style="font-size:16px; color:blue;">Option 3:</label>
+              <input type="text" class="form-control" name="ANS3" value="<?php echo htmlspecialchars($question['ANS3']); ?>" required style="width:100%;">
+            </div>
 
-<?php } ?>
+            <div class="form-group">
+              <label style="font-size:16px; color:blue;">Option 4:</label>
+              <input type="text" class="form-control" name="ANS4" value="<?php echo htmlspecialchars($question['ANS4']); ?>" required style="width:100%;">
+            </div>
+
+            <div class="form-group">
+              <label style="font-size:16px; color:blue;">Correct Answer:</label>
+              <input type="text" class="form-control" name="CORRECT" value="<?php echo htmlspecialchars($question['CORRECT']); ?>" required style="width:100%;">
+            </div>
+
+            <div style="margin-top: 20px;">
+              <button type="submit" class="btn btn-primary">Save Changes</button>
+              <a href="select-question.php?category=<?php echo $question['C_ID']; ?>&button=1" class="btn btn-default">Cancel</a>
+              <a href="container.php" class="btn btn-info">Back to Dashboard</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<?php
+// Flush the output buffer at the end
+ob_end_flush();
+?>
