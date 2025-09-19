@@ -1,15 +1,17 @@
 <?php
 session_start();
 include "connection.php";
-if (isset($_SESSION['user_type']) && ($_SESSION['user_type'] == 'teacher' || $_SESSION['user_type'] == 'admin')) {
+if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 1) {
   include "dashboard.php";
+} else if(isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 0) { 
+  header("location:".$_SESSION['base_url']."editprofile.php");
 } else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'student') {
   //echo 'My session..';
-  header("location:http://localhost/CODERUSH/student/container.php");
+  header("location:".$_SESSION['base_url']."student/container.php");
   exit();
   //echo $_SESSION['user_id'];
 } else {
-  header("location:http://localhost/CODERUSH/student/index.php");
+  header("location:".$_SESSION['base_url']."student/index.php");
   exit();
 }
 
@@ -106,7 +108,6 @@ $email = $_SESSION['email'];
                   <option value="" disabled selected>Select One</option>
 
                   <?php
-                  include("connection.php");
                   $sql = "SELECT * FROM category_student where sid='$email'";
                   $data = $conn->query($sql)->fetchAll(PDO::FETCH_BOTH);
                   if ($data > 0) {
@@ -141,10 +142,13 @@ $email = $_SESSION['email'];
       <p id='result'></p>
       <?php
       if (isset($_REQUEST['Message'])) {
-        if ($_REQUEST['Message'] == "Insert data successfully...") {
-          echo "<label valign='center' class='btn btn-success'>" . $_REQUEST['Message'] . "</label>";
-        } else {
-          echo "<label valign='center' class='btn btn-danger'>" . $_REQUEST['Message'] . "</label>";
+        switch ($_REQUEST['Message']) {
+          case "Insert data successfully...":
+            echo "<label valign='center' class='btn btn-success'>" . $_REQUEST['Message'] . "</label>";
+            break;
+          default:
+            echo "<label valign='center' class='btn btn-danger'>" . $_REQUEST['Message'] . "</label>";
+            break;
         }
         $_REQUEST['Message'] = null;
         $_POST['Message'] = null;
@@ -313,7 +317,7 @@ $email = $_SESSION['email'];
                           <td><?php echo $row['Question']; ?></td>
                           <td><?php echo $row['code']; ?></td>
                           <td><?php if (isset($row['img']) && $row['img'] != "") { ?><img
-                                src="http://localhost/CODERUSH/<?= $row['img']; ?>" alt="<?= "Question - " . $row['Q_ID']; ?>"
+                                src="<?= $_SESSION['base_url'].$row['img']; ?>" alt="<?= "Question - " . $row['Q_ID']; ?>"
                                 class="thumb" id="myImg_<?= $i; ?>" onload="myFunc(this.id);"><?php } else {
                             echo "---";
                           } ?>
@@ -389,7 +393,7 @@ $email = $_SESSION['email'];
           }
           else {
             $.ajax({
-              url: 'http://localhost/CODERUSH/mcqinsert.php',
+              url: '<?= $_SESSION['base_url']; ?>mcqinsert.php',
               type: 'post',
               data: { 'CQ_id': cname, 'Q_id': qid, 'question': ques, 'correct': correct, 'ans1': ans1, 'ans2': ans2, 'ans3': ans3, 'ans4': ans4, 'level': dlevel_check, 'code': code },
               success: function (res) {
@@ -428,7 +432,7 @@ $email = $_SESSION['email'];
             datas.append('level', dlevel_check);
             datas.append('image', fileInput);
             $.ajax({
-              url: 'http://localhost/CODERUSH/mcqinsert.php',
+              url: '<?= $_SESSION['base_url']; ?>mcqinsert.php',
               type: 'post',
               data: datas,
               processData: false,
@@ -474,16 +478,7 @@ $email = $_SESSION['email'];
     });
   });
 
-  const table = new DataTable("#quiz-insert-view", {
-    dom: 'Bfrtip',
-    buttons: [
-      {
-        extend: 'pdfHtml5',
-        title: 'My Table Export',
-        text: 'Download PDF'
-      }
-    ]
-  });
+  const table = new DataTable("#quiz-insert-view");
 
   document.getElementById("photo").addEventListener("change", function (event) {
     const [file] = event.target.files;

@@ -27,10 +27,12 @@
       session_start();
 
       if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher') {
-        header("http://localhost/CODERUSH/container.php");
-      } else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'student') {
+        header($_SESSION['base_url']."container.php");
+      } else if(isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 0) { 
+  header("location:".$_SESSION['base_url']."editprofile.php");
+} else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'student') {
         //echo 'My session..';
-        header("location:http://localhost/CODERUSH/student/container.php");
+        header("location:".$_SESSION['base_url']."student/container.php");
         exit();
         //echo $_SESSION['user_id'];
       } 

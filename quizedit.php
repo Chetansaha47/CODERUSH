@@ -1,13 +1,15 @@
 <?php
 session_start();
 include("connection.php");
-if (isset($_SESSION['user_type']) && ($_SESSION['user_type'] == 'teacher' || $_SESSION['user_type'] == 'admin')) {
+if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 1) {
   include "dashboard.php";
+} else if(isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 0) { 
+  header("location:".$_SESSION['base_url']."editprofile.php");
 } else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'student') {
-  header("location:http://localhost/CODERUSH/student/container.php");
+  header("location:".$_SESSION['base_url']."student/container.php");
   exit();
 } else {
-  header("location:http://localhost/CODERUSH/student/index.php");
+  header("location:".$_SESSION['base_url']."student/index.php");
   exit();
 }
 if (session_status() == PHP_SESSION_NONE) {
@@ -206,8 +208,9 @@ $email = $_SESSION['email'];
                   $sql = "SELECT * FROM tab_mcq where U_ID=(SELECT user_id FROM `tab_userprof` where email='$email' and v_lock='v' and user_type!='student') and v_lock='v'";
                   $data = $conn->query($sql)->fetchAll(PDO::FETCH_BOTH);
                   if (!empty($data)) {
-                    $rowID = 1;
+                    $rowID = 0;
                     foreach ($data as $row) {
+                      $rowID++;
                       $id = $row['Q_ID'];
                       ?>
                       <tr class="delete_mem<?php echo $id ?>">
@@ -237,7 +240,7 @@ $email = $_SESSION['email'];
                         <td><?php echo $row['Question']; ?></td>
                         <td><?php echo $row['code']; ?></td>
                         <td><?php if (isset($row['img']) && $row['img'] != "") { ?><img
-                              src="http://localhost/CODERUSH/<?= $row['img']; ?>" alt="<?= "Question - " . $row['Q_ID']; ?>"
+                              src="<?= $_SESSION['base_url'] . $row['img']; ?>" alt="<?= "Question - " . $row['Q_ID']; ?>"
                               class="thumb" id="myImg_<?= $i; ?>" onload="myFunc(this.id);"><?php } else { ?>
                             ---
                           <?php } ?>
@@ -362,7 +365,7 @@ $email = $_SESSION['email'];
       const form_data = new FormData(document.getElementById('quiz-edit'));
 
       $.ajax({
-        url: "http://localhost/CODERUSH/mcq_edit_backend.php",
+        url: "<?= $_SESSION['base_url'] ?>mcq_edit_backend.php",
         data: form_data,
         type: 'post',
         processData: false,
@@ -396,16 +399,8 @@ $email = $_SESSION['email'];
       preview.style.display = "block";
     }
   });
-  const table = new DataTable("#tableqwe", {
-    dom: 'Bfrtip',
-    buttons: [
-      {
-        extend: 'pdfHtml5',
-        title: 'My Table Export',
-        text: 'Download PDF'
-      }
-    ]
-  });
+  const table = new DataTable("#tableqwe");
+  
   document.getElementById("photo").addEventListener("change", function (event) {
     const [file] = event.target.files;
     if (file) {

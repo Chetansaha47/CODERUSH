@@ -5,12 +5,12 @@ if (empty($session)) {
   //echo 'session..';
 }
 //session_start();
-if (isset($_SESSION['user_type']) && ($_SESSION['user_type'] == 'teacher' || $_SESSION['user_type'] == 'admin')) {
+if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 1) {
 
   $sess = $_SESSION['email'];
 
   if ($_SESSION['photo'] != null) {
-    $image = "profile-images\\" . $_SESSION['photo'];
+    $image = $_SESSION['base_url'] . $_SESSION['photo'];
   } else {
     $image = "images\Default_Profile_Image.jpg";
   }
@@ -76,8 +76,8 @@ if (isset($_SESSION['user_type']) && ($_SESSION['user_type'] == 'teacher' || $_S
     <!-- partial:partials/_navbar.html -->
     <nav class="navbar default-layout col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
       <div class="text-center navbar-brand-wrapper d-flex align-items-top justify-content-center">
-        <a class="navbar-brand brand-logo" href="index.html">
-          <img class="rounded-circle" src="assets/images/ca-dept-fiem.svg" alt="logo" height="110%" width="110%" /> </a>
+        <a class="brand-logo" href="index.html">
+          <img class="rounded-circle" src="assets/images/ca-main.png" alt="logo" height="100%" width="100%"/> </a>
         <a class="navbar-brand brand-logo-mini" href="index.html">
           <img src="assets/images/logo-mini.svg" alt="logo" /> </a>
       </div>
@@ -92,28 +92,33 @@ if (isset($_SESSION['user_type']) && ($_SESSION['user_type'] == 'teacher' || $_S
                   <i class="flag-icon flag-icon-in"></i>
                 </div>
               </div>
-              <span class="profile-text font-weight-medium d-none d-md-block">English</span>
+              <span class="profile-text font-weight-medium d-none d-md-block">English (IND)</span>
             </a>
             <div class="dropdown-menu dropdown-menu-left navbar-dropdown py-2" aria-labelledby="LanguageDropdown">
               <a class="dropdown-item">
                 <div class="flag-icon-holder">
                   <i class="flag-icon flag-icon-us"></i>
-                </div>English
+                </div>English (USA)
               </a>
               <a class="dropdown-item">
                 <div class="flag-icon-holder">
                   <i class="flag-icon flag-icon-fr"></i>
-                </div>French
+                </div>Française
               </a>
               <a class="dropdown-item">
                 <div class="flag-icon-holder">
                   <i class="flag-icon flag-icon-ae"></i>
-                </div>Arabic
+                </div>عربي
               </a>
               <a class="dropdown-item">
                 <div class="flag-icon-holder">
                   <i class="flag-icon flag-icon-ru"></i>
-                </div>Russian
+                </div>русский
+              </a>
+              <a class="dropdown-item">
+                <div class="flag-icon-holder">
+                  <i class="flag-icon flag-icon-in"></i>
+                </div>বাংলা
               </a>
             </div>
           </li>
@@ -215,8 +220,7 @@ if (isset($_SESSION['user_type']) && ($_SESSION['user_type'] == 'teacher' || $_S
                 <p class="mb-1 mt-3 font-weight-semibold"><?php echo $_SESSION['client'] ?></p>
                 <p class="font-weight-light text-muted mb-0"><?php echo $_SESSION['email'] ?></p>
               </div>
-              <a class="dropdown-item">My Profile <span class="badge badge-pill badge-danger">0</span><i
-                  class="dropdown-item-icon ti-dashboard"></i></a>
+              <a class="dropdown-item" href="<?= $_SESSION['base_url']; ?>editprofile_dash.php">My Profile <!-- <span class="badge badge-pill badge-danger">0</span> --> <i class="dropdown-item-icon ti-dashboard"></i></a>
               <a class="dropdown-item">Messages<i class="dropdown-item-icon ti-comment-alt"></i></a>
               <a class="dropdown-item">Activity<i class="dropdown-item-icon ti-location-arrow"></i></a>
               <a class="dropdown-item">FAQ<i class="dropdown-item-icon ti-help-alt"></i></a>
@@ -236,21 +240,20 @@ if (isset($_SESSION['user_type']) && ($_SESSION['user_type'] == 'teacher' || $_S
       <nav class="sidebar sidebar-offcanvas" id="sidebar">
         <ul class="nav">
           <li class="nav-item nav-profile">
-            <a href="#" class="nav-link">
+            <a href="<?= $_SESSION['base_url'] ?>editprofile_dash.php" class="nav-link">
               <div class="profile-image">
                 <img class="img-xs rounded-circle" src=<?php echo $image ?> alt="profile image">
                 <div class="dot-indicator bg-success"></div>
               </div>
               <div class="text-wrapper">
-                <p class="profile-name"><?php echo $_SESSION['client'] ?></p>
-                <p class="designation">User Id :<?php echo $_SESSION['user_id'] ?></p>
-
+                <p class="profile-name"><?php echo $_SESSION['client'] ?? $_SESSION['name']; ?></p>
+                <p class="designation">User Id: <?php echo $_SESSION['user_id'] ?></p>
               </div>
             </a>
           </li>
           <li class="nav-item nav-category">Main Menu</li>
           <li class="nav-item">
-            <a class="nav-link" href="http://localhost/CODERUSH/container.php">
+            <a class="nav-link" href="<?= $_SESSION['base_url']; ?>container.php">
               <i class="menu-icon typcn"></i>
               <span class="menu-title">Dashboard</span>
               <i class="menu-arrow"></i>
@@ -379,13 +382,15 @@ if (isset($_SESSION['user_type']) && ($_SESSION['user_type'] == 'teacher' || $_S
         </ul>
       </nav>
       <?php
+} else if(isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 0) { 
+  header("location:".$_SESSION['base_url']."editprofile.php");
 } else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'student') {
   //echo 'My session..';
-  header("location:http://localhost/CODERUSH/student/container.php");
+  header("location:".$_SESSION['base_url']."student/container.php");
   exit();
   //echo $_SESSION['user_id'];
 } else {
-  header("location:http://localhost/CODERUSH/student/index.php");
+  header("location:".$_SESSION['base_url']."student/index.php");
   exit();
 }
 ?>
