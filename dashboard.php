@@ -9,11 +9,7 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
 
   $sess = $_SESSION['email'];
 
-  if ($_SESSION['photo'] != null) {
-    $image = $_SESSION['base_url'] . $_SESSION['photo'];
-  } else {
-    $image = "images\Default_Profile_Image.jpg";
-  }
+  $image = ($_SESSION['photo'] != null) ? $_SESSION['base_url'] . $_SESSION['photo'] : "images\Default_Profile_Image.jpg";
 
   //$image ="images\\".$_SESSION['photo'];
 //echo "<script>alert($sess);</script>"; ?>
@@ -70,16 +66,14 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
 
-
+  <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
 
   <div class="container-scroller">
     <!-- partial:partials/_navbar.html -->
     <nav class="navbar default-layout col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
       <div class="text-center navbar-brand-wrapper d-flex align-items-top justify-content-center">
-        <a class="brand-logo" href="index.html">
+        <a class="brand-logo" href="<?= $_SESSION['base_url']; ?>faq.php">
           <img class="rounded-circle" src="assets/images/ca-main.png" alt="logo" height="100%" width="100%"/> </a>
-        <a class="navbar-brand brand-logo-mini" href="index.html">
-          <img src="assets/images/logo-mini.svg" alt="logo" /> </a>
       </div>
       <div class="navbar-menu-wrapper d-flex align-items-center">
         <ul class="navbar-nav">
@@ -222,8 +216,8 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
               </div>
               <a class="dropdown-item" href="<?= $_SESSION['base_url']; ?>editprofile_dash.php">My Profile <!-- <span class="badge badge-pill badge-danger">0</span> --> <i class="dropdown-item-icon ti-dashboard"></i></a>
               <a class="dropdown-item">Messages<i class="dropdown-item-icon ti-comment-alt"></i></a>
-              <a class="dropdown-item">Activity<i class="dropdown-item-icon ti-location-arrow"></i></a>
-              <a class="dropdown-item">FAQ<i class="dropdown-item-icon ti-help-alt"></i></a>
+              <a class="dropdown-item" href="<?= $_SESSION['base_url']; ?>activity_teacher.php">Activity<i class="dropdown-item-icon ti-location-arrow"></i></a>
+              <a class="dropdown-item" href="<?= $_SESSION['base_url']; ?>faq.php">FAQ<i class="dropdown-item-icon ti-help-alt"></i></a>
               <a class="dropdown-item" href="logout.php">Sign Out<i class="dropdown-item-icon ti-power-off"></i></a>
             </div>
           </li>
@@ -389,6 +383,9 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
   header("location:".$_SESSION['base_url']."student/container.php");
   exit();
   //echo $_SESSION['user_id'];
+} else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'admin') {
+  header("location:".$_SESSION['base_url']."admin/container.php");
+  exit();
 } else {
   header("location:".$_SESSION['base_url']."student/index.php");
   exit();

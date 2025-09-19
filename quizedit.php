@@ -1,12 +1,15 @@
 <?php
 session_start();
-include("connection.php");
+include "connection.php";
 if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 1) {
   include "dashboard.php";
 } else if(isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 0) { 
   header("location:".$_SESSION['base_url']."editprofile.php");
 } else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'student') {
   header("location:".$_SESSION['base_url']."student/container.php");
+  exit();
+} else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'admin') {
+  header("location:" . $_SESSION['base_url'] . "admin/container.php");
   exit();
 } else {
   header("location:".$_SESSION['base_url']."student/index.php");
@@ -434,4 +437,4 @@ $email = $_SESSION['email'];
     }
   }
 </script>
-<?php include("footer.php") ?>
+<?php include "footer.php" ?>
