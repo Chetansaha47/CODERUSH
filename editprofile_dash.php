@@ -9,6 +9,9 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
     header("location:" . $_SESSION['base_url'] . "student/container.php");
     exit();
     //echo $_SESSION['user_id'];
+} else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'admin') {
+    header("location:" . $_SESSION['base_url'] . "admin/container.php");
+    exit();
 } else {
     header("location:" . $_SESSION['base_url'] . "student/index.php");
     exit();
