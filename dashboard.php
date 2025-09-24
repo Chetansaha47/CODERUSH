@@ -73,7 +73,7 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
     <nav class="navbar default-layout col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
       <div class="text-center navbar-brand-wrapper d-flex align-items-top justify-content-center">
         <a class="brand-logo" href="<?= $_SESSION['base_url']; ?>faq.php">
-          <img class="rounded-circle" src="assets/images/ca-main.png" alt="logo" height="100%" width="100%"/> </a>
+          <img class="rounded-circle" src="<?php echo $_SESSION['base_url'] ?>assets/images/ca-main.png" alt="logo" height="100%" width="100%"/> </a>
       </div>
       <div class="navbar-menu-wrapper d-flex align-items-center">
         <ul class="navbar-nav">

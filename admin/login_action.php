@@ -18,7 +18,7 @@ if ($exe) {
 				$_SESSION['user_id'] = $res['user_id'];
 				$_SESSION['email'] = $res['email'];
 				$_SESSION['photo'] = $res['photo'];
-				$_SESSION['u_type'] = $res['user_type'];
+				$_SESSION['u_type'] = $_SESSION['user_type'] = $res['user_type'];
 			}
 			//echo $_SESSION['user_id'];
 			//echo $_SESSION['client'];

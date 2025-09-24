@@ -6,15 +6,20 @@ if( !isset($_SESSION['u_type']) ) {
 } else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "student") {
   header("location:" . $_SESSION['base_url'] . "student/container.php");
 } else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "teacher") {
-  header("location:" . $_SESSION['base_url'] . "container.php");
-} else {
+  $_SESSION['view_f'] == 1 ? header("location:" . $_SESSION['base_url'] . "container.php") : header("location:" . $_SESSION['base_url'] . "editprofile.php");
+}else {
+    // print_r($_POST);die();
     $examcode = $_POST['examid'];
     $etype = $_POST['examType'];
     $catid = $_POST['catid'];
     $level = $_POST['dlevel'];
-    $category = $catid;
+    $_SESSION['subject'] = $category = $catid;
 
-    $checked_arr = array();
+    $_SESSION['examcode']=$_POST['examid'];
+    $_SESSION['category']=$_POST['examType'];
+    $_SESSION['q_level']=$_POST['dlevel'];
+
+    $checked_arr = [];
 
     $qry1 = "select * from tab_ques where exam_id='$examcode' and Exam_type='$etype'";
     //echo $qry1;
@@ -25,32 +30,21 @@ if( !isset($_SESSION['u_type']) ) {
             //echo "<br>". $row['Q_ID'];
         }
     }
-    if ($level == "Easy") {
-        $d_Level = 'E';
-    } else if ($level == "Medium") {
-        $d_Level = 'M';
-    } else if ($level == "Hard") {
-        $d_Level = 'H';
-    } else {
-        $level = 'A';
+
+    $sql = "SELECT DISTINCT a.*, x.C_NAME as cname FROM tab_mcq as a INNER JOIN tab_category as x ON a.C_ID = x.C_ID WHERE a.v_lock = 'v' AND x.v_type = 'v'";
+
+    $params = [];
+
+    if ($category !== 'All') {
+        $sql .= " AND x.C_NAME = '$category'";
     }
 
-    if ($category != 'Select One' || $category != 'All') {
-        $sql = "select x.C_NAME as cname, a.*,b.* from tab_mcq as a inner join tab_userprof as b on a.U_ID=b.user_id inner join tab_category as x on a.C_ID =x.c_ID where x.C_NAME='$category' and x.V_type='v'  and a.v_lock='v' and b.v_lock='v'";
-        // echo 2;
-    } else if (($category != 'Select One' || $category != 'All') && ($level == 'All')) {
-        $sql = "select x.C_NAME as cname, a.*,b.* from tab_mcq as a inner join tab_userprof as b on a.U_ID=b.user_id inner join tab_category as x on a.C_ID =x.c_ID where x.C_NAME='$category' and x.V_type='v' and a.v_lock='v' and b.v_lock='v'";
-        // echo 3;
-    } else if (($category != 'Select One' || $category != 'All') && ($level != 'All')) {
-        $sql = "select x.C_NAME as cname, a.*,b.* from tab_mcq as a inner join tab_userprof as b on a.U_ID=b.user_id inner join tab_category as x on a.C_ID =x.c_ID where x.C_NAME='$category' and x.V_type='v'  and a.v_lock='v' and b.v_lock='v'";
-        // echo 4;
-    }
-
-    if ($level != 'A') {
-        $sql .= " and D_Level ='$d_Level'";
+    if ($level !== 'A') {
+        $sql .= " AND a.D_Level = '$level'";
     }
 
     // echo $sql;
+    // die;
 ?>
 
     <div id="results">
@@ -121,67 +115,6 @@ if( !isset($_SESSION['u_type']) ) {
             </div>
         </div>
     </div>
-
-
-
-
-
-
-    <?php
-    /*if(isset($_POST["getQuestion"])){ 
-    $_SESSION['examcode']=$_POST['exam'];
-    if(isset($_POST["type"])){ 
-    $_SESSION['category']=$_POST['type'];}
-    $_SESSION['q_level']=$_POST['dlevel'];
-    $_SESSION['subject']=$_POST['category'];
-    $d_Level="";
-    $etype=$_POST['type'];
-    $level=$_SESSION['q_level'];
-    $category=$_SESSION['subject'];
-    $examcode=$_POST['exam'];
-    $checked_arr = array();
-
-    $qry1 = "select * from tab_ques where exam_id='$examcode' and Exam_type='$etype'";
-    //echo $qry1;
-    $rs=$conn->query($qry1)->fetchAll(PDO::FETCH_BOTH);
-    if($rs> 0)
-    {
-        foreach($rs as $row){
-            $checked_arr[] = $row['Q_ID'];
-            //echo "<br>". $row['Q_ID'];
-        }
-    }
-
-    if($level=="Easy"){
-        $d_Level='E';
-    }
-    else if($level=="Medium"){
-        $d_Level='M';
-    }
-    else if ($level=="Hard"){
-        $d_Level='H';
-    }
-    
-    if($category == "All")
-    {
-        $sql="select x.cname,a.*,b.* from tab_mcq as a inner join tab_userprof as b on a.U_ID=b.user_id inner join category_student as x on a.C_ID=x.cid where a.v_lock=b.v_lock group by x.cname,a.Question";
-    }
-    if($level == "All")
-    {
-        $sql="select x.cname,a.*,b.* from tab_mcq as a inner join tab_userprof as b on a.U_ID=b.user_id inner join category_student as x on a.C_ID=x.cid where x.CNAME='$category' and a.v_lock=b.v_lock group by x.cname,a.Question";
-    }
-    else if($category!='Select One' || $category!='All') 
-    {
-        $sql="select x.C_NAME as cname, a.*,b.* from tab_mcq as a inner join tab_userprof as b on a.U_ID=b.user_id inner join tab_category as x on a.C_ID =x.c_ID where x.C_NAME='$category' and x.V_type='v' and a.D_Level='$d_Level' and a.v_lock='v' and b.v_lock='v' group by x.c_name,a.Question";
-    }
-    else if(($category!='Select One' || $category!='All') && ($level=='All')){
-        $sql="select x.C_NAME as cname, a.*,b.* from tab_mcq as a inner join tab_userprof as b on a.U_ID=b.user_id inner join tab_category as x on a.C_ID =x.c_ID where x.C_NAME='$category' and x.V_type='v' and a.v_lock='v' and b.v_lock='v' group by x.c_name,a.Question";
-    }
-    else if(($category!='Select One' || $category!='All') && ($level!='All')){
-        $sql="select x.C_NAME as cname, a.*,b.* from tab_mcq as a inner join tab_userprof as b on a.U_ID=b.user_id inner join tab_category as x on a.C_ID =x.c_ID where x.C_NAME='$category' and x.V_type='v' and a.D_Level='$d_Level' and a.v_lock='v' and b.v_lock='v' group by x.c_name,a.Question";
-    }*/
-    ?>
-
 
     <script>
         new DataTable('#tab_record', {

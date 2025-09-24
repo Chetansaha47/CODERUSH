@@ -6,9 +6,9 @@ if( !isset($_SESSION['u_type']) ) {
 } else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "student") {
   header("location:" . $_SESSION['base_url'] . "student/container.php");
 } else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "teacher") {
-  header("location:" . $_SESSION['base_url'] . "container.php");
-} else {
-  include("dashboard.php");
+  $_SESSION['view_f'] == 1 ? header("location:" . $_SESSION['base_url'] . "container.php") : header("location:" . $_SESSION['base_url'] . "editprofile.php");
+}else {
+  include "dashboard.php";
 ?>
   <title>Test Category View</title>
   <!-- partial -->
@@ -56,7 +56,7 @@ if( !isset($_SESSION['u_type']) ) {
                     </thead>
                     <tbody>
                       <?php
-                      $sql = "SELECT DISTINCT * FROM tab_testCat where v_type='v'";
+                      $sql = "SELECT DISTINCT * FROM tab_testcat where v_type='v'";
                       //$index = mysqli_query($conn,$sql);
                       //echo $sql;
                       //$index=$conn->prepare($sql);
@@ -99,5 +99,5 @@ if( !isset($_SESSION['u_type']) ) {
     });
   </script>
 
-<?php include("footer.php");
+<?php include "footer.php";
 } ?>

@@ -4,7 +4,7 @@
 	{
 		header("location:index.php");
 	}
-	include("connection.php");
+	include "connection.php";
 	
     
     // if(isset($_SESSION['all_question']))
@@ -16,7 +16,7 @@
     $examid = $_SESSION['examid'];
 	$testcode = $_SESSION['testcode'];
 
-    $ques=array();
+    $ques= [];
 
     $qry1 = "select * from current_test where studentid='$student_id' and examid='$examid' and testcode='$testcode'";
     //echo $qry1;

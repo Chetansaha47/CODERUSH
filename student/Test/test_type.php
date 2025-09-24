@@ -34,7 +34,7 @@ else{
                         <p class="card-description"> Enter your Test Category </p>
                         <?php
                           
-                              $STH =$conn -> prepare( "SELECT count(*)+1 as 'ID' FROM tab_testCat where v_type='v'" );
+                              $STH =$conn -> prepare( "SELECT count(*)+1 as 'ID' FROM tab_testcat where v_type='v'" );
                               $exe=$STH -> execute();
                               if($result = $STH ->fetch(PDO::FETCH_ASSOC)){
 
@@ -81,7 +81,7 @@ else{
                     $category=$_POST['category'];
                     $v_lock='v';
                     $C_ID=$_SESSION['TC_ID'];
-                   $stmt = $conn->prepare("SELECT * FROM tab_testCat  where TC_NAME= :TC_NAME and v_type=:v_lock" );
+                   $stmt = $conn->prepare("SELECT * FROM tab_testcat  where TC_NAME= :TC_NAME and v_type=:v_lock" );
                   $stmt->bindParam(':TC_NAME', $category);
                   //$stmt->bindParam(':cid', $C_ID);
                   $stmt->bindParam(':v_lock', $v_lock);
@@ -100,7 +100,7 @@ else{
                         //echo $dateTime->format("d/m/y  H:i A");
                         $put_time=$put_time->format("H:i:s A");
                         $des=$_POST['desc'];
-                        $sql="INSERT INTO tab_testCat (TC_ID,	TC_NAME,	Description,	put_date,	put_time,v_type)
+                        $sql="INSERT INTO tab_testcat (TC_ID,	TC_NAME,	Description,	put_date,	put_time,v_type)
                         VALUES($C_ID, '$category','$des',	'$put_date','$put_time', '$v_lock')";
                         //echo $sql;
                         $conn->query($sql);
@@ -137,7 +137,7 @@ else{
                             <tbody>
                             <?php
                               include("connection.php");
-                              $sql="SELECT * FROM tab_testCat where v_type='v'";
+                              $sql="SELECT * FROM tab_testcat where v_type='v'";
                               //$index = mysqli_query($conn,$sql);
                               //echo $sql;
                               //$index=$conn->prepare($sql);

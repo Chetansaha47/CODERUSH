@@ -4,8 +4,8 @@ if( !isset($_SESSION['u_type']) ) {
 } else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "student") {
   header("location:" . $_SESSION['base_url'] . "student/container.php");
 } else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "teacher") {
-  header("location:" . $_SESSION['base_url'] . "container.php");
-} else {
+  $_SESSION['view_f'] == 1 ? header("location:" . $_SESSION['base_url'] . "container.php") : header("location:" . $_SESSION['base_url'] . "editprofile.php");
+}else {
     include("db.php");
     $stream = $_POST['dept'];
     $semester = $_POST['sem'];

@@ -1,16 +1,18 @@
 <?php
 session_start();
-if( !isset($_SESSION['u_type']) ) {
-    header($_SESSION['base_url'] . 'student/index.php');
+if (!isset($_SESSION['u_type'])) {
+  header($_SESSION['base_url'] . 'student/index.php');
 } else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "student") {
   header("location:" . $_SESSION['base_url'] . "student/container.php");
 } else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "teacher") {
-  header("location:" . $_SESSION['base_url'] . "container.php");
+  $_SESSION['view_f'] == 1 ? header("location:" . $_SESSION['base_url'] . "container.php") : header("location:" . $_SESSION['base_url'] . "editprofile.php");
 } else {
   include("connection.php");
   include("./Controller/AdminController.php");
 
   $ac = new AdminController();
+
+  // print_r($_REQUEST); die;
   if ($_REQUEST['category'] != "Select One" && $_REQUEST['category'] != '') {
     try {
       //window.location.href = "exam_set.php?category="+c_name+"&exam_id="+exam_id+"&E_ID="+eid+"&TC_NAME="+test_type+"&NOQ="+ques+"&Duration="+time_due+"&Buffer="+buffer+"&Descript="+desc+"&E_Date="+E_Date+"&St_Time="+St_Time+"&En_Time="+En_Time;
@@ -25,11 +27,8 @@ if( !isset($_SESSION['u_type']) ) {
       $Buffer = $_REQUEST["Buffer"];
       $Descript = $_REQUEST["Descript"];
       $E_Date = $_REQUEST["E_Date"];
-      $St_Time = $_REQUEST["St_Time"];
+      $St_Time = $_REQUEST['St_Time'];
       $En_Time = $_REQUEST["En_Time"];
-
-      $St_Time.= ':00';
-      $En_Time.= ':00';
 
       if ($St_Time >= $En_Time) {
         echo "<script>if(window.confirm('The Start time of the exam must be before End time!')){history.back();};</script>";
@@ -50,7 +49,7 @@ if( !isset($_SESSION['u_type']) ) {
 
       //$your_date = date("yyyy-mm-ddd", strtotime($E_Date));
       $sql1 = "SELECT * FROM exam_link where examid='$exam_id' and TC_NAME='$TC_NAME' and v_lock='v'";
-      // echo $sql1;
+      // echo $sql1; die;
       // exit();
       $STH = $conn->prepare($sql1);
       $exe = $STH->execute();

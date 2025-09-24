@@ -1,12 +1,12 @@
 <option>Select One</option>
 <?php
 session_start();
-if( !isset($_SESSION['u_type']) ) {
-    header($_SESSION['base_url'] . 'student/index.php');
+if (!isset($_SESSION['u_type'])) {
+  header($_SESSION['base_url'] . 'student/index.php');
 } else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "student") {
   header("location:" . $_SESSION['base_url'] . "student/container.php");
 } else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "teacher") {
-  header("location:" . $_SESSION['base_url'] . "container.php");
+  $_SESSION['view_f'] == 1 ? header("location:" . $_SESSION['base_url'] . "container.php") : header("location:" . $_SESSION['base_url'] . "editprofile.php");
 } else {
   include("connection.php");
   if ($_REQUEST['exam_id'] != "Select Subject") {
@@ -22,13 +22,13 @@ if( !isset($_SESSION['u_type']) ) {
           //$_SESSION['category']= $row['C_NAME'];
           $category = $row['TC_NAME'];
           //$_SESSION['c_id']
-?>
-          <option value="<?php echo $category; ?>"><?php echo $category; ?> </option>
-      <?php }
+          ?>
+              <option value="<?php echo $category; ?>"><?php echo $category; ?> </option>
+        <?php }
       } ?>
 
 
-<?php if (isset($result) && $result) {
+      <?php if (isset($result) && $result) {
         echo "<script>alert('Hey duplicate data....')</script>";
         exit();
       }

@@ -62,26 +62,33 @@ $time = $x[1];
 												<th scope="col">Action</th>
 											</tr>
 										</thead>
+										<tbody>
+											<?php
+											$student_id = $_SESSION['email'];
+											$x = $student_id;
 
-										<?php
-										$student_id = $_SESSION['email'];
-										$x = $student_id;
+											$time = date_parse($time);
+											$time = $time['hour'] * 3600 + $time['minute'] * 60 + $time['second'];
 
-										$time = date_parse($time);
-										$time = $time['hour'] * 3600 + $time['minute'] * 60 + $time['second'];
+											//echo $student_id ;
+											$sel = "SELECT  test_link.examid,test_link.testcode,test_link.completed,test_link.login_status,test_link.lock_status,exam_link.description,exam_link.noquestions,exam_link.examdate,exam_link.starttime,exam_link.buffertime,exam_link.endtime,exam_link.duration,exam_link.v_lock FROM exam_link INNER JOIN test_link ON test_link.examid=exam_link.examid WHERE test_link.studentid='$student_id' and exam_link.v_lock='v' ORDER BY exam_link.examdate DESC, exam_link.starttime DESC;";
+											// echo $sel;
+											// die;
+											try {
+												$rs = $conn->query($sel);
+											} catch (PDOException $e) {
+												echo "ERROR _ 101A -> " . $e->getMessage();
+											}
 
-										//echo $student_id ;
-										$sel = "SELECT  test_link.examid,test_link.testcode,test_link.completed,test_link.login_status,test_link.lock_status,exam_link.description,exam_link.noquestions,exam_link.examdate,exam_link.starttime,exam_link.buffertime,exam_link.endtime,exam_link.duration,exam_link.v_lock FROM exam_link INNER JOIN test_link ON test_link.examid=exam_link.examid WHERE test_link.studentid='$student_id' and exam_link.v_lock='v'";
-										//echo $sel;
-										$rs = $conn->query($sel);
-										while ($row = $rs->fetch(PDO::FETCH_ASSOC)) {
-											$starttime = TimeCalculation($row['starttime']);
-											$endtime = TimeCalculation($row['endtime']);
-											//echo $starttime." ".$endtime."<br>";
-											$buffertime = $row['buffertime'];
+											$res = $rs->fetchALL(PDO::FETCH_ASSOC);
 
-											?>
-											<tbody>
+											foreach ($res as $row) {
+												$starttime = TimeCalculation($row['starttime']);
+												$endtime = TimeCalculation($row['endtime']);
+												//echo $starttime." ".$endtime."<br>";
+												$buffertime = $row['buffertime'];
+
+												?>
 												<tr>
 													<td><?php echo $row['examid']; ?></td>
 													<td><?php echo $row['testcode']; ?></td>
@@ -142,312 +149,313 @@ $time = $x[1];
 													}
 													?>
 												</tr>
-											</tbody>
-										<?php } ?>
-						</form>
-						</table>
-					</div>
-				</div>
+											<?php } ?>
+										</tbody>
 
-				<div class="modal fade" id="myModal" data-backdrop="static" tabindex="-1" role="dialog"
-					aria-labelledby="staticBackdropLabel" aria-hidden="true">
-					<div class="modal-dialog" role="document">
-						<div class="modal-content">
-							<div class="modal-header">
-								<h5 class="modal-title" id="staticBackdropLabel">Start Test Status</h5>
-								<button type="button" class="close" data-dismiss="modal" aria-label="Close">
-									<span aria-hidden="true">&times;</span>
-								</button>
+									</table>
+								</div>
 							</div>
-							<div class="popup-box" id="hid" style="display: block; visibility: hidden">
-								<div class="transparent-layer"></div>
-								<div class="modal-body">
-									<div class="popup-inner" style="">
-										<div class="popup-msg" id="msg"><br></div>
-										<div class="modal-footer">
-											<button type="button" class="btn btn-secondary"
-												data-dismiss="modal">Close</button>
-											<button type="button" class="btn btn-primary">Understood</button>
+						</form>
+
+						<div class="modal fade" id="myModal" data-backdrop="static" tabindex="-1" role="dialog"
+							aria-labelledby="staticBackdropLabel" aria-hidden="true">
+							<div class="modal-dialog" role="document">
+								<div class="modal-content">
+									<div class="modal-header">
+										<h5 class="modal-title" id="staticBackdropLabel">Start Test Status</h5>
+										<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+											<span aria-hidden="true">&times;</span>
+										</button>
+									</div>
+									<div class="popup-box" id="hid" style="display: block; visibility: hidden">
+										<div class="transparent-layer"></div>
+										<div class="modal-body">
+											<div class="popup-inner" style="">
+												<div class="popup-msg" id="msg"><br></div>
+												<div class="modal-footer">
+													<button type="button" class="btn btn-primary" data-dismiss="modal">Understood</button>
+												</div>
+											</div>
 										</div>
 									</div>
 								</div>
 							</div>
 						</div>
 					</div>
-				</div>
-			</div>
-			<script>
-				//var res='';
-				var countdoenEl;
-				function StartTest(examid, testcode, noquestions, examdate, starttime, buffertime, duration, login_status, state, lock_status) {
-					//alert(examid+" "+testcode+" " +noquestions+" "+examdate+" "+starttime+" "+buffertime+" "+duration+" "+login_status+" "+state+" "+lock_status);
+					<script>
+						//var res='';
+						var countdoenEl;
+						function StartTest(examid, testcode, noquestions, examdate, starttime, buffertime, duration, login_status, state, lock_status) {
+							// alert(examid+" "+testcode+" " +noquestions+" "+examdate+" "+starttime+" "+buffertime+" "+duration+" "+login_status+" "+state+" "+lock_status);
+							// return ;
 
-					//Check Date and Time for Exam		
+							//Check Date and Time for Exam		
 
-					dt1 = new Date(examdate);
-					//alert("1 "+dt1);
-					dt1 = new Date(examdate).getTime();
-					//alert("2 "+dt1);
+							dt1 = new Date(examdate);
+							//alert("1 "+dt1);
+							dt1 = new Date(examdate).getTime();
+							//alert("2 "+dt1);
 
-					//dt = new Date(); //Server time is comming from serverDate.js file
-					var st = srvTime();
-					var dt = new Date(st);
+							//dt = new Date(); //Server time is comming from serverDate.js file
+							var st = srvTime();
+							var dt = new Date(st);
 
-					//alert("3 "+dt);
-					var y = dt.getFullYear();
-					var m = dt.getMonth() + 1;
-					if (m < 10) {
-						m = "0" + m;
-					}
-					var d = dt.getDate();
-					if (d < 10) {
-						d = "0" + d;
-					}
-					var res = y + "-" + m + "-" + d;
-					//alert("4 "+res);
-					dt2 = new Date(res).getTime();
-					//alert("5 "+dt2);
-					if (dt1 == dt2) {
-						//const date1 = '4:00 AM';
-						var c = 0; //c=0 1
-						var h1 = '';
-						var m1 = '';
-						var s1 = '';
-						var t = '';
-						var h3 = '';
-						var m3 = '';
-						var s3 = '';
-
-						//var time1 = TimeCalculation(starttime);
-
-						for (let i = 0; i < starttime.length; i++) {
-							if (starttime[i] != ':' && starttime[i] != ' ' && c == 0 && (starttime[i] >= 0 && starttime[i] <= 9)) {
-								h1 = h1 + starttime[i];
+							//alert("3 "+dt);
+							var y = dt.getFullYear();
+							var m = dt.getMonth() + 1;
+							if (m < 10) {
+								m = "0" + m;
 							}
-							else if (starttime[i] == ':' && c == 0) {
-								c = c + 1;
+							var d = dt.getDate();
+							if (d < 10) {
+								d = "0" + d;
 							}
-							else if (starttime[i] != ':' && starttime[i] != ' ' && c == 1 && (starttime[i] >= 0 && starttime[i] <= 9)) {
-								m1 = m1 + starttime[i];
-							}
-							else if (starttime[i] == ':' && c == 1) {
-								c = c + 1;
-							}
-							else if (starttime[i] != ':' && starttime[i] != ' ' && c == 2 && (starttime[i] >= 0 && starttime[i] <= 9)) {
-								s1 = s1 + starttime[i];
-							}
-							else if (starttime[i] == ':' && c == 2) {
-								c = c + 1;
-							}
-							else if (starttime[i] == 'a' || starttime[i] == 'A' || starttime[i] == 'p' || starttime[i] == 'P' || starttime[i] == 'm' || starttime[i] == 'M') {
-								t = t + starttime[i];
-							}
-						}
-						/*if(m1<9)
-						{
-							m1="0"+m1;
-						}*/
-						if (s1 == '')
-							s1 = s1 + "00";
-						if ((t == "PM" || t == "pm" || t == "Pm" || t == "pM") && (h1 >= 1 && h1 <= 11)) {
-							h1 = parseInt(h1) + 12;
-						}
-						if ((t == "AM" || t == "am" || t == "Am" || t == "aM") && (h1 == 12)) {
-							h1 = "0" + (parseInt(h1) - 12);
-						}
-						var time1 = h1 + ":" + m1 + ":" + s1;
+							var res = y + "-" + m + "-" + d;
+							//alert("4 "+res);
+							dt2 = new Date(res).getTime();
+							//alert("5 "+dt2);
+							if (dt1 == dt2) {
+								//const date1 = '4:00 AM';
+								var c = 0; //c=0 1
+								var h1 = '';
+								var m1 = '';
+								var s1 = '';
+								var t = '';
+								var h3 = '';
+								var m3 = '';
+								var s3 = '';
 
-						//var T1 = h1+":"+m1;
-						//alert("6 "+time1);
+								//var time1 = TimeCalculation(starttime);
 
-						//const date2 = new Date();
-						var st2 = srvTime();
-						var date2 = new Date(st2);
+								for (let i = 0; i < starttime.length; i++) {
+									if (starttime[i] != ':' && starttime[i] != ' ' && c == 0 && (starttime[i] >= 0 && starttime[i] <= 9)) {
+										h1 = h1 + starttime[i];
+									}
+									else if (starttime[i] == ':' && c == 0) {
+										c = c + 1;
+									}
+									else if (starttime[i] != ':' && starttime[i] != ' ' && c == 1 && (starttime[i] >= 0 && starttime[i] <= 9)) {
+										m1 = m1 + starttime[i];
+									}
+									else if (starttime[i] == ':' && c == 1) {
+										c = c + 1;
+									}
+									else if (starttime[i] != ':' && starttime[i] != ' ' && c == 2 && (starttime[i] >= 0 && starttime[i] <= 9)) {
+										s1 = s1 + starttime[i];
+									}
+									else if (starttime[i] == ':' && c == 2) {
+										c = c + 1;
+									}
+									else if (starttime[i] == 'a' || starttime[i] == 'A' || starttime[i] == 'p' || starttime[i] == 'P' || starttime[i] == 'm' || starttime[i] == 'M') {
+										t = t + starttime[i];
+									}
+								}
+								/*if(m1<9)
+								{
+									m1="0"+m1;
+								}*/
+								if (s1 == '')
+									s1 = s1 + "00";
+								if ((t == "PM" || t == "pm" || t == "Pm" || t == "pM") && (h1 >= 1 && h1 <= 11)) {
+									h1 = parseInt(h1) + 12;
+								}
+								if ((t == "AM" || t == "am" || t == "Am" || t == "aM") && (h1 == 12)) {
+									h1 = "0" + (parseInt(h1) - 12);
+								}
+								var time1 = h1 + ":" + m1 + ":" + s1;
 
-						//alert("7 "+date2);
+								//var T1 = h1+":"+m1;
+								//alert("6 "+time1);
 
-						var h2 = date2.getHours();
-						var m2 = date2.getMinutes();
-						if (h2 <= 9) {
-							h2 = "0" + h2;
-						}
-						if (m2 <= 9) {
-							m2 = "0" + m2;
-						}
-						s2 = date2.getSeconds();
-						if (s2 <= 9) {
-							s2 = "0" + s2;
-						}
-						var time2 = h2 + ":" + m2 + ":" + s2;
-						//var T2 = h2+":"+m2;
+								//const date2 = new Date();
+								var st2 = srvTime();
+								var date2 = new Date(st2);
 
-						//alert("8 "+time2);
+								//alert("7 "+date2);
 
-						m3 = parseInt(m1) + parseInt(buffertime);
-						if (m3 >= 60) {
-							h3 = parseInt(h1) + parseInt(m3 / 60);
-							m3 = parseInt(m3 % 60);
-						}
-						else {
-							h3 = h1;
-						}
-						if (m3 <= 9) {
-							m3 = "0" + parseInt(m3);
-						}
-						if (h3 == 24) {
-							//alert(h1);
-							h3 = "00";
-						}
-						var time3 = h3 + ":" + m3 + ":" + s1;
-						//var T3 = h3+":"+m3;
-						//alert("9 "+time3);
+								var h2 = date2.getHours();
+								var m2 = date2.getMinutes();
+								if (h2 <= 9) {
+									h2 = "0" + h2;
+								}
+								if (m2 <= 9) {
+									m2 = "0" + m2;
+								}
+								s2 = date2.getSeconds();
+								if (s2 <= 9) {
+									s2 = "0" + s2;
+								}
+								var time2 = h2 + ":" + m2 + ":" + s2;
+								//var T2 = h2+":"+m2;
 
-						time1 = Date.parse('01/01/2024' + ' ' + time1);
-						time2 = Date.parse('01/01/2024' + ' ' + time2);
-						time3 = Date.parse('01/01/2024' + ' ' + time3);
-						if (state == 1) {
-							document.getElementById("hid").style.visibility = "visible";
-							document.getElementById("msg").innerHTML = "<br>Test Completed Successfully..<br> ";
-						}
-						else if (lock_status == 2) {
-							document.getElementById("hid").style.visibility = "visible";
-							document.getElementById("msg").innerHTML = "<br><br>Your Examid Has Been Locked<br> ";
-						}
-						else if (time2 < time1) {
-							//alert("Not Start Yet ...");	
-							//showIt();
-							document.getElementById("hid").style.visibility = "visible";
-							var countDownDate = new Date(y, m, d, h1, m1, s1).getTime();
+								//alert("8 "+time2);
 
-							displayCountDown();
-							var x = setInterval(displayCountDown, 1000);
+								m3 = parseInt(m1) + parseInt(buffertime);
+								if (m3 >= 60) {
+									h3 = parseInt(h1) + parseInt(m3 / 60);
+									m3 = parseInt(m3 % 60);
+								}
+								else {
+									h3 = h1;
+								}
+								if (m3 <= 9) {
+									m3 = "0" + parseInt(m3);
+								}
+								if (h3 == 24) {
+									//alert(h1);
+									h3 = "00";
+								}
+								var time3 = h3 + ":" + m3 + ":" + s1;
+								//var T3 = h3+":"+m3;
+								//alert("9 "+time3);
 
-							function displayCountDown() {
-								//var now = new Date().getTime();
-								var st = srvTime();
-								var dt = new Date(st);
-								var now = dt.getTime();
-								//alert(now);
-								var distance = countDownDate - now;
-								//(distance);
-								//var days = Math.floor(distance / (1000 * 60 * 60 * 24));
-								var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-								var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-								var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+								time1 = Date.parse('01/01/2024' + ' ' + time1);
+								time2 = Date.parse('01/01/2024' + ' ' + time2);
+								time3 = Date.parse('01/01/2024' + ' ' + time3);
+								if (state == 1) {
+									document.getElementById("hid").style.visibility = "visible";
+									document.getElementById("msg").innerHTML = "<br>Test Completed Successfully..<br> ";
+								}
+								else if (lock_status == 2) {
+									document.getElementById("hid").style.visibility = "visible";
+									document.getElementById("msg").innerHTML = "<br><br>Your Examid Has Been Locked<br> ";
+								}
+								else if (time2 < time1) {
+									//alert("Not Start Yet ...");	
+									//showIt();
+									document.getElementById("hid").style.visibility = "visible";
+									var countDownDate = new Date(y, m, d, h1, m1, s1).getTime();
 
-								if (hours <= 0 && minutes <= 0 && seconds <= 0) {
-									clearInterval(x);
-									//alert("Expire");
+									displayCountDown();
+									var x = setInterval(displayCountDown, 1000);
+
+									function displayCountDown() {
+										//var now = new Date().getTime();
+										var st = srvTime();
+										var dt = new Date(st);
+										var now = dt.getTime();
+										//alert(now);
+										var distance = countDownDate - now;
+										//(distance);
+										//var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+										var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+										var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+										var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+										if (hours <= 0 && minutes <= 0 && seconds <= 0) {
+											clearInterval(x);
+											//alert("Expire");
+											window.location = 'generatequestions.php?examid=' + examid + '&testcode=' + testcode + '&noquestions=' + noquestions + '&examdate=' + examdate + '&starttime=' + starttime + '&buffertime=' + buffertime + '&duration=' + duration + '&lock_status=' + lock_status;
+										}
+										else if (hours < 10 && minutes < 10 && seconds < 10) {
+											document.getElementById("msg").innerHTML = "Exam Will Start After<br>H : M : S<br>0" + hours + " : 0" + minutes + " : 0" + seconds;
+										}
+										else if (hours < 10 && minutes >= 10 && seconds >= 10) {
+											document.getElementById("msg").innerHTML = "Exam Will Start After<br>H : M : S<br>0" + hours + " : " + minutes + " : " + seconds;
+										}
+										else if (hours < 10 && minutes < 10 && seconds >= 10) {
+											document.getElementById("msg").innerHTML = "Exam Will Start After<br>H : M : S<br>0" + hours + " : 0" + minutes + " : " + seconds;
+										}
+										else if (hours < 10 && minutes >= 10 && seconds < 10) {
+											document.getElementById("msg").innerHTML = "Exam Will Start After<br>H : M : S<br>0" + hours + " : " + minutes + " : 0" + seconds;
+										}
+
+										else if (hours >= 10 && minutes < 10 && seconds < 10) {
+											document.getElementById("msg").innerHTML = "Exam Will Start After<br>H : M : S<br>" + hours + " : 0" + minutes + " : 0" + seconds;
+										}
+										else if (hours >= 10 && minutes >= 10 && seconds >= 10) {
+											document.getElementById("msg").innerHTML = "Exam Will Start After<br>H : M : S<br>" + hours + " : " + minutes + " : " + seconds;
+										}
+										else if (hours >= 10 && minutes < 10 && seconds >= 10) {
+											document.getElementById("msg").innerHTML = "Exam Will Start After<br>H : M : S<br>" + hours + " : " + minutes + " : " + seconds;
+										}
+										else if (hour >= 10 && minutes >= 10 && seconds < 10) {
+											document.getElementById("msg").innerHTML = "Exam Will Start After<br>H : M : S<br>" + hours + " : 0" + minutes + " : 0" + seconds;
+										}
+									}
+								}
+								else if ((time2 > time1) && (time2 <= time3) && (login_status == 0)) {
+									//alert("Allow to the Exam");
 									window.location = 'generatequestions.php?examid=' + examid + '&testcode=' + testcode + '&noquestions=' + noquestions + '&examdate=' + examdate + '&starttime=' + starttime + '&buffertime=' + buffertime + '&duration=' + duration + '&lock_status=' + lock_status;
 								}
-								else if (hours < 10 && minutes < 10 && seconds < 10) {
-									document.getElementById("msg").innerHTML = "Exam Will Start After<br>H : M : S<br>0" + hours + " : 0" + minutes + " : 0" + seconds;
+								else if ((time2 > time1) && (time2 <= time3) && (login_status == 1)) {
+									//alert("Allow to the Exam");
+									window.location = 'generatequestions.php?examid=' + examid + '&testcode=' + testcode + '&noquestions=' + noquestions + '&examdate=' + examdate + '&starttime=' + starttime + '&buffertime=' + buffertime + '&duration=' + duration + '&lock_status=' + lock_status;
 								}
-								else if (hours < 10 && minutes >= 10 && seconds >= 10) {
-									document.getElementById("msg").innerHTML = "Exam Will Start After<br>H : M : S<br>0" + hours + " : " + minutes + " : " + seconds;
+								else if ((time2 > time3) && (login_status == 1)) {
+									window.location = 'generatequestions.php?examid=' + examid + '&testcode=' + testcode + '&noquestions=' + noquestions + '&examdate=' + examdate + '&starttime=' + starttime + '&buffertime=' + buffertime + '&duration=' + duration + '&lock_status=' + lock_status;
 								}
-								else if (hours < 10 && minutes < 10 && seconds >= 10) {
-									document.getElementById("msg").innerHTML = "Exam Will Start After<br>H : M : S<br>0" + hours + " : 0" + minutes + " : " + seconds;
+								else if ((time2 > time1) && state == 1) {
+									document.getElementById("hid").style.visibility = "visible";
+									document.getElementById("msg").innerHTML = "<br>Completed Your Exam <br>Successfully ..!!";
+									//alert("Not Allow in the Exam");
 								}
-								else if (hours < 10 && minutes >= 10 && seconds < 10) {
-									document.getElementById("msg").innerHTML = "Exam Will Start After<br>H : M : S<br>0" + hours + " : " + minutes + " : 0" + seconds;
+								else if ((time2 > time1) && (time2 > time3)) {
+									document.getElementById("hid").style.visibility = "visible";
+									document.getElementById("msg").innerHTML = "<br>Reporting Time Over<br>Not Allowed in the Exam<br>";
+									//alert("Not Allow in the Exam");
 								}
-
-								else if (hours >= 10 && minutes < 10 && seconds < 10) {
-									document.getElementById("msg").innerHTML = "Exam Will Start After<br>H : M : S<br>" + hours + " : 0" + minutes + " : 0" + seconds;
-								}
-								else if (hours >= 10 && minutes >= 10 && seconds >= 10) {
-									document.getElementById("msg").innerHTML = "Exam Will Start After<br>H : M : S<br>" + hours + " : " + minutes + " : " + seconds;
-								}
-								else if (hours >= 10 && minutes < 10 && seconds >= 10) {
-									document.getElementById("msg").innerHTML = "Exam Will Start After<br>H : M : S<br>" + hours + " : " + minutes + " : " + seconds;
-								}
-								else if (hour >= 10 && minutes >= 10 && seconds < 10) {
-									document.getElementById("msg").innerHTML = "Exam Will Start After<br>H : M : S<br>" + hours + " : 0" + minutes + " : 0" + seconds;
-								}
+								//login_status
+							}
+							else if (dt2 < dt1) {
+								//alert("Exam date: "+examdate);
+								document.getElementById("hid").style.visibility = "visible";
+								document.getElementById("msg").innerHTML = "Exam Date On<br><br> " + examdate;
+							}
+							else {
+								//alert("Exam completed on : "+examdate);
+								document.getElementById("hid").style.visibility = "visible";
+								document.getElementById("msg").innerHTML = "Exam Completed On<br><br> " + examdate;
 							}
 						}
-						else if ((time2 > time1) && (time2 <= time3) && (login_status == 0)) {
-							//alert("Allow to the Exam");
-							window.location = 'generatequestions.php?examid=' + examid + '&testcode=' + testcode + '&noquestions=' + noquestions + '&examdate=' + examdate + '&starttime=' + starttime + '&buffertime=' + buffertime + '&duration=' + duration + '&lock_status=' + lock_status;
+						function removeColon(s) {
+							//if (s.length == 4) 
+							s = s.replace(":", "");
+							//if (s.length == 5) 
+							s = s.replace(":", "");
+							return parseInt(s);
 						}
-						else if ((time2 > time1) && (time2 <= time3) && (login_status == 1)) {
-							//alert("Allow to the Exam");
-							window.location = 'generatequestions.php?examid=' + examid + '&testcode=' + testcode + '&noquestions=' + noquestions + '&examdate=' + examdate + '&starttime=' + starttime + '&buffertime=' + buffertime + '&duration=' + duration + '&lock_status=' + lock_status;
+
+						const table = new DataTable("#tab_record", {
+							"order": []
+						});
+
+						// Main function which finds difference
+
+						function diff(s1, s2) {
+							time1 = removeColon(s1);
+							time2 = removeColon(s2);
+							// difference between hours
+
+							x = parseInt(time2 / 100);
+							y = parseInt(time1 / 100);
+
+							hourDiff = parseInt(x - y);
+
+							minDiff = parseInt(time2 % 100 - time1 % 100);
+
+							if (minDiff < 0) {
+								hourDiff--;
+								minDiff = minDiff + 60;
+							}
+							var total = parseInt((hourDiff).toString()) * 60 + parseInt((minDiff).toString());
+							return total;
 						}
-						else if ((time2 > time3) && (login_status == 1)) {
-							window.location = 'generatequestions.php?examid=' + examid + '&testcode=' + testcode + '&noquestions=' + noquestions + '&examdate=' + examdate + '&starttime=' + starttime + '&buffertime=' + buffertime + '&duration=' + duration + '&lock_status=' + lock_status;
+						// Driver program to test above functions
+						s1 = "14:00";
+						s2 = "16:45";
+						diff(s1, s2);
+
+						window.history.forward();
+						function noBack() {
+							window.history.forward();
 						}
-						else if ((time2 > time1) && state == 1) {
-							document.getElementById("hid").style.visibility = "visible";
-							document.getElementById("msg").innerHTML = "<br>Completed Your Exam <br>Successfully ..!!";
-							//alert("Not Allow in the Exam");
-						}
-						else if ((time2 > time1) && (time2 > time3)) {
-							document.getElementById("hid").style.visibility = "visible";
-							document.getElementById("msg").innerHTML = "<br>Reporting Time Over<br>Not Allowed in the Exam<br>";
-							//alert("Not Allow in the Exam");
-						}
-						//login_status
-					}
-					else if (dt2 < dt1) {
-						//alert("Exam date: "+examdate);
-						document.getElementById("hid").style.visibility = "visible";
-						document.getElementById("msg").innerHTML = "Exam Date On<br><br> " + examdate;
-					}
-					else {
-						//alert("Exam completed on : "+examdate);
-						document.getElementById("hid").style.visibility = "visible";
-						document.getElementById("msg").innerHTML = "Exam Completed On<br><br> " + examdate;
-					}
-				}
-				function removeColon(s) {
-					//if (s.length == 4) 
-					s = s.replace(":", "");
-					//if (s.length == 5) 
-					s = s.replace(":", "");
-					return parseInt(s);
-				}
-				// Main function which finds difference
-				function diff(s1, s2) {
-					time1 = removeColon(s1);
-					time2 = removeColon(s2);
-					// difference between hours
+					</script>
 
-					x = parseInt(time2 / 100);
-					y = parseInt(time1 / 100);
-
-					hourDiff = parseInt(x - y);
-
-					minDiff = parseInt(time2 % 100 - time1 % 100);
-
-					if (minDiff < 0) {
-						hourDiff--;
-						minDiff = minDiff + 60;
-					}
-					var total = parseInt((hourDiff).toString()) * 60 + parseInt((minDiff).toString());
-					return total;
-				}
-				// Driver program to test above functions
-				s1 = "14:00";
-				s2 = "16:45";
-				diff(s1, s2);
-
-				document.onkeydown = function (e) {
-					return false;
-				}
-				window.history.forward();
-				function noBack() {
-					window.history.forward();
-				}
-
-				const table = new DataTable("#tab_record");
-			</script>
-
+				</div>
+			</div>
 		</div>
 	</div>
-</div>
-</div>
 </div>
 </div>
 </div>

@@ -7,9 +7,10 @@ if( !isset($_SESSION['u_type']) ) {
 } else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "student") {
   header("location:" . $_SESSION['base_url'] . "student/container.php");
 } else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "teacher") {
-  header("location:" . $_SESSION['base_url'] . "container.php");
-} else {
+  $_SESSION['view_f'] == 1 ? header("location:" . $_SESSION['base_url'] . "container.php") : header("location:" . $_SESSION['base_url'] . "editprofile.php");
+}else {
     //if($_POST["cate"]!='Select One' || $_POST["dlevel"]!='Select One' || $_POST["exam"]!='Select One')
+    
     $examid = $_POST['exam'];
     if (isset($_POST["cate"])) {
         $category = $_POST["cate"];

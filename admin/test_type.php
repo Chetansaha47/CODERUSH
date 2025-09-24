@@ -8,8 +8,8 @@ if( !isset($_SESSION['u_type']) ) {
 } else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "student") {
   header("location:" . $_SESSION['base_url'] . "student/container.php");
 } else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "teacher") {
-  header("location:" . $_SESSION['base_url'] . "container.php");
-} else {
+  $_SESSION['view_f'] == 1 ? header("location:" . $_SESSION['base_url'] . "container.php") : header("location:" . $_SESSION['base_url'] . "editprofile.php");
+}else {
   include("dashboard.php");
 ?>
 
@@ -34,7 +34,7 @@ if( !isset($_SESSION['u_type']) ) {
                     <p class="card-description"> Enter your Test Category </p>
                     <?php
 
-                    $STH = $conn->prepare("SELECT count(*)+1 as 'ID' FROM tab_testCat where v_type='v'");
+                    $STH = $conn->prepare("SELECT count(*)+1 as 'ID' FROM tab_testcat where v_type='v'");
                     $exe = $STH->execute();
                     if ($result = $STH->fetch(PDO::FETCH_ASSOC)) {
 
@@ -90,7 +90,7 @@ if( !isset($_SESSION['u_type']) ) {
                         <tbody>
                           <?php
                           include("connection.php");
-                          $sql = "SELECT DISTINCT * FROM tab_testCat where v_type='v'";
+                          $sql = "SELECT DISTINCT * FROM tab_testcat where v_type='v'";
                           //$index = mysqli_query($conn,$sql);
                           //echo $sql;
                           //$index=$conn->prepare($sql);

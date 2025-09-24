@@ -1,4 +1,5 @@
 <?php
+$_SESSION['base_url'] = "http://localhost/CODERUSH/";
 $servername="localhost";
 $user="root";
 $password='';

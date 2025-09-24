@@ -23,7 +23,7 @@ class AdminController
                 return '-1';
             }
 
-            $stmt = $conn->prepare("SELECT * FROM tab_testCat  where TC_NAME= :TC_NAME;");
+            $stmt = $conn->prepare("SELECT * FROM tab_testcat  where TC_NAME= :TC_NAME;");
             $stmt->bindParam(':TC_NAME', $category);
 
             $stmt->execute();
@@ -40,7 +40,7 @@ class AdminController
                 $put_time = $put_time->format("H:i:s A");
                 $des = $_POST['Description'] ?? '';
 
-                $sql = "INSERT INTO tab_testCat (TC_ID,	TC_NAME,	Description,	put_date,	put_time,v_type)
+                $sql = "INSERT INTO tab_testcat (TC_ID,	TC_NAME,	Description,	put_date,	put_time,v_type)
                 VALUES($C_ID, '$category','$des',	'$put_date','$put_time', '$v_lock')";
 
                 if ($conn->query($sql)) {
@@ -56,7 +56,7 @@ class AdminController
 
     public function getCatName($catID, PDO $conn)
     {
-        $sql = "SELECT C_NAME FROM tab_category WHERE C_ID = $catID;";
+        $sql = (is_string($catID)) ? "SELECT C_NAME FROM tab_category;" : "SELECT C_NAME FROM tab_category WHERE C_ID = $catID;";
 
         $query = $conn->prepare($sql);
 
@@ -72,9 +72,9 @@ class AdminController
         $type = $data['type'] ?? '';
         $req_id = $data['req_id'] ?? '';
 
-        if($type == '' || $req_id == ''){
+        if ($type == '' || $req_id == '') {
             return '-3';
-        } else if($type == 1){
+        } else if ($type == 1) {
             try {
 
                 $sql = "SELECT * FROM teacher_profile_req WHERE req_id=$req_id and v_lock='t';";
@@ -142,45 +142,45 @@ class AdminController
                                     // $query->bindParam("", $req_id, PDO::    PARAM_INT);
                                     // if($query->execute()){
 
-                                        // Email sending code commented for troubleshooting
-                                        // foreach ($query->fetchAll(PDO::FETCH_BOTH) as $row) {
-                                        //     $to = $row['email'];
-                                        //     $subject = "Teacher Profile Approved - CODERUSH";
+                                    // Email sending code commented for troubleshooting
+                                    // foreach ($query->fetchAll(PDO::FETCH_BOTH) as $row) {
+                                    //     $to = $row['email'];
+                                    //     $subject = "Teacher Profile Approved - CODERUSH";
 
-                                        //     $message = "<html>
-                                        //     <head>
-                                        //     <title>Teacher Profile Approved - CODERUSH</title>
-                                        //     </head>
-                                        //     <body>
-                                        //     <p>Dear " . $row['name'] . ",</p>
-                                        //     <p>Your teacher profile has been approved. You can now log in to the CODERUSH platform using the following credentials:</p>
-                                        //     <table>
-                                        //     <tr>
-                                        //     <th>Email</th><td>" . $row['email'] . "</td>
-                                        //     </tr>
-                                        //     <tr>
-                                        //     <th>Password</th><td>" . $row['o_pass'] . "</td>
-                                        //     </tr>
-                                        //     </table>
-                                        //     <p>Please change your password after your first login for security purposes.</p>
-                                        //     <p>Best regards,<br>CODERUSH Team</p>
-                                        //     </body>
-                                        //     </html>";
+                                    //     $message = "<html>
+                                    //     <head>
+                                    //     <title>Teacher Profile Approved - CODERUSH</title>
+                                    //     </head>
+                                    //     <body>
+                                    //     <p>Dear " . $row['name'] . ",</p>
+                                    //     <p>Your teacher profile has been approved. You can now log in to the CODERUSH platform using the following credentials:</p>
+                                    //     <table>
+                                    //     <tr>
+                                    //     <th>Email</th><td>" . $row['email'] . "</td>
+                                    //     </tr>
+                                    //     <tr>
+                                    //     <th>Password</th><td>" . $row['o_pass'] . "</td>
+                                    //     </tr>
+                                    //     </table>
+                                    //     <p>Please change your password after your first login for security purposes.</p>
+                                    //     <p>Best regards,<br>CODERUSH Team</p>
+                                    //     </body>
+                                    //     </html>";
 
-                                        //     // Always set content-type when sending HTML email
-                                        //     $headers = "MIME-Version: 1.0\r\n";
-                                        //     $headers .= "Content-type:text/html;charset=UTF-8\r\n";
+                                    //     // Always set content-type when sending HTML email
+                                    //     $headers = "MIME-Version: 1.0\r\n";
+                                    //     $headers .= "Content-type:text/html;charset=UTF-8\r\n";
 
-                                        //     // More headers
-                                        //     $headers .= "From: CODERUSH<smarak.haldar.official@gmail.com>\r\n";
+                                    //     // More headers
+                                    //     $headers .= "From: CODERUSH<smarak.haldar.official@gmail.com>\r\n";
 
-                                        //     if (mail($to, $subject, $message, $headers)) {
-                                        //         return 1;
-                                        //     } else {
-                                        //         return -2;
-                                        //     }
+                                    //     if (mail($to, $subject, $message, $headers)) {
+                                    //         return 1;
+                                    //     } else {
+                                    //         return -2;
+                                    //     }
 
-                                        // } 
+                                    // } 
 
 
                                     //     return 1;
@@ -227,7 +227,7 @@ class AdminController
                 // print_r($e); die;
                 return '-4';
             }
-        } else if($type == 2){
+        } else if ($type == 2) {
             try {
 
                 $sql = "SELECT * FROM teacher_profile_req WHERE req_id=$req_id and v_lock='t';";

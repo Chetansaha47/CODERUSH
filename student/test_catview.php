@@ -56,7 +56,7 @@ else{
                             </thead>
                             <tbody>
                             <?php
-                              $sql="SELECT * FROM tab_testCat where v_type='v'";
+                              $sql="SELECT * FROM tab_testcat where v_type='v'";
                               //$index = mysqli_query($conn,$sql);
                               //echo $sql;
                               //$index=$conn->prepare($sql);

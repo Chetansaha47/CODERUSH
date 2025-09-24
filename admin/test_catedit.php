@@ -6,8 +6,8 @@ if( !isset($_SESSION['u_type']) ) {
 } else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "student") {
   header("location:" . $_SESSION['base_url'] . "student/container.php");
 } else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "teacher") {
-  header("location:" . $_SESSION['base_url'] . "container.php");
-} else {
+  $_SESSION['view_f'] == 1 ? header("location:" . $_SESSION['base_url'] . "container.php") : header("location:" . $_SESSION['base_url'] . "editprofile.php");
+}else {
   include("dashboard.php");
 ?>
   <script language="javascript" src="function1.js" type="text/javascript"></script>
@@ -46,19 +46,20 @@ if( !isset($_SESSION['u_type']) ) {
                   <h4 class="card-title">Test Category Edit form</h4>
                   <p class="card-description"> Modify your Test Category </p>
 
-                  <form class="forms-sample" method="post" enctype="multipart/form-data">
+                  <form class="forms-sample" method="post" action="delete_code.php" enctype="multipart/form-data">
                     <label id="Q_id1">Test Category Id: </label>
-                    <input type="hidden" id="Q_id" name="Q_id">
+                    <input type="hidden" id="id" name="id">
                     <div class="form-group">
                       <label for="exampleInputEmail1">Test Category</label>
-                      <input type="text" class="form-control" name="category" id="category" placeholder="Enter your Category">
+                      <input type="text" class="form-control" name="tname" id="tname" placeholder="Enter your Category">
                     </div>
                     <div class="form-group">
                       <label for="exampleInputEmail2">Description</label>
-                      <textarea cols="50" rows="3" class="form-control" name="desc" id="desc" placeholder="Enter Category Description"></textarea>
+                      <textarea cols="50" rows="3" class="form-control" name="tdesc" id="tdesc" placeholder="Enter Category Description"></textarea>
                     </div>
+                    <input type="text" id="tag" name="tag" value="update" hidden>
 
-                    <input type="button" class="btn btn-success mr-2" name="insert" id="update" value="submit">
+                    <input type="submit" class="btn btn-success mr-2" name="insert" id="update" value="submit">
                     <button class="btn btn-light" name="reset" value="Reset">Cancel</button>
                     <?php
                     if (isset($_GET['Message'])) {
@@ -95,7 +96,7 @@ if( !isset($_SESSION['u_type']) ) {
                       </thead>
                       <tbody>
                         <?php
-                        $sql = "SELECT DISTINCT * FROM tab_testCat where v_type='v'";
+                        $sql = "SELECT DISTINCT * FROM tab_testcat where v_type='v'";
                         $data = $conn->query($sql)->fetchAll(PDO::FETCH_BOTH);
                         if ($data > 0) {
                           foreach ($data as $row) {
@@ -137,37 +138,22 @@ if( !isset($_SESSION['u_type']) ) {
 
     function setUpdateAction(id) {
       document.getElementById("Q_id1").textContent = "Test Category Id: " + id;
-      document.getElementById("Q_id").value = id;
+      document.getElementById("id").value = id;
       var table1 = document.getElementById('testCat_view_frm');
       for (var i = 1; i < table1.rows.length; i++) {
         table1.rows[i].onclick = function() {
           rIndex = this.rowIndex;
           //console.log(this.cells[0].innerHTML);
           //document.getElementById("Q_id1").value = this.cells[1].innerHTML;
-          document.getElementById("category").value = this.cells[2].innerHTML;
-          document.getElementById("desc").value = this.cells[3].innerHTML;
+          document.getElementById("tname").value = this.cells[2].innerHTML;
+          document.getElementById("tdesc").value = this.cells[3].innerHTML;
         }
       }
     }
 
-    $("#update").click(function() {
-      var TCid = $("#Q_id").val();
-      var name = $("#category").val();
-      var desc = $("#desc").val();
-      // alert(TCid);
-      //alert(name);
-      //alert(desc);
-      if (confirm("Are you sure want to update this rows?")) {
-        if (TCid == '' || name == '') {
-          alert("Please fill all fields...!!!!!!\n Description(Optional)");
-        } else {
-          window.location.href = "delete_code.php?id=" + TCid + "&tname=" + name + "&tdesc=" + desc + "&tag=" + 'update';
-        }
-      }
-    });
-
     function setDeleteAction(id) {
-      //alert(id);
+      // alert(id);
+      // return;
       var Qid = id;
       var tag1 = 'delete';
       if (confirm("Are you sure want to delete these rows?")) {
@@ -178,9 +164,14 @@ if( !isset($_SESSION['u_type']) ) {
             id: Qid,
             tag: tag1
           }),
-          cache: false,
           success: function(html) {
-            window.location.reload();
+            if(html==1){
+              alert("Record deleted successfully...");
+              $(".delete_mem" + Qid).fadeOut('slow');
+            } else {
+              alert("Unable to delete the record. Please try again...");
+              return false;
+            }
           }
         });
       } else {

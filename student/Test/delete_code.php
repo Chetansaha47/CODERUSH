@@ -8,7 +8,7 @@ session_start();
                 $put_time = new DateTime('now', new DateTimeZone('Asia/Kolkata')); 
                 $put_time=$put_time->format("H:i:s A");
                 if($tag=='delete'){
-                    $query = "update tab_testCat set v_type='d' WHERE TC_ID=".$id."";
+                    $query = "update tab_testcat set v_type='d' WHERE TC_ID=".$id."";
                     //echo $query;
                     $conn->query($query);
                     echo "<script>alert('Delete data successfully...');</script>";
@@ -16,7 +16,7 @@ session_start();
                 else{
                     $name=$_REQUEST['tname'];
                     $desc=$_REQUEST['tdesc'];
-                    $query = "UPDATE `tab_testCat` SET `TC_NAME`='$name',`Description`='$desc',`put_date`='$put_date',`put_time`='$put_time' WHERE  TC_ID=$id";
+                    $query = "UPDATE `tab_testcat` SET `TC_NAME`='$name',`Description`='$desc',`put_date`='$put_date',`put_time`='$put_time' WHERE  TC_ID=$id";
                     $conn->query($query);
                     //echo $query;
                     echo "<script>alert('Update data successfully...');</script>";

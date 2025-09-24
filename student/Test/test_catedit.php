@@ -95,7 +95,7 @@ else{
                             </thead>
                             <tbody>
                             <?php
-                              $sql="SELECT * FROM tab_testCat where v_type='v'";
+                              $sql="SELECT * FROM tab_testcat where v_type='v'";
                                 $data = $conn->query($sql)->fetchAll(PDO::FETCH_BOTH);
                                 if($data > 0)
                                 {
