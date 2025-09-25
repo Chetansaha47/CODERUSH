@@ -8,10 +8,10 @@ include "dashboard.php";
 include "calTime.php";
 $student_id = $_SESSION['email'];
 
-if ($_SESSION['marks'] == "off") {
+if (isset($_SESSION['marks']) && $_SESSION['marks'] == "off") {
 	header("location: question_each.php?Qno=0");
 }
-$studentname = $_SESSION['email'];
+$sid = $_SESSION['email'];
 ?>
 
 <br>
@@ -41,6 +41,39 @@ $studentname = $_SESSION['email'];
 						</tr>
 					</thead>
 					<tbody>
+						<?php 
+							$sql = "SELECT * FROM `exam_result` WHERE studentid = '$sid' ORDER BY `examdate` DESC, `submission_time` DESC;";
+
+							try{
+								$stmt = $conn->query($sql);
+
+								$res = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+								foreach($res as $row){
+
+									?>
+
+									<tr>
+										<td><?= $row['examcode']; ?></td>
+										<td><?= $row['testcode']; ?></td>
+										<td><?= $row['total_questions']; ?></td>
+										<td><?= $row['right_answer']; ?></td>
+										<td><?= $row['wrong_answer']; ?></td>
+										<td><?= $row['skip_question']; ?></td>
+										<td><?= $row['examdate']; ?></td>
+										<td><?= $row['submission_time']; ?></td>
+										<td><?= $row['marks']; ?></td>
+									</tr>
+
+									<?php
+
+								}
+
+							} catch(PDOException $e){
+								echo 'ERROR _ A - '. $e->getMessage();
+							}
+
+						?>
 					</tbody>
 				</table>
 			</div>

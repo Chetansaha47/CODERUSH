@@ -2,13 +2,13 @@
 include("connection.php");
 session_start();
 if( !isset($_SESSION['u_type']) ) {
-    header($_SESSION['base_url'] . 'student/index.php');
+    header("location:" . $_SESSION['base_url'] . 'student/index.php');
 } else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "student") {
   header("location:" . $_SESSION['base_url'] . "student/container.php");
 } else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "teacher") {
   $_SESSION['view_f'] == 1 ? header("location:" . $_SESSION['base_url'] . "container.php") : header("location:" . $_SESSION['base_url'] . "editprofile.php");
 }else {
-    include("dashboard.php");
+    include "dashboard.php";
     //echo $_SESSION['user_id'];
 ?>
     <script language="javascript" src="function.js" type="text/javascript"></script>

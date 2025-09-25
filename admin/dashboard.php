@@ -4,7 +4,7 @@
 //echo $_SESSION['photo'];
 // print_r($_SESSION); die();
 if (!isset($_SESSION['u_type'])) {
-  header($_SESSION['base_url'] . 'student/index.php');
+  header("location:" . $_SESSION['base_url'] . 'student/index.php');
 } else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "student") {
   header("location:" . $_SESSION['base_url'] . "student/container.php");
 } else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "teacher") {
@@ -218,7 +218,7 @@ if (!isset($_SESSION['u_type'])) {
                     <a class="dropdown-item">Messages<i class="dropdown-item-icon ti-comment-alt"></i></a>
                     <a class="dropdown-item">Activity<i class="dropdown-item-icon ti-location-arrow"></i></a>
                     <a class="dropdown-item" href="<?= $_SESSION['base_url']; ?>faq.php">FAQ<i class="dropdown-item-icon ti-help-alt"></i></a>
-                    <a class="dropdown-item" href="logout.php">Sign Out<i class="dropdown-item-icon ti-power-off"></i></a>
+                    <a class="dropdown-item" href="<?= $_SESSION['base_url']; ?>logout.php">Sign Out<i class="dropdown-item-icon ti-power-off"></i></a>
                   </div>
                 </li>
               </ul>
@@ -247,15 +247,15 @@ if (!isset($_SESSION['u_type'])) {
                 </li>
                 <li class="nav-item nav-category">Main Menu</li>
                 <li class="nav-item">
-                  <a class="nav-link" href="container.php">
+                  <a class="nav-link" href="<?= $_SESSION['base_url']; ?>admin/container.php">
                     <i class="menu-icon typcn typcn-document-text"></i>
                     <span class="menu-title">Dashboard</span>
                   </a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" data-toggle="collapse" href="#ui-typetest" aria-expanded="false" aria-controls="ui-test">
+                  <a class="nav-link" data-toggle="collapse" href="#ui-typetest" aria-expanded="false" aria-controls="ui-typetest">
                     <i class="menu-icon typcn typcn-coffee"></i>
-                    <span class="menu-title">Test Type Management</span>
+                    <span class="menu-title">Test Category Management</span>
                     <i class="menu-arrow"></i>
                   </a>
                   <div class="collapse" id="ui-typetest">
@@ -275,7 +275,7 @@ if (!isset($_SESSION['u_type'])) {
 
                 <li class="nav-item">
                   <a class="nav-link" data-toggle="collapse" href="#ui-createtest" aria-expanded="false"
-                    aria-controls="ui-test">
+                    aria-controls="ui-createtest">
                     <i class="menu-icon typcn typcn-coffee"></i>
                     <span class="menu-title">Test Setup</span>
                     <i class="menu-arrow"></i>
@@ -283,37 +283,34 @@ if (!isset($_SESSION['u_type'])) {
                   <div class="collapse" id="ui-createtest">
                     <ul class="nav flex-column sub-menu">
                       <li class="nav-item">
-                        <a class="nav-link" href="adminsetexam.php">Create Test</a>
+                        <a class="nav-link" href="<?= $_SESSION['base_url']; ?>admin/adminsetexam.php">Create Test</a>
                       </li>
                       <li class="nav-item">
-                        <a class="nav-link" href="map_ques_test.php">Map Question</a>
+                        <a class="nav-link" href="<?= $_SESSION['base_url']; ?>admin/map_ques_test.php">Map Question</a>
                       </li>
                       <li class="nav-item">
-                        <a class="nav-link" href="map_student_test.php">Map Students</a>
-                      </li>
-                      <li class="nav-item">
-                        <a class="nav-link" href="testview.php">View Test</a>
+                        <a class="nav-link" href="<?= $_SESSION['base_url']; ?>admin/map_student_test.php">Map Students</a>
                       </li>
                     </ul>
                   </div>
                 </li>
 
                 <li class="nav-item">
-                  <a class="nav-link" data-toggle="collapse" href="#ui-test" aria-expanded="false" aria-controls="ui-test">
+                  <a class="nav-link" data-toggle="collapse" href="#ui-test-d" aria-expanded="false" aria-controls="ui-test-d">
                     <i class="menu-icon typcn typcn-coffee"></i>
                     <span class="menu-title">Test Details</span>
                     <i class="menu-arrow"></i>
                   </a>
-                  <div class="collapse" id="ui-test">
+                  <div class="collapse" id="ui-test-d">
                     <ul class="nav flex-column sub-menu">
                       <li class="nav-item">
-                        <a class="nav-link" href="select-question.php">List of Question</a>
+                        <a class="nav-link" href="<?= $_SESSION['base_url']; ?>admin/select-question.php">List of Question</a>
                       </li>
                       <li class="nav-item">
-                        <a class="nav-link" href="viewTest.php">Vew Test</a>
+                        <a class="nav-link" href="<?= $_SESSION['base_url']; ?>admin/viewTest.php">Vew Test</a>
                       </li>
                       <li class="nav-item">
-                        <a class="nav-link" href="viewMapStudents.php">Test Report</a>
+                        <a class="nav-link" href="<?= $_SESSION['base_url']; ?>admin/viewMapStudents.php">Test Report</a>
                       </li>
                       <li class="nav-item">
                         <a class="nav-link" href="#">View Result</a>
@@ -330,10 +327,10 @@ if (!isset($_SESSION['u_type'])) {
                   <div class="collapse" id="ui-cate">
                     <ul class="nav flex-column sub-menu">
                       <li class="nav-item">
-                        <a class="nav-link" href="catinsert.php">Insert</a>
+                        <a class="nav-link" href="<?= $_SESSION['base_url']; ?>admin/catinsert.php">Insert</a>
                       </li>
                       <li class="nav-item">
-                        <a class="nav-link" href="update_category.php">Update</a>
+                        <a class="nav-link" href="<?= $_SESSION['base_url']; ?>admin/update_category.php">Update</a>
                       </li>
                     </ul>
                   </div>
@@ -348,58 +345,17 @@ if (!isset($_SESSION['u_type'])) {
                   <div class="collapse" id="ui-Quiz">
                     <ul class="nav flex-column sub-menu">
                       <li class="nav-item">
-                        <a class="nav-link" href="quizinsert.php">Insert</a>
+                        <a class="nav-link" href="<?= $_SESSION['base_url']; ?>admin/quizinsert.php">Insert</a>
                       </li>
                       <li class="nav-item">
-                        <a class="nav-link" href="quizedit.php">Update</a>
+                        <a class="nav-link" href="<?= $_SESSION['base_url']; ?>admin/quizedit.php">Update</a>
                       </li>
                       <li class="nav-item">
-                        <a class="nav-link" href="quizview.php">View</a>
+                        <a class="nav-link" href="<?= $_SESSION['base_url']; ?>admin/quizview.php">View</a>
                       </li>
                     </ul>
                   </div>
                 </li>
-                <!--
-            <li class="nav-item">
-              <a class="nav-link" data-toggle="collapse" href="#ui-Coding" aria-expanded="false" aria-controls="ui-Coding">
-                <i class="menu-icon typcn typcn-coffee"></i>
-                <span class="menu-title">Coding</span>
-                <i class="menu-arrow"></i>
-              </a>
-              <div class="collapse" id="ui-Coding">
-                <ul class="nav flex-column sub-menu">
-                  <li class="nav-item">
-                    <a class="nav-link" href="codeinsert.php">Insert</a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link" href="codeedit.php">Update</a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link" href="codeview.php">View</a>
-                  </li>
-                </ul>
-              </div>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" data-toggle="collapse" href="#ui-Project" aria-expanded="false" aria-controls="ui-Project">
-                <i class="menu-icon typcn typcn-coffee"></i>
-                <span class="menu-title">Project</span>
-                <i class="menu-arrow"></i>
-              </a>
-              <div class="collapse" id="ui-Project">
-                <ul class="nav flex-column sub-menu">
-                  <li class="nav-item">
-                    <a class="nav-link" href="#">Insert</a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link" href="#">Update</a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link" href="#">View</a>
-                  </li>
-                </ul>
-              </div>
-            </li>-->
                 <li class="nav-item">
                   <a class="nav-link" data-toggle="collapse" href="#auth" aria-expanded="false" aria-controls="auth">
                     <i class="menu-icon typcn typcn-document-add"></i>
@@ -409,13 +365,13 @@ if (!isset($_SESSION['u_type'])) {
                   <div class="collapse" id="auth">
                     <ul class="nav flex-column sub-menu">
                       <li class="nav-item">
-                        <a class="nav-link" href="stu_details.php" style="text-decoration:none;"> Student Management </a>
+                        <a class="nav-link" href="<?= $_SESSION['base_url']; ?>admin/stu_details.php" style="text-decoration:none;"> Student Management </a>
                       </li>
                       <li class="nav-item">
-                        <a class="nav-link" href="teachers_approval.php" style="text-decoration:none;"> Teacher Approval </a>
+                        <a class="nav-link" href="<?= $_SESSION['base_url']; ?>admin/teachers_approval.php" style="text-decoration:none;"> Teacher Approval </a>
                       </li>
                       <li class="nav-item">
-                        <a class="nav-link" href="tec_details.php" style="text-decoration:none;"> Teacher Management </a>
+                        <a class="nav-link" href="<?= $_SESSION['base_url']; ?>admin/tec_details.php" style="text-decoration:none;"> Teacher Management </a>
                       </li>
                     </ul>
                   </div>

@@ -88,7 +88,7 @@
 <?php session_start();
 try {
 	if( !isset($_SESSION['u_type']) ) {
-		header($_SESSION['base_url'] . 'student/index.php');
+		header("location:" . $_SESSION['base_url'] . 'student/index.php');
 	} else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "student") {
 	header("location:" . $_SESSION['base_url'] . "student/container.php");
 	} else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "teacher") {

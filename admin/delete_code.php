@@ -1,7 +1,7 @@
 <?php
 session_start();
 if (!isset($_SESSION['u_type'])) {
-  header($_SESSION['base_url'] . 'student/index.php');
+  header("location:" . $_SESSION['base_url'] . 'student/index.php');
 } else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "student") {
   header("location:" . $_SESSION['base_url'] . "student/container.php");
 } else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "teacher") {
@@ -31,27 +31,21 @@ if (!isset($_SESSION['u_type'])) {
       }
     case 'update':
       if ($id == "") {
-        echo "
-        <script>
-          if(window.confirm('Test Category ID Unavailable!')){
-            window.location.href='test_catedit.php';
-          }
-        </script>";
-        exit();
+        echo -1;
+        die;
       }
       $name = $_REQUEST['tname'];
       $desc = $_REQUEST['tdesc'];
       $query = "UPDATE `tab_testcat` SET `TC_NAME`='$name',`Description`='$desc',`put_date`='$put_date',`put_time`='$put_time' WHERE  TC_ID=$id";
-      $conn->query($query);
-      //echo $query;
-      echo "<script>if(window.confirm('Test Category Updated Successfully!')){
-        window.location.href='test_catedit.php';
-      }</script>";
-      break;
+      if($conn->query($query)){
+        echo 1;
+        die;
+      } else {
+        echo -1;
+        die;
+      }
     default:
-      echo "<script>if(window.confirm('The request you are trying to make is unavailable! Try again later...')){
-        window.location.href='test_catedit.php';
-      }</script>";
+      echo -1;
       break;
   }
   exit();

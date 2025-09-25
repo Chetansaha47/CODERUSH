@@ -165,7 +165,7 @@ $Qno = $_GET['Qno'];
 						echo $data[$Qno]['question']; ?>
 					</h5>
 					<?php
-					if (!empty($data[$Qno]['code'])) {
+					if (!empty($data[$Qno]['code']) && $data[$Qno]['code'] != '') {
 						$qcode = $data[$Qno]['code'];
 						?>
 						<textarea rows="10" cols="50" readonly style="background-color: #f1f1f1; width:100%;" class="mr-15"
