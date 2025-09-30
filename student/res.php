@@ -8,10 +8,12 @@ include "dashboard.php";
 include "calTime.php";
 $student_id = $_SESSION['email'];
 
-if (isset($_SESSION['marks']) && $_SESSION['marks'] == "off") {
-	header("location: question_each.php?Qno=0");
+if (isset($_SESSION['examid']) && !empty($_SESSION['examid'])) {
+	header("location: ".$_SESSION['base_url']."student/question_each.php?Qno=".base64_encode(0)); die;
 }
 $sid = $_SESSION['email'];
+
+// print_r($_SESSION); die;	
 ?>
 
 <br>
@@ -87,15 +89,20 @@ $sid = $_SESSION['email'];
 				function noBack() {
 					window.history.forward();
 				}
-				const table = new DataTable("#tab_record");
+				const table = new DataTable("#tab_record",{
+					order : []
+				});
+				
+				localStorage.clear();
 			</script>
 		</div>
 	</div>
+	
+	<?php include "footer.php" ?>
 </div>
 </div>
 <div>
 	<div>
 	</div>
-	<?php include "footer.php" ?>
 
 

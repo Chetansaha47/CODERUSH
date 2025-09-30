@@ -1,14 +1,20 @@
 <?php  
     session_start();
-    include("connection.php");
+    include "connection.php";
     if(!isset($_SESSION['email'])){
         header("location:index.php");
     }
+
+    if(isset($_SESSION["examid"]) && !empty($_SESSION["examid"]))
+    {
+		header("location: question_each.php?Qno=".base64_encode(0));
+    }
+
     $sid = $_SESSION['email'];
     if(isset($_POST['updatepass']))
     {
-        $new_password = trim($_POST['new_password']);
-        $confirm_password =trim( $_POST['confirm_password']);
+        $new_password = md5(base64_encode($_POST['new_password']));
+        $confirm_password = md5( $_POST['confirm_password']);
         if($new_password == $confirm_password)
         {
             $qry1="UPDATE user_login SET upass='$confirm_password' where uname='$sid'";

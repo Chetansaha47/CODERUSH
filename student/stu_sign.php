@@ -2,31 +2,41 @@
 session_start();
 include "connection.php";
 
-if (isset($_POST['submit'])) {
-	$studentname = trim($_POST['studentname']);
-	$dept = trim($_POST['dept']);
-	$year = trim($_POST['year']);
-	$classroll = trim($_POST['classroll']);
+// print_r($_POST); die;
+
+if (!empty($_POST)) {
+	$studentname = trim($_POST['studentname']); 
+	$dept = trim($_POST['dept'] ?? $_POST['depto']); 
+	$year = trim($_POST['year']); 
+	$classroll = trim($_POST['classroll']); 
 	$uniroll = trim($_POST['uniroll']);
-	$studentmail = trim($_POST['Emailid']);
+	$studentmail = trim($_POST['Emailid']); 
 	$pass = trim($_POST['Password']);
 
 	$numlength = strlen((string) $pass);
 
-	if ($numlength < 5) {
-		echo "<script>alert('Password must have atleast 5 charecters in it.'); history.back();</script>";
-	} else if($studentmail == "" || $dept == ""|| $year == "" || $classroll == "" || $uniroll == ""	|| $studentname == "") {
-		echo "<script>alert('Please fill out all the mandatory filds!'); history.back();</script>";
-	} else {
+	if ($numlength < 5) 
+	{
+		echo -3;
+		die;
+	} 
+	else if($studentmail == "" || $dept == ""|| $year == "" || $classroll == "" || $studentname == "") 
+	{
+		echo -2;
+		die;
+	} 
+	else 
+	{
 
 		$pass = md5(base64_encode($pass));
 
-		$qry1 = "SELECT * FROM tab_userprof WHERE email='$studentmail' or classroll='$classroll' or uniroll='$uniroll'";
+		$qry1 = "SELECT * FROM tab_userprof WHERE email='$studentmail' or classroll='$classroll';";
 		$res = $conn->query($qry1);
 		$count = $res->rowCount();
 
 		if ($count > 0) {
-			echo "<script>window.location.href = 'http://localhost/CODERUSH/student/index.php'; alert('Email or College Id Already Exist');</script>";
+			echo -1;
+			die;
 		} else {
 			$STH = $conn->prepare("SELECT count(*)+1 as 'ID' FROM tab_userprof where v_lock='v'");
 			$exe = $STH->execute();
@@ -45,10 +55,9 @@ if (isset($_POST['submit'])) {
 				$conn->query($qry1);
 			} catch (Exception $e) {
 				// echo $e->getMessage();
-				echo "<script> alert('Server has got an issue while validating your data. Try again!'); history.back(); </script>";
+				echo "Error";
+				die;
 			}
-
-
 
 
 			$qry1 = "INSERT INTO user_login SET id='$S_ID', uname='$studentmail', upass='$pass' , v_lock='v', user_type='student' ";
@@ -57,7 +66,8 @@ if (isset($_POST['submit'])) {
 				$conn->query($qry1);
 			} catch (Exception $e) {
 				// echo $e->getMessage(); die;
-				echo "<script> alert('Server has got an issue while validating your data. Try again!'); history.back(); </script>";
+				echo "Error";
+				die;
 			}
 
 			if (!empty($_POST['category'])) {
@@ -68,7 +78,8 @@ if (isset($_POST['submit'])) {
 						$conn->query($qry2);
 					} catch (Exception $e) {
 						// echo $e->getMessage();
-						echo "<script> alert('Server has got an issue while validating your data. Try again!'); history.back(); </script>";
+						echo "Error";
+						die;
 					}
 				}
 			}
@@ -84,16 +95,17 @@ if (isset($_POST['submit'])) {
 				$res = $conn->query($qry2)->fetchAll(PDO::FETCH_ASSOC)[0];
 			} catch (Exception $e) {
 				// echo $e->getMessage();
-				echo "<script> alert('Server has got an issue while validating your data. Try again!'); history.back(); </script>";
+				echo "Error";
+				die;
 			}
 
 			foreach ($res as $key => $value) {
 				$_SESSION[$key] = $value;
 			}
 
-			echo "<script>alert('Registration Completed Successfully'); window.location.href = 'http://localhost/CODERUSH/student/container.php'; </script>";
+			echo 1;
+			die;
 		}
 
 	}
 }
-?>

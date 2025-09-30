@@ -4,45 +4,33 @@
 
 session_start();
 
-// print_r($_SESSION);die;
-
-// Redirect unauthenticated users
 if (!isset($_SESSION['email'])) {
 	header("location:index.php");
 	exit();
 }
 
-// Ensure database connection and necessary files are included
-include "connection.php"; // This should establish the $conn variable
+include "connection.php"; 
 include "calTime.php";
 
-// Redirect if test conditions are not met
+
 if ($_SESSION['exittest'] == "off") {
-	header("location: question_each?Qno=0");
+	header("location: " . $_SESSION['base_url'] .  "student/question_each?Qno=".base64_encode(0));
+	exit();
+} else if ($_SESSION['exittest'] == "off" && $_SESSION['question'] == "off") {
+	header("location: ".$_SESSION['base_url']."student/res.php");
 	exit();
 }
 
-if ($_SESSION['exittest'] == "off" && $_SESSION['question'] == "off") {
-	header("location: student");
-	exit();
-}
-
-// --- Input Validation and Sanitization ---
-// echo $student_id = mysqli_real_escape_string($conn, $_SESSION['email']);
-// echo $examid = mysqli_real_escape_string($conn, $_SESSION['examid'] ?? '');
-// echo $testcode = mysqli_real_escape_string($conn, $_SESSION['testcode'] ?? '');
-// echo $noquestions = (int) ($_SESSION['noquestions'] ?? 0);
-// echo $examdate = mysqli_real_escape_string($conn, $_SESSION['examdate'] ?? '');
 $student_id = $_SESSION['email'];
 $examid = $_SESSION['examid'] ?? '';
 $testcode = $_SESSION['testcode'] ?? '';
 $noquestions = (int) ($_SESSION['noquestions'] ?? 0);
 $examdate = $_SESSION['examdate'] ?? '';
 
-// --- Score Calculation ---
-$ra = 0; // Right Answers
-$wa = 0; // Wrong Answers
-$sa = 0; // Skipped Answers
+
+$ra = 0; 
+$wa = 0; 
+$sa = 0; 
 $marks = 0;
 
 $qry1 = "select ans, student_ans from current_test where studentid='$student_id' and examid='$examid' and testcode='$testcode'";
@@ -68,11 +56,9 @@ if ($res) {
 
 // echo $wa .''. $sa .''. $ra .''. $marks .''. $noquestions .'';die;
 
-// --- Insert Exam Result ---
 date_default_timezone_set('Asia/Kolkata');
 $submission_time = date('Y-m-d H:i:s');
 
-// Sanitize variables for insertion
 
 try {
 
@@ -96,12 +82,31 @@ try {
 	die;
 }
 
-// --- Cleanup (Delete records from temporary tables) ---
 $qry_delete_current = "delete from current_test where studentid='$student_id' and examid='$examid' and testcode='$testcode';";
 if ($conn->query($qry_delete_current)) {
+
+	
+    $qry1 = "update test_link set completed=1,login_status=0 where studentid='$student_id' and examid='$examid' and testcode='$testcode'";
+    $conn->query($qry1);
+
+
 	unset($_SESSION['total_answer']);
 	unset($_SESSION['exittest']);
 	unset($_SESSION['question']);
+	unset($_SESSION['test_end_timestamp']);
+	unset($_SESSION['examid']);
+	unset($_SESSION['testcode']);
+	unset($_SESSION['examdate']);
+	unset($_SESSION['starttime']);
+	unset($_SESSION['endtime']);
+	unset($_SESSION['buffertime']);
+	unset($_SESSION['duration']);
+	unset($_SESSION['lock_status']);
+	unset($_SESSION['all_question']);
+
+	if(isset($_SESSION['auto-submit']) && $_SESSION['auto-submit'] == 1){
+		unset($_SESSION['auto-submit']);
+	}
 
 	echo 1;
 	die;

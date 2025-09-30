@@ -4,9 +4,9 @@ include("dashboard.php");
 include("connection.php");
 if( !isset($_SESSION['u_type']) ) {
     header("location:" . $_SESSION['base_url'] . 'student/index.php');
-} else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "student") {
+} else if (isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "student") {
   header("location:" . $_SESSION['base_url'] . "student/container.php");
-} else if ($_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "teacher") {
+} else if (isset($_SESSION['u_type']) &&  $_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "teacher") {
   $_SESSION['view_f'] == 1 ? header("location:" . $_SESSION['base_url'] . "container.php") : header("location:" . $_SESSION['base_url'] . "editprofile.php");
 }else {
   if (session_status() == PHP_SESSION_NONE) {

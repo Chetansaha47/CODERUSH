@@ -5,7 +5,7 @@ if (!isset($_SESSION['email'])) {
 }
 include "connection.php";
 
-// print_r($_SESSION); die;
+// print_r($_POST); die;
 
 $student_id = $_SESSION['email'];
 if (isset($_SESSION['noquestions'])) {
@@ -25,7 +25,8 @@ if (isset($_SESION['total_answer'])) {
 if (isset($_POST['answer-save'])) //For Save Answer
 {
 
-    $questionno = $_POST['questionno'] + 1;
+    $qno = base64_decode($_POST['questionno']);
+    $questionno = $qno + 1;
     $answer = $_POST['answer'];
 
     // echo $student_id.'<br>';
@@ -68,19 +69,20 @@ if (isset($_POST['answer-save'])) //For Save Answer
 
         switch ($questionno) {
             case $count:
-                header("location: question_each.php?Qno=0");
+                header("location: question_each.php?Qno=".base64_encode(0));
                 break;
             default:
-                header("location: question_each.php?Qno=" . $questionno);
+                header("location: question_each.php?Qno=" . base64_encode($questionno));
                 break;
         }
 
     } else {
-        header("location:question_each.php?Qno=" . $questionno - 1);
+        header("location:question_each.php?Qno=" . base64_encode($questionno - 1));
     }
 } else if (isset($_POST['submit-exit'])) // For Submit and Exit
 {
-    $questionno = $_POST['questionno'] + 1;
+    $qno = base64_decode($_POST['questionno']);
+    $questionno = $qno + 1;
     $answer = $_POST['answer'];
 
     $qry1 = "update current_test set student_ans='$answer' where ques_no='$questionno' and studentid='$student_id' and examid='$examid' and testcode='$testcode'";
@@ -103,19 +105,15 @@ if (isset($_POST['answer-save'])) //For Save Answer
 
     echo 1;
     die;
-} else if (isset($_GET['qno'])) // For Auto Submit
+} else if (isset($_POST['auto-save']) && $_POST['auto-save'] == true) // For Auto Submit
 {
-    $questionno = $_GET['qno'];
-    $answer = $_GET['ans'];
+    $questionno = base64_decode($_POST['qno']);
+    $answer = $_POST['ans'];
     $qry1 = "update current_test set student_ans='$answer' where ques_no='$questionno' and studentid='$student_id' 
         and examid='$examid' and testcode='$testcode'";
     //echo $qry1;
 
     $conn->query($qry1);
-
-    $qry1 = "update test_link set completed=1,login_status=0 where studentid='$student_id' and examid='$examid' and testcode='$testcode'";
-    $conn->query($qry1);
-
 
     ////////// SET SESSION VARIABLE FOR EACH PAGE ////////////////////////
     $_SESSION['student'] = "on";
@@ -123,9 +121,14 @@ if (isset($_POST['answer-save'])) //For Save Answer
     $_SESSION['marks'] = "on";
     $_SESSION['question'] = "off";
     $_SESSION['exittest'] = "on";
+    $_SESSION["auto-submit"] = 1;
     /////////////////////////////////////////////////////////////////////////
 
     header("location:exitTest.php");
+    echo 1; 
+    die;
+} else {
+    header("location:question_each.php?Qno=" . base64_encode(0));
 }
 
 ?>

@@ -6,275 +6,307 @@ session_start();
 <html lang="en">
 
 <head>
-  <!-- Required meta tags -->
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <title>Moderator Registration Form</title>
-  <!-- plugins:css -->
-  <link rel="stylesheet" href="assets/vendors/iconfonts/mdi/css/materialdesignicons.min.css">
-  <link rel="stylesheet" href="assets/vendors/iconfonts/ionicons/dist/css/ionicons.css">
-  <link rel="stylesheet" href="assets/vendors/iconfonts/flag-icon-css/css/flag-icon.min.css">
-  <link rel="stylesheet" href="assets/vendors/css/vendor.bundle.base.css">
-  <link rel="stylesheet" href="assets/vendors/css/vendor.bundle.addons.css">
-  <!-- endinject -->
-  <!-- plugin css for this page -->
-  <!-- End plugin css for this page -->
-  <!-- inject:css -->
-  <link rel="stylesheet" href="assets/css/shared/style.css">
-  <!-- endinject -->
-  <!-- Layout styles -->
-  <link rel="stylesheet" href="assets/css/demo_1/style.css">
-  <!-- End Layout styles -->
-  <link rel="shortcut icon" href="assets/images/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Registration</title>
+  <link rel="shortcut icon" href="<?= $_SESSION['base_url']; ?>assets/images/favicon.ico" />
+
+  <!-- Bootstrap 3.3.0 CSS -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap.min.css">
+
+  <!-- Optional icons -->
+  <link rel="stylesheet"
+    href="<?= $_SESSION['base_url']; ?>assets/vendors/iconfonts/mdi/css/materialdesignicons.min.css">
+
+  <style>
+    body {
+      background: #f5f7fa;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    .header-banner {
+      text-align: center;
+      background: #fff;
+      border-bottom: 3px solid #337ab7;
+      padding: 20px 0;
+      margin-bottom: 30px;
+    }
+
+    .header-banner img {
+      height: 90px;
+      margin: 0 20px;
+    }
+
+    .header-title {
+      font-weight: 600;
+      font-size: 18px;
+      margin-top: 10px;
+    }
+
+    .header-sub {
+      font-style: italic;
+      color: #555;
+      margin-top: 5px;
+    }
+
+    .panel-custom {
+      background: #fff;
+      border-radius: 8px;
+      padding: 25px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, .1);
+    }
+
+    .checkbox label {
+      font-weight: normal;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .btn-primary {
+      border-radius: 6px;
+    }
+
+    .footer-banner {
+      background: #2c3e50;
+      color: #fff;
+      padding: 15px 0;
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    #protection-alert {
+      display: none;
+      position: fixed;
+      bottom: 100px;
+      /* Position it above the footer */
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #d9534f;
+      /* Bootstrap's 'danger' red */
+      color: white;
+      padding: 15px;
+      border-radius: 5px;
+      z-index: 10002;
+      /* High z-index to appear on top */
+      font-size: 16px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+  </style>
+
   <script type="text/javascript">
     function handleData() {
       var form_data = new FormData(document.querySelector("form"));
-      var valid = true;
       if (!form_data.has("category[]")) {
-        valid = confirm('You have not select any single subject choice');
+        valid = confirm('You have not selected any single subject choice');
         document.getElementById("chk_option_error").style.visibility = "visible";
-        return valid;
-      }
-      else {
+        return false;
+      } else {
         document.getElementById("chk_option_error").style.visibility = "hidden";
-        return valid;
-      }
-
-    }
-    function comboCheck() {
-      var dept = document.forms["form1"]["dept"].value;
-      if (dept == 'Select Department') {
-        var test = confirm("Shuld select at least one depertment");
-        //alert(test);
-        if (test == true) {
-          //return true;
-          document.getElementsByName("dept").focus();
-        }
-        else {
-          return false;
-        }
-        //document.getElementById("Password").style.backgroundColor="yellow";
-
+        return true;
       }
     }
     function validateForm() {
       var pass = document.forms["form1"]["Password"].value;
       var repass = document.forms["form1"]["RePassword"].value;
-      if ((pass == null || pass == "") && (repass == null || repass == "")) {
+      if ((pass === "") || (repass === "")) {
         alert("Re-Password must be filled out...");
         return false;
-      }
-      else if (pass != repass) {
+      } else if (pass !== repass) {
         alert("Password and Re-Password must be same...");
         return false;
+      } else {
+        return true;
       }
     }
 
-    function lenCheck() {
-      var pass = document.forms["form1"]["Password"].value;
-      if (pass.length < 5) {
-        alert("Password must not be less than 5 character length....");
-        document.getElementById("Password").style.backgroundColor = "yellow";
-        document.getElementsByName("Password").focus();
+    function registerStudent() {
+      if (handleData() && validateForm()) {
+        $.ajax({
+          url: 'stu_sign.php',
+          type: 'POST',
+          data: new FormData(document.querySelector("form")),
+          contentType: false,
+          processData: false,
+          success: function (response) {
+
+            if (response == 1) {
+              alert('Registration Completed Successfully! WELCOME to CODERUSH-<?= date('Y'); ?>');
+              window.location.href = '<?= $_SESSION['base_url']; ?>student/container.php';
+            } else if(response == -2){ 
+              alert('Please fill all the mandatory fields to continue!');
+            } else if(response == -3){ 
+              alert('Password must be at least 5 characters long!');
+            } else if(response == -1){ 
+              alert('Email ID or Class Roll or University Roll already registered! Please use another one.');
+            } else if(response.startsWith("Error")) {
+              alert('Server has got an issue while validating your data. Try again!');
+            } else {
+              // Show the error message returned from the server
+              alert(response);
+            }
+          },
+          error: function (xhr, status, error) {
+            // Handle error response
+            console.error('Registration failed:', error);
+            // Optionally, show an error message to the user
+          }
+        });
+      } else {
+        alert('Please fill the mandatory fields to continue.');
+        return false;
       }
     }
   </script>
 </head>
 
 <body>
-  <!-- Banner -->
-  <div class="footer-copyright text-center py-5">
-    <table border="0" align="center">
-      <tr>
-        <td rowspan=2>
-          <img src="Static Images\Screenshot 2024-01-17 194204.png" alt="FIEM" height="90px" weidth="90px" align="left">
-        </td>
-        <td>
-          FUTURE INSTITUTE OF ENGINEERING AND MANGEMENT (CA DEPARTENT)
-        </td>
-        <td rowspan=2>
-          <img src="Static Images\Screenshot 2024-01-17 194204.png" height="90px" weidth="90px" alt="FIEM" align="left">
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <h5 align="center"><em>Hope to have some awesome sharing of knowledge!</em></h5>
-        </td>
-      </tr>
-    </table>
+  <!-- Header with both images -->
+  <div class="header-banner">
+    <img src="<?= $_SESSION['base_url']; ?>assets/images/ca-main.png" alt="FIEM Left">
+    <span class="header-title">
+      FUTURE INSTITUTE OF ENGINEERING AND MANAGEMENT (CA DEPARTMENT)
+    </span>
+    <img src="<?= $_SESSION['base_url']; ?>Static Images/Screenshot 2024-01-17 194204.png" alt="FIEM Right">
+    <div class="header-sub">Hope to have some awesome sharing of knowledge!</div>
   </div>
-  <!-- Banner end stu_sign.php-->
-  <div class="container-scroller">
-    <div class="container-fluid page-body-wrapper full-page-wrapper">
-      <div class="content-wrapper d-flex align-items-center auth register-bg-1 theme-one">
-        <div class="row w-100">
-          <div class="col-lg-4 mx-auto">
-            <h3 class="text-center mb-4">Student Registration Form</h3>
-            <div class="auto-form-wrapper">
-              <form action="stu_sign.php" method="post" name="form1" onsubmit="return (validateForm());">
-                <div class="form-group">
-                  <div class="input-group">
-                    <input type="text" class="form-control" name="studentname" placeholder="Full Name" required>
-                    <div class="input-group-append">
-                      <span class="input-group-text">
-                        <i class="mdi mdi-check-circle-outline"></i>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <div class="form-group">
-                  <div class="input-group">
-                    <select class="form-control" name="dept" required>
-                      <option>Select Department</option>
-                      <option>BCA</option>
-                      <option>MCA</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="form-group">
-                  <div class="input-group">
-                    <input type="text" class="form-control" placeholder="Admission Year" name="year" required>
-                    <div class="input-group-append">
-                      <span class="input-group-text">
-                        <i class="mdi mdi-check-circle-outline"></i>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <div class="form-group">
-                  <div class="input-group">
-                    <input type="text" class="form-control" placeholder="Class Roll" name="classroll" required>
-                    <div class="input-group-append">
-                      <span class="input-group-text">
-                        <i class="mdi mdi-check-circle-outline"></i>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <div class="form-group">
-                  <div class="input-group">
-                    <input type="text" class="form-control" placeholder="University Roll" name="uniroll" required>
-                    <div class="input-group-append">
-                      <span class="input-group-text">
-                        <i class="mdi mdi-check-circle-outline"></i>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <div class="form-group">
-                  <div class="input-group">
-                    <input type="email" class="form-control" placeholder="Emailid (will be your user id)" name="Emailid"
-                      required>
-                    <div class="input-group-append">
-                      <span class="input-group-text">
-                        <i class="mdi mdi-check-circle-outline"></i>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <div class="form-group">
-                  <div class="input-group">
-                    <input type="password" class="form-control" placeholder="Password(should greater than 5)" id="pass"
-                      name="Password" onfocusout="lenCheck()" required>
-                    <div class="input-group-append">
-                      <span class="input-group-text">
-                        <i class="mdi mdi-check-circle-outline"></i>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <div class="form-group">
-                  <div class="input-group">
-                    <input type="password" class="form-control" placeholder="Confirm Password" name="RePassword"
-                      required>
-                    <div class="input-group-append">
-                      <span class="input-group-text">
-                        <i class="mdi mdi-check-circle-outline"></i>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <div class="form-group">
-                  <div class="input-group">
-                    <p style="text-align:left; font-size: 14px; color:black; font-weight:bold">Preffered
-                      Area:&nbsp;&nbsp;&nbsp;</p>
-                    <label class="form-check-label"><br>
-                      <?php
-                      include("connection.php");
-                      $sql = "SELECT * FROM tab_category where v_type='v'";
-                      $data = $conn->query($sql)->fetchAll(PDO::FETCH_BOTH);
-                      if ($data > 0) {
-                        foreach ($data as $row) {
-                          ?>
-                          <br>
 
-                          <input type="checkbox" name="category[]" value="<?php echo $row['C_NAME']; ?>">
-                          <?php echo $row['C_NAME']; ?>
-                          <?php
-                        }
-                      }
-                      ?>
-                    </label>
-                  </div>
-                </div>
-                <br><br>
-                <br><br><br>
-                <div class="form-group">
-                  <input class="btn btn-primary submit-btn btn-block" type="submit" value="Register" name="submit">
-                </div>
-                <div class="text-block text-center my-3">
-                  <span class="text-small font-weight-semibold">Already have and account ?</span>
-                  <a href="index.php" class="text-black text-small">Login</a>
-                </div>
-              </form>
+  <div class="container">
+    <div class="row">
+      <div class="col-sm-6 col-sm-offset-3">
+        <div class="panel-custom">
+          <h3 class="text-center">Student Registration Form</h3>
+          <hr>
+          <form method="post" name="form1" onsubmit="return false">
+            <div class="form-group">
+              <input type="text" class="form-control" name="studentname" placeholder="Full Name" required>
+            </div>
+            <div class="form-group">
+              <select class="form-control" name="dept" id="dept" required>
+                <option disabled selected>Select Department</option>
+                <option value="CA-(BCA)">BCA</option>
+                <option value="CA-(MCA)">MCA</option>
+                <option value="BTech-CSE">CSE</option>
+                <option value="BTech-CSDS">CSDS</option>
+                <option value="BTech-ECE">ECE</option>
+                <option value="BTech-IT">IT</option>
+                <option value="Others">Others</option>
+              </select>
+              <input type="text" class="form-control" id="depto" name="depto" placeholder="Enter your department"
+                style="display:none; margin-top:10px;">
+            </div>
+            <div class="form-group">
+              <input type="text" class="form-control" placeholder="Admission Year" name="year" required>
+            </div>
+            <div class="form-group">
+              <input type="text" class="form-control" placeholder="Class Roll" name="classroll" required>
+            </div>
+            <div class="form-group">
+              <input type="text" class="form-control" placeholder="University Roll" name="uniroll">
+            </div>
+            <div class="form-group">
+              <input type="email" class="form-control" placeholder="Email ID (will be your user id)" name="Emailid"
+                required>
+            </div>
+            <div class="form-group">
+              <input type="password" class="form-control" placeholder="Password (min 5 chars)" id="Password"
+                name="Password" required>
+            </div>
+            <div class="form-group">
+              <input type="password" class="form-control" placeholder="Confirm Password" name="RePassword" required>
+            </div>
+
+            <div class="form-group">
+              <label><strong>Preferred Area:</strong></label>
               <?php
-              if (isset($_SESSION['message_pass'])) {
-                echo $_SESSION['message_pass'] . "<br>";
-                unset($_SESSION['message_pass']);
-              }
-              if (isset($_SESSION['message_unique'])) {
-                echo $_SESSION['message_unique'] . "<br>";
-                unset($_SESSION['message_unique']);
-              }
-              if (isset($_SESSION['success'])) {
-                echo $_SESSION['success'] . "<br>";
-                unset($_SESSION['success']);
+              include("connection.php");
+              $sql = "SELECT * FROM tab_category where v_type='v'";
+              $data = $conn->query($sql)->fetchAll(PDO::FETCH_BOTH);
+              if ($data > 0) {
+                foreach ($data as $row) {
+                  echo '<div class="checkbox">
+                            <label><input type="checkbox" name="category[]" value="' . $row['C_NAME'] . '"> ' . $row['C_NAME'] . '</label>
+                          </div>';
+                }
               }
               ?>
+              <small id="chk_option_error" style="color:red; visibility:hidden;">Please select at least one
+                option</small>
             </div>
-          </div>
+
+            <button name="submit" class="btn btn-primary btn-block" onclick="registerStudent()">Register</button>
+
+            <div class="text-center" style="margin-top:15px;">
+              Already have an account? <a href="<?= $_SESSION['base_url']; ?>student/index.php">Login</a>
+            </div>
+          </form>
+
+          <?php
+          if (isset($_SESSION['message_pass'])) {
+            echo "<br>" . $_SESSION['message_pass'];
+            unset($_SESSION['message_pass']);
+          }
+          if (isset($_SESSION['message_unique'])) {
+            echo "<br>" . $_SESSION['message_unique'];
+            unset($_SESSION['message_unique']);
+          }
+          if (isset($_SESSION['success'])) {
+            echo "<br>" . $_SESSION['success'];
+            unset($_SESSION['success']);
+          }
+          ?>
+
+          <div id="protection-alert">Right click is prohibited.</div>
         </div>
       </div>
-      <!-- content-wrapper ends -->
     </div>
-    <!-- page-body-wrapper ends -->
   </div>
-  <!-- container-scroller -->
-  <!-- Banner -->
-  <div class="footer-copyright text-center py-5">
-    <table border="0" align="center">
-      <tr>
 
-        <td>
-          © 2024 Copyright: FUTURE INSTITUTE OF ENGINEERING AND MANGEMENT (CA DEPARTENT)
-        </td>
-
-      </tr>
-      <tr>
-
-      </tr>
-    </table>
+  <div class="footer-banner">
+    © 2024 FUTURE INSTITUTE OF ENGINEERING AND MANAGEMENT (CA DEPARTMENT)
   </div>
-  <!-- Banner end -->
-  <!-- plugins:js -->
-  <script src="assets/vendors/js/vendor.bundle.base.js"></script>
-  <script src="assets/vendors/js/vendor.bundle.addons.js"></script>
-  <!-- endinject -->
-  <!-- inject:js -->
-  <script src="assets/js/shared/off-canvas.js"></script>
-  <script src="assets/js/shared/misc.js"></script>
-  <!-- endinject -->
-  <script src="assets/js/shared/jquery.cookie.js" type="text/javascript"></script>
+
+  <script>
+    let deptSelect = document.querySelector('select#dept');
+    let deptInput = document.querySelector('input#dept');
+
+    deptSelect.addEventListener('change', function () {
+      if (this.value === 'Others') {
+        // Hide select and show text field
+        deptSelect.style.display = 'none';
+        deptInput.style.display = 'block';
+        deptInput.required = true;
+        deptInput.focus();
+      } else {
+        // If user reselects from text back to select (optional reset)
+        deptInput.style.display = 'none';
+        deptSelect.style.display = 'block';
+        deptInput.required = false;
+      }
+    });
+
+    const alertBox = document.getElementById('protection-alert');
+
+    function showProtectionAlert(message = "Right click is prohibited.") {
+      alertBox.textContent = message;
+      if (alertBox.style.display !== 'block') {
+        alertBox.style.display = 'block';
+        setTimeout(() => {
+          alertBox.style.display = 'none';
+        }, 3000); // Hide the alert after 3 seconds
+      }
+    }
+
+    // 1. Disable Right-Click Context Menu
+    // document.addEventListener('contextmenu', function (e) {
+    //   e.preventDefault();
+    //   showProtectionAlert();
+    // });
+  </script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
 </body>
 
 </html>

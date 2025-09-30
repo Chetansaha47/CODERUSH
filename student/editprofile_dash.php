@@ -1,223 +1,157 @@
-<?php  
-    session_start();
-    if(!isset($_SESSION['email'])){
+<?php
+session_start();
+if (!isset($_SESSION['email'])) {
     header("location:index.php");
-    }
-    include("connection.php");
-    include("dashboard.php"); 
-    $email_id = $_SESSION['email'];
-    //echo $student_id;
-    $sel="SELECT * FROM tab_userprof WHERE email='$email_id' and v_lock='v'";
-     $data = $conn->query($sel)->fetchAll(PDO::FETCH_BOTH);
-                        if($data > 0)
-                        {
-                          foreach($data as $row){
-                    ?>
- <div class="main-panel">
-      <div class="content-wrapper">
-            <!-- Page Title Header Starts-->
+    exit();
+}
+
+if (isset($_SESSION["examid"]) && !empty($_SESSION["examid"])) {
+    header("location: question_each.php?Qno=" . base64_encode(0));
+}
+
+include("connection.php");
+include("dashboard.php");
+
+// --- Securely Fetch User Profile ---
+// Use prepared statements to prevent SQL injection
+$stmt = $conn->prepare("SELECT * FROM tab_userprof WHERE email = :email AND v_lock = 'v'");
+$stmt->execute([':email' => $_SESSION['email']]);
+$user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+// If no user is found, handle it gracefully
+if (!$user) {
+    // You can redirect or show an error message
+    die("Error: User profile not found or account is not verified.");
+}
+?>
+
+<div class="main-panel">
+    <div class="content-wrapper">
         <div class="row">
-        <div class="col-md-12 d-flex align-items-stretch grid-margin">
-            <div class="row flex-grow">
-                <div class="col-12">
-                  <div class="card">
+            <div class="col-lg-7 grid-margin stretch-card">
+                <div class="card">
                     <div class="card-body">
                         <h2 class="card-title">User Details</h2>
                         <div class="form-group">
-                           <label >Mail id</label>
-                           <input type="text" class="form-control" id="username" value="<?php echo $row['email']; ?>" readonly>
+                            <label>Mail id</label>
+                            <input type="text" class="form-control" value="<?= htmlspecialchars($user['email']); ?>"
+                                readonly>
                         </div>
                         <div class="form-group">
-                            <label for="class_roll">Class Roll</label>
-                            <input type="text" class="form-control" id="class_roll" value="<?php echo $row['classroll']; ?>" readonly>
-                            </div>
-                        <div class="form-group">
-                            <label for="university_roll">University Roll</label>
-                            <input type="text" class="form-control" id="university_roll" value="<?php echo $row['uniroll']; ?>" readonly>
+                            <label>Class Roll</label>
+                            <input type="text" class="form-control" value="<?= htmlspecialchars($user['classroll']); ?>"
+                                readonly>
                         </div>
-                       
                         <div class="form-group">
+                            <label>University Roll</label>
+                            <input type="text" class="form-control" value="<?= htmlspecialchars($user['uniroll']); ?>"
+                                readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Department</label>
+                            <input type="text" class="form-control" value="<?= htmlspecialchars($user['dept']); ?>"
+                                readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Admission Year</label>
+                            <input type="text" class="form-control"
+                                value="<?= htmlspecialchars($user['admission_year']); ?>" readonly>
+                        </div>
 
-                            <label for="dept">Department</label>
-                            <input type="text" class="form-control" id="dept" value="<?php echo $row['dept']; ?>" readonly>
-                        </div>
-                        <div class="form-group">
-                            <label for="admission_year">Admission Year</label>
-                            <input type="text" class="form-control" id="admission_year" value="<?php echo $row['admission_year']; ?>" readonly>
-                        </div>
-                    </div> 
-                </div>
-            </div>
-            </div>
-            <div class="col-md-6 d-flex align-items-stretch grid-margin">
-               <div class="col-12">
-               <div class="card">
-                   <div class="card-body">
-                        <h4 class="card-title">Change Password</h4>
-                         <form class="forms-sample" action="profileaction_dash.php" method="post">
-                            <div class="form-group">
-                                <div class="table-responsive">
-                                    <div class="form-group">
-                                        <label for="new_password">New Password</label>
-                                        <input type="text" value="<?php echo $row['pass']; ?>" class="form-control" name="new_password" placeholder="Enter New Phone Number" required>
-                                    </div>
-                                    <div class="form-group">
-                                            <label for="confirm_password">Confirm Password</label>
-                                            <input type="text" maxlength="10" size="10" class="form-control" name="confirm_password" placeholder="Enter New Phone Number" required>
-                                                    <?php
-                                                        if(isset($_SESSION['pass']))
-                                                        {
-                                                            echo $_SESSION['pass'];
-                                                            unset($_SESSION['pass']);
-                                                        }
-                                                    ?>
-                                        </div>
-                                </div>
-                                        <input type="submit" class="btn" name="updatepass" value="Update Password" style="background-color: #356449; color: white; font-weight: bold;">
-                            </form><br>
-                    <div class="form-group"><br><br>
-                        <h4 class="card-title">Change Contact Number</h4>
-                         <form class="forms-sample" action="profileaction_dash.php" method="post">
-                            <div class="form-group">
-                                <div class="table-responsive">
-                                    <div class="form-group">
-                                        <label for="new_contact">Alternative Contact Number</label>
-                                        <input type="text" name="contact" class="form-control"  value="<?php echo $row['alt_phone'];?>" placeholder="Enter Alternative Phone Number">
-                                        <?php
-                                            if(isset($_SESSION['msg']))
-                                            {
-                                                echo $_SESSION['msg'];
-                                                unset($_SESSION['msg']);
-                                            }
-                                        ?>
-                                    </div>
-                                    </div>
-                                    <input type="submit"  name="alt_contact" class="btn btn-success"  value="Update Contact Number" style="background-color: #356449; color: white; font-weight: bold;">
-                            </div> 
-                        </form><br>  
-                  </div>
-                </div>
-                </div>
-            </div>
-        </div>
-        </div>
-        </div>
-        </div>
+                        <hr class="mt-4 mb-4">
 
-        <div class="row">
-        <div class="col-md-4 d-flex align-items-stretch grid-margin">
-            <div class="col-12">
-            <div class="card">
-              <div class="card-body">
-              <h4 class="card-title">Change Profile Picture</h4><br>
-              <?php
-					$image = "images\Default_Profile_Image.jpg";
-					if($row['photo']!= null)
-					{
-						$image = "profile-images\\".$row['photo'];
-					}
-				?>
-				<div class="form-group">
-                            <label for="formFile" class="form-label">Upload Your Profile Picture</label>
-                    </div>
-                    <div class="form-group">
-                        <img src="<?php echo $image; ?>" class="img-thumbnail float-right" alt="Profile Picture" style="width:200px; height: 200px;">
-                    </div>
-                <form action="profileaction_dash.php" method="post" enctype="multipart/form-data">
-                        
-                            <div class="form-group">
-                            <input class="form-control" type="file" id="formFile" name="studentphoto">
+                        <h4 class="card-title">Area of Interest</h4>
+                        <form action="profileaction_dash.php" method="post">
                             <?php
-                                if(isset($_SESSION['status']))
-                                {
-                                    echo $_SESSION['status'];
-                                    unset($_SESSION['status']);
+                            // Fetch student's current interests
+                            $stmt_interests = $conn->prepare("SELECT cname FROM category_student WHERE sid = :sid");
+                            $stmt_interests->execute([':sid' => $user['email']]);
+                            $user_interests = $stmt_interests->fetchAll(PDO::FETCH_COLUMN);
+
+                            // Fetch all available categories
+                            $stmt_categories = $conn->prepare("SELECT C_NAME FROM tab_category WHERE v_type = 'v'");
+                            $stmt_categories->execute();
+                            $all_categories = $stmt_categories->fetchAll(PDO::FETCH_ASSOC);
+
+                            if ($all_categories) {
+                                foreach ($all_categories as $category) {
+                                    $c_name = htmlspecialchars($category['C_NAME']);
+                                    $checked = in_array($category['C_NAME'], $user_interests) ? "checked" : "";
+                                    echo "<div><input type='checkbox' name='category[]' value='{$c_name}' {$checked}> <label>{$c_name}</label></div>";
                                 }
+                            }
                             ?>
-                        </div>
-                        <div class="form-group">
-                    <input type="submit" name="upload_file" class="btn btn-success" id="picture" value="Upload Picture" style="background-color: #356449; color: white; font-weight: bold;">
+                            <button type="submit" name="sub_area" class="btn btn-success mt-3">Update Interested
+                                Areas</button>
+                        </form>
                     </div>
-                </form><br>
                 </div>
+            </div>
+
+            <div class="col-lg-5 grid-margin">
+                <div class="card stretch-card mb-4">
+                    <div class="card-body">
+                        <h4 class="card-title">Change Password</h4>
+                        <form action="profileaction_dash.php" method="post">
+                            <div class="form-group">
+                                <label for="new_password">New Password</label>
+                                <input type="password" class="form-control" name="new_password"
+                                    placeholder="Enter New Password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirm_password">Confirm Password</label>
+                                <input type="password" class="form-control" name="confirm_password"
+                                    placeholder="Confirm New Password" required>
+                                <?php if (isset($_SESSION['pass'])) {
+                                    echo '<div class="text-danger mt-1">' . htmlspecialchars($_SESSION['pass']) . '</div>';
+                                    unset($_SESSION['pass']);
+                                } ?>
+                            </div>
+                            <button type="submit" class="btn btn-primary" name="updatepass">Update Password</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card stretch-card mb-4">
+                    <div class="card-body">
+                        <h4 class="card-title">Change Contact Number</h4>
+                        <form action="profileaction_dash.php" method="post">
+                            <div class="form-group">
+                                <label for="contact">Alternative Contact Number</label>
+                                <input type="text" name="contact" class="form-control"
+                                    value="<?= htmlspecialchars($user['alt_phone']); ?>"
+                                    placeholder="Enter Alternative Phone Number">
+                                <?php if (isset($_SESSION['msg'])) {
+                                    echo '<div class="text-danger mt-1">' . htmlspecialchars($_SESSION['msg']) . '</div>';
+                                    unset($_SESSION['msg']);
+                                } ?>
+                            </div>
+                            <button type="submit" name="alt_contact" class="btn btn-primary">Update Contact</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card stretch-card">
+                    <div class="card-body">
+                        <h4 class="card-title">Change Profile Picture</h4>
+                        <?php $image = !empty($user['photo']) ? "profile-images/" . htmlspecialchars($user['photo']) : "images/Default_Profile_Image.jpg"; ?>
+                        <img src="<?= $image; ?>" class="img-thumbnail mx-auto d-block my-3" alt="Profile Picture"
+                            style="width:150px; height: 150px;">
+                        <form action="profileaction_dash.php" method="post" enctype="multipart/form-data">
+                            <div class="form-group">
+                                <label for="formFile">Upload New Picture</label>
+                                <input class="form-control" type="file" id="formFile" name="studentphoto" required>
+                                <?php if (isset($_SESSION['status'])) {
+                                    echo '<div class="text-danger mt-1">' . htmlspecialchars($_SESSION['status']) . '</div>';
+                                    unset($_SESSION['status']);
+                                } ?>
+                            </div>
+                            <button type="submit" name="upload_file" class="btn btn-primary">Upload Picture</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
         </div>
-        </div></div>
-        <div class="col-md-4 d-flex align-items-stretch grid-margin">
-        <div class="col-12">
-            <div class="card">
-              <div class="card-body">
-              <h4 class="card-title">Area of Interest</h4><br>
-                <form action="profileaction_dash.php" method="post">				
-                <?php
-						$checked_arr = array();
-						$checked_value = array();
-						$qry1 = "SELECT * FROM category_student WHERE sid='$email_id'";
-						//echo $qry1;
-						$rs=$conn->query($qry1)->fetchAll(PDO::FETCH_BOTH);
-						if($rs> 0)
-						{
-                            foreach($rs as $row)
-							{
-								$checked_arr[] = $row['cname'];
-							}
-						}
-						
-						$sel="SELECT * FROM tab_category where v_type='v'";
-						$rs=$conn->query($sel)->fetchAll(PDO::FETCH_BOTH);
-						if($rs> 0)
-						{
-                            foreach($rs as $row){
-							$checked = "";
-							if (in_array($row['C_NAME'], $checked_arr))
-							{
-								$checked = "checked";
-							}
-					?>
-					        <div>
-							    <input  type="checkbox"  name="category[]"  value="<?php echo $row['C_NAME']; ?>" <?php echo $checked ?>>
-								<label  for="flexSwitchCheckDefault"><?php echo $row['C_NAME']; ?></label>                            
-							</div>
-					<?php
-						}}
-					?>
-                  <input type="submit"  name="sub_area" class="btn btn-success"  value="Choose Interested Area" style="background-color: #356449; color: white; font-weight: bold;">
-                </form>     
-              </div>
-                        
-            <?php }} ?>
-       </div>
-      </div>
     </div>
-  </div>
- </div>
+    <?php include("footer.php"); ?>
 </div>
-</div>
-</div>
-
-        </div> 
-
-
-        <script>
-            
-            // function checkPassword() {
-            //     var new_password = document.getElementById("new_password").value;
-            //     var confirm_password = document.getElementById("confirm_password").value;
-            //     if(new_password == confirm_password)
-            //     {
-            //         window.location.href  = 'editprofileaction.php?pass='+new_password;
-            //     }
-            //     else
-            //     {
-            //         document.getElementById('danger').innerHTML = "Password Missmatch" 
-            //     }
-            // }
-            // function checkPassword(){
-            //     var alt_contact = document.getElementById("alt_contact").value;
-            //     window.location.href  = 'editprofileaction.php?alt_contact='+alt_contact;
-            // }
-            // function uploadPicture(){
-            //     var upload_file = document.getElementById("formFile").value;
-            //     window.location.href  = 'editprofileaction.php?upload_file='+upload_file;
-            // }
-        </script><?php include("footer.php")?>
-        

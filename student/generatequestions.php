@@ -11,17 +11,19 @@ try {
 	$noquestions = $_GET['noquestions'];
 	$examdate = $_GET['examdate'];
 	$starttime = $_GET['starttime'];
+	$endtime = $_GET['endtime'];
 	$buffertime = $_GET['buffertime'];
 	$duration = $_GET['duration'];
 	$lock_status = $_GET['lock_status'];
 
-	$starttime = substr($starttime, 0, -3);
+	// $starttime = substr($starttime, 0, -3);
 
 	$_SESSION['examid'] = $examid;
 	$_SESSION['testcode'] = $testcode;
 	//$_SESSION['noquestions'] = $noquestions;
 	$_SESSION['examdate'] = $examdate;
 	$_SESSION['starttime'] = $starttime;
+	$_SESSION['endtime'] = $endtime;
 	$_SESSION['buffertime'] = $buffertime;
 	$_SESSION['duration'] = $duration;
 	$_SESSION['lock_status'] = $lock_status;
@@ -87,7 +89,7 @@ try {
 		// }
 		// $_SESSION['all_question'] = $ques;
 		echo "<br> Already Generated<br>";
-		header("location:loadallquestions.php?Qno=0");
+		header("location:loadallquestions.php?Qno=" . base64_encode(0));
 
 	} else {
 		$category = [];
@@ -156,8 +158,7 @@ try {
 		}
 
 
-		// echo "<br> 1st Time Generated<br>";
-		header("location:loadallquestions.php?Qno=0");
+		header("location:loadallquestions.php?Qno=" . base64_encode(0));
 	}
 } catch (Exception $e) {
 	echo 'Message: OUTER - A | ' . $e->getMessage();

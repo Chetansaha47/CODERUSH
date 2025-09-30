@@ -4,6 +4,8 @@ if (!isset($_SESSION['email'])) {
 	header("location:index.php");
 }
 // include("dashboard.php");
+
+// print_r($_SESSION); die;
 include "calTime.php";
 include "connection.php";
 
@@ -36,279 +38,349 @@ if (isset($_SESSION['duration'])) {
 	$duration = $_SESSION['duration'];
 }
 
-if ($_SESSION['question'] == "off") {
-	header("location:student_test.php");
+if (!isset($_SESSION['examid']) || empty($_SESSION['examid'])) {
+	header("location:res.php");
 }
 
+// echo $_SESSION['starttime']. '    ' .$_SESSION['endtime']; die;
 
+date_default_timezone_set('Asia/Kolkata');
+// print_r($_SESSION); die;
+if (isset($_SESSION['examdate']) && isset($_SESSION['endtime'])) {
 
-// print_r($data); die;
-/*echo $student_id."<br>";
-echo $examid."<br>";
-echo $testcode."<br>";
-echo $noquestions."<br>";
-echo $examdate."<br>";
-echo $starttime."<br>";
-echo $buffertime."<br>";
-echo $duration."<br>";*/
+	$exam_end_datetime_string = $_SESSION['examdate'] . ' ' . $_SESSION['endtime'];
+	$official_end_timestamp_calculated = strtotime($exam_end_datetime_string);
 
-$Qno = $_GET['Qno'];
-// echo $Qno; die;
-?>
-<style>
-	.grid-container {
-		display: grid;
-		grid-template-columns: auto auto auto;
-		padding: 100px 10px;
+	$current_timestamp = time();
 
+	if ($official_end_timestamp_calculated !== false) {
+		$exam_end_timestamp = $official_end_timestamp_calculated;
+		$remaining_time = $exam_end_timestamp - $current_timestamp;
+	} else {
+		$remaining_time = 0;
 	}
 
-	.grid-item {}
-</style>
-<script>
-	// document.addEventListener('contextmenu', event => event.preventDefault());
-</script>
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+} else {
+	$remaining_time = 0;
+}
 
-<!-- Required meta tags -->
+$js_initial_time = max(0, $remaining_time);
 
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+$Qno = base64_decode($_GET['Qno']);
 
-<!-- plugins:css -->
-<link rel="stylesheet" href="assets/vendors/iconfonts/mdi/css/materialdesignicons.min.css">
-<link rel="stylesheet" href="assets/vendors/iconfonts/ionicons/dist/css/ionicons.css">
-<link rel="stylesheet" href="assets/vendors/iconfonts/flag-icon-css/css/flag-icon.min.css">
-<link rel="stylesheet" href="assets/vendors/css/vendor.bundle.base.css">
-<link rel="stylesheet" href="assets/vendors/css/vendor.bundle.addons.css">
-<!-- endinject -->
-<!-- plugin css for this page -->
-<!-- End plugin css for this page -->
-<!-- inject:css -->
-<link rel="stylesheet" href="assets/css/shared/style.css">
-<!-- endinject -->
-<!-- Layout styles -->
-<link rel="stylesheet" href="assets/css/demo_1/style.css">
-<!-- End Layout styles -->
-<link rel="shortcut icon" href="assets/images/favicon.ico" />
+?>
+<!DOCTYPE html>
+<html lang="en">
 
-<!-- DataTables CSS -->
-<link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css">
-<link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.3.6/css/buttons.dataTables.min.css">
+<head>
+	<title>CODERUSH | Exam-Panel</title>
+	<link rel="shortcut icon" href="<?= $_SESSION['base_url']; ?>assets/images/favicon.ico" />
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+	<style>
+		.question-panel {
+			min-height: 400px;
+		}
 
-<!-- jQuery -->
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+		.question-matrix .btn {
+			margin: 5px;
+		}
 
-<!-- DataTables JS -->
-<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+		.main-container {
+			margin-top: 80px;
+			/* Adjust for fixed navbar */
+		}
+
+		#protection-alert {
+			display: none;
+			position: fixed;
+			bottom: 100px;
+			/* Position it above the footer */
+			left: 50%;
+			transform: translateX(-50%);
+			background-color: #d9534f;
+			/* Bootstrap's 'danger' red */
+			color: white;
+			padding: 15px;
+			border-radius: 5px;
+			z-index: 10002;
+			/* High z-index to appear on top */
+			font-size: 16px;
+			box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+			text-align: center;
+		}
+
+		/* New overlay style to hide content */
+		#protection-overlay {
+			display: none;
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background-color: rgba(255, 255, 255, 1);
+			color: #000;
+			z-index: 10001;
+			/* Above content, below alert */
+			justify-content: center;
+			align-items: center;
+			font-size: 2em;
+			text-align: center;
+		}
+
+		#protection-overlay.active {
+			display: flex;
+		}
+
+		/* Hide content when printing */
+		@media print {
+			body * {
+				display: none !important;
+			}
+
+			body::after {
+				content: "Printing and content capture are not allowed.";
+				color: #000;
+				font-size: 24px;
+				text-align: center;
+				display: block !important;
+				padding: 50px;
+			}
+		}
+	</style>
 </head>
 
-<body id="fullbody" onload="myFunction('<?php echo $Qno ?>','<?php echo $noquestions ?>')">
-	<nav class="navbar default-layout col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
-		<div class="text-center navbar-brand-wrapper d-flex align-items-top justify-content-center">
-			<a class="navbar-brand brand-logo" href="javascript:void(0);">
-				<img class="rounded-circle" src="<?= $_SESSION['base_url']; ?>assets/images/ca-main.png" alt="logo"
-					height="100%" width="100%" />
-			</a>
+<body>
+	<div id="protection-overlay">
+		<div>
+			<i class="fa fa-lock" style="font-size: 4em;"></i>
+			<p>Content is protected.</p>
 		</div>
-		<div class="navbar-menu-wrapper d-flex align-items-center">
-			<ul class="navbar-nav">
-				<li class="nav-item font-weight-semibold d-none d-lg-block">Help : +91 9433555690</li>
-				<!-- <li class="navbar-brand ml-5"><h3>CODERUSH 2025</h3></li> -->
-			</ul>
-		</div>
-	</nav>
-	<div class="Container grid-container">
-		<?php
-		$qry1 = "select * from current_test where studentid='$student_id' and examid='$examid' and testcode='$testcode' and student_ans <> ''";
-		$res = $conn->query($qry1);
-		//$rowcount = mysqli_num_rows( $res );
-		$rowcount = $res->rowCount();
-		?>
-		<div class="left grid-item">
-			<div class="question_matrix" style="margin: 20px 50px;">
-				<?php
-				$col = 5;
-				$row = ceil($noquestions / $col);
-				$Q_sl = 1;
+	</div>
 
-				for ($i = 0; $i < $row; $i++) {
-					for ($j = 0; $j < $col; $j++) {
-						if ($Q_sl > $noquestions) {
-							break;
-						}
-
-						$button_class = ($data[$Q_sl - 1]['student_ans'] == '') ? 'btn-info' : 'btn-dark';
-						?>
-
-						<button type="button" class="btn <?php echo $button_class; ?>" style="width:40px;"
-							onclick="selectQuestion('<?php echo $Q_sl; ?>')">
-							<strong>
-								<?php echo $Q_sl; ?>
-							</strong>
-						</button>
-
-						<?php
-						$Q_sl++;
-					}
-					echo "<br><br>";
-				}
-				?>
+	<nav class="navbar navbar-inverse navbar-fixed-top">
+		<div class="container-fluid">
+			<div class="navbar-header">
+				<a class="navbar-brand" href="#">
+					<img src="<?= $_SESSION['base_url']; ?>assets/images/ca-main.png" alt="logo"
+						style="height:30px; margin-top:-5px; border-radius:50%;">
+				</a>
+				<span class="navbar-text hidden-xs">Help: +91 9433555690</span>
 			</div>
 		</div>
-		<div class="middle grid-item">
-			<div>
-				<form name="myForm" id="myForm" action="submitanswer.php" method="post">
-					<input type="hidden" name="questionno" id="questionno" value="<?php echo $Qno; ?>">
-					<h5 class="card-title py-2">Q
-						<?php echo $data[$Qno]['ques_no'] . ". ";
-						echo $data[$Qno]['question']; ?>
-					</h5>
-					<?php
-					if (!empty($data[$Qno]['code']) && $data[$Qno]['code'] != '') {
-						$qcode = $data[$Qno]['code'];
-						?>
-						<textarea rows="10" cols="50" readonly style="background-color: #f1f1f1; width:100%;" class="mr-15"
-							disabled><?php echo $qcode; ?></textarea><br>
+	</nav>
+
+	<div class="container main-container">
+		<div class="row">
+			<div class="col-md-3 col-sm-12">
+				<div class="panel panel-default">
+					<div class="panel-heading">Question Matrix</div>
+					<div class="panel-body question-matrix text-center">
 						<?php
-					}
-
-					if ($data[$Qno]['img'] != null || !empty($data[$Qno]['img'])) {
-						$img = $data[$Qno]['img'];
-						echo "<br><img src='" . $_SESSION['base_url'] . "$img' height='200px' width='300px'/><br>";
-					}
-
-					//$ans[] = $row;
-					$opt = [$data[$Qno]['op1'], $data[$Qno]['op2'], $data[$Qno]['op3'], $data[$Qno]['op4']];
-
-					?>
-					<div class="form-check">
-						<!-- <input type="hidden" value="" name="answer" checked> -->
-
-						<?php
-						// print_r($opt); die;
-						for ($i = 0; $i < count($opt); $i++) {
-							$choice = $opt[$i];
-							// echo "<br/>";
-							// echo $choice ." ". $data[$Qno]['student_ans'];
-							switch ($choice) {
-								case $data[$Qno]['student_ans']:
-									?><input type='radio' value='<?= $choice; ?>' name='answer' id='ans_<?= $i; ?>' checked><?= $choice; ?><br><?php
-										break;
-								default:
-									?><input type='radio' value='<?= $choice; ?>' name='answer' id='ans_<?= $i; ?>'><?= $choice; ?><br><?php
-										break;
+						$col = 5;
+						$Q_sl = 1;
+						for ($i = 0; $i < ceil($noquestions / $col); $i++) {
+							for ($j = 0; $j < $col; $j++) {
+								if ($Q_sl > $noquestions)
+									break;
+								$button_class = ($data[$Q_sl - 1]['student_ans'] == '') ? ($Q_sl - 1 == $Qno ? 'btn-warning' : 'btn-info') : 'btn-success';
+								?>
+								<button type="button" class="btn btn-sm <?php echo $button_class; ?>"
+									onclick="selectQuestion('<?php echo $Q_sl; ?>')">
+									<strong><?php echo $Q_sl; ?></strong>
+								</button>
+								<?php
+								$Q_sl++;
 							}
 						}
 						?>
 					</div>
-					<br><br>
-					<div class="card text-center">
-						<div class="card">
-							<div class="card-header">
-								<input type="submit" class="btn btn-success" name="answer-save" value="Save Answer">
-								<button type="button" class="btn btn-primary" id="btn-next"
-									onclick="next('<?php echo $Qno; ?>','<?php echo $noquestions; ?>')">Next
-									Question</button>
-								<input type="button" class="btn btn-danger" name="submit-exit" value="Submit and Exit"
-									onclick="submit_and_exit();">
+				</div>
+			</div>
+
+			<div class="col-md-6 col-sm-12">
+				<form name="myForm" id="myForm" action="submitanswer.php" method="post">
+					<div class="panel panel-default question-panel">
+						<div class="panel-heading">Question No. <?php echo $data[$Qno]['ques_no']; ?></div>
+						<div class="panel-body">
+							<input type="hidden" name="questionno" id="questionno"
+								value="<?php echo base64_encode($Qno); ?>">
+
+							<p class="lead"><strong>Q.<?php echo $data[$Qno]['ques_no'] . ". "; ?></strong>
+								<?php echo $data[$Qno]['question']; ?></p>
+
+							<?php if (!empty($data[$Qno]['code'])) { ?>
+								<pre
+									style="background-color:#f8f8f8; padding:15px; border-radius:4px;"><?php echo htmlspecialchars($data[$Qno]['code']); ?></pre>
+							<?php } ?>
+
+							<?php if (!empty($data[$Qno]['img'])) { ?>
+								<div class="text-center">
+									<img src="<?= $_SESSION['base_url'] . $data[$Qno]['img']; ?>" class="img-responsive"
+										style="max-height: 250px; margin: 10px auto;" alt="Question Image">
+								</div>
+							<?php } ?>
+
+							<hr>
+							<div class="form-group">
+								<?php
+								$opt = [$data[$Qno]['op1'], $data[$Qno]['op2'], $data[$Qno]['op3'], $data[$Qno]['op4']];
+								foreach ($opt as $choice) {
+									$checked = ($choice == $data[$Qno]['student_ans']) ? 'checked' : '';
+									?>
+									<div class="radio">
+										<label>
+											<input type="radio" name="answer" value="<?= htmlspecialchars($choice); ?>"
+												<?= $checked; ?>>
+											<?= htmlspecialchars($choice); ?>
+										</label>
+									</div>
+								<?php } ?>
 							</div>
 						</div>
 					</div>
+
+					<div class="text-center well well-sm">
+						<input type="submit" class="btn btn-success" name="answer-save" value="Save Answer">
+						<button type="button" class="btn btn-primary" id="btn-next"
+							onclick="next('<?php echo $Qno; ?>','<?php echo $noquestions; ?>')">Next</button>
+						<button type="button" class="btn btn-danger" onclick="submit_and_exit();">Submit and
+							Exit</button>
+					</div>
 				</form>
 			</div>
-		</div>
-		<div class="right grid-item">
-			<p>Time Left</p>
-			<p id="countdown"></p>
-			<p>Total Question:
-				<?php echo " " . count($data); ?>
-			</p>
-			<p>Total Answered:
-				<?php echo " " . $rowcount; ?>
-			</p>
+			<?php
+			$qry1 = "select * from current_test where studentid='$student_id' and examid='$examid' and testcode='$testcode' and student_ans <> ''";
+
+			$res = $conn->query($qry1);
+
+			$rowcount = $res->rowCount();
+			?>
+
+			<div class="col-md-3 col-sm-12">
+				<div class="panel panel-default text-center">
+					<div class="panel-heading">Test Information</div>
+					<div class="panel-body">
+						<p><strong>Time Left:</strong> <span id="countdown" class="text-danger"></span></p>
+						<p><strong>Total Questions:</strong> <?php echo count($data); ?></p>
+						<p><strong>Answered:</strong> <?php echo $rowcount; ?></p>
+					</div>
+				</div>
+			</div>
 		</div>
 	</div>
+
+	<div id="protection-alert">Right click is prohibited.</div>
+
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+
 	<script>
+
 		function next(Qno, total) {
-			//alert("hi");
 			if (parseInt(Qno) == parseInt(total) - 1) {
-				//alert("Hello");
 				document.getElementById("btn-next").disabled = true;
 			}
 			else {
 				Qno = parseInt(Qno) + 1;
-				window.location = 'question_each.php?Qno=' + Qno;
-				//window.location = 'question_each/'+Qno;
-				//window.location = Qno;
+				window.location = 'question_each.php?Qno=' + btoa(Qno);
 			}
 		}
 
+		function nextCheck(Qno, total) {
+			if (parseInt(Qno) == parseInt(total) - 1) {
+				document.getElementById("btn-next").disabled = true;
+			}
+		}
+
+		nextCheck('<?= $Qno; ?>', '<?= $noquestions; ?>')
+
 		function selectQuestion(Qno) {
 			Qno = parseInt(Qno) - 1;
-			window.location = 'question_each.php?Qno=' + Qno;
-			//window.location = 'question_each.php'+Qno;
-			//window.location = Qno;
+			window.location = 'question_each.php?Qno=' + btoa(Qno);
 		}
+
 		function myFunction(Qno, total_ques) {
 			if (((parseInt(Qno)) + 1) == total_ques) {
 				document.getElementById("btn-next").disabled = true;
 			}
 		}
 
-		const startingMinutes = "<?php echo $duration ?>";
-		const countdoenEl = document.getElementById('countdown');
+		const startingTime = "<?php echo $js_initial_time; ?>";
+		const countdownEl = document.getElementById('countdown');
 
-		var lock_status = 0
-		if (localStorage.getItem("lock_status")) {
-			//lock_status = parseInt(localStorage.getItem('lock_status'))+1;
-			lock_status = localStorage.getItem('lock_status');
-			lock_status++;
-			localStorage.setItem('lock_status', lock_status);
-			//alert("Increment  "+lock_status);
-		}
-		else {
-			localStorage.setItem('lock_status', 0);
+		var time = parseInt(startingTime);
+
+		function autoSubmitAndExit() {
+			clearInterval(x);
+
+			const qno = document.getElementById("questionno").value;
+			const ans = $("input[type='radio'][name='answer']:checked").val() || '';
+
+			$.ajax({
+				type: "POST",
+				url: "<?= $_SESSION['base_url'] ?>student/submitanswer.php",
+				data: {
+					qno: qno,
+					ans: ans,
+					"auto-save": true
+				},
+				async: false,
+				success: function (response) {
+					if (response != 1) {
+						alert("Some error occurred while saving your final answer. Please contact support.");
+						return;
+					}
+					console.log("Final answer saved.");
+					alert("Time is up! Your test has been submitted automatically.");
+				},
+				error: function (xhr, status, error) {
+					console.error("Error saving final answer:", error);
+					alert("Some error occurred while saving your final answer. Please contact support.");
+				}
+			});
+
+			window.location.href = '<?= $_SESSION['base_url']; ?>student/res.php';
 		}
 
-		if (localStorage.getItem("time")) {
-			var time = localStorage.getItem('time');
+
+		if (time <= 0) {
+			autoSubmitAndExit();
 		}
-		else {
-			var time = parseInt(startingMinutes) * 60;
-		}
+
 		updateCountdown();
 		var x = setInterval(updateCountdown, 1000);
 
 		function updateCountdown() {
-			// alert(time);
-			const minutes = Math.floor((time) / 60);
-			let seconds = time % 60;
-			if (seconds < 0) {
-				clearInterval(x);
-				//localStorage.clear();
+			time--;
 
-				var qno = document.getElementById("questionno").value;
-				var ans = $("input[type='radio'][name='answer']:checked").val();
-				window.location = 'submitanswer.php?qno=' + qno + '&ans=' + ans;
+			if (time <= 0) {
+				autoSubmitAndExit();
 			}
-			else if (seconds < 10) {
-				countdoenEl.innerHTML = `${minutes} : 0${seconds}`;
-				time--;
-				localStorage.setItem('time', time);
-			}
-			else {
-				countdoenEl.innerHTML = `${minutes} : ${seconds}`;
-				time--;
-				localStorage.setItem('time', time);
-			}
+
+			let tempTime = time;
+
+			const hours = Math.floor(tempTime / 3600);
+			tempTime %= 3600;
+
+			const minutes = Math.floor(tempTime / 60);
+			const seconds = tempTime % 60;
+
+			const formattedHours = hours < 10 ? `0${hours}` : hours;
+			const formattedMinutes = minutes < 10 ? `0${minutes}` : minutes;
+			const formattedSeconds = seconds < 10 ? `0${seconds}` : seconds;
+
+			countdownEl.innerHTML = `${formattedHours} : ${formattedMinutes} : ${formattedSeconds}`;
 		}
 
 		document.onkeydown = function (e) {
 			return false;
 		}
 
-		function submit_and_exit() {
+		function submit_and_exit(type = 0) {
 			let form_data = new FormData(document.getElementById('myForm'));
 			form_data.append('submit-exit', true);
 			$.ajax({
@@ -324,9 +396,13 @@ $Qno = $_GET['Qno'];
 							url: "exitTest.php",
 							success: function (response) {
 								if (response == 1) {
-									alert("You have submitted the test. Thank you.");
+									if (type == 0) {
+										alert("You have submitted the test. Thank you. We hope for the best");
+									} else {
+										alert("Your test has been submitted due to violation of exam rules.");
+									}
 									localStorage.clear();
-									window.location.href = '<?= $_SESSION['base_url']; ?>student/container.php';
+									window.location.href = '<?= $_SESSION['base_url']; ?>student/res.php';
 								}
 								else {
 									alert("Some error occured -- A1");
@@ -350,8 +426,145 @@ $Qno = $_GET['Qno'];
 				}
 			});
 		}
+
+		const alertBox = document.getElementById('protection-alert');
+		const overlay = document.getElementById('protection-overlay');
+
+		function showProtectionAlert(message = "Right click is prohibited.") {
+			alertBox.textContent = message;
+			if (alertBox.style.display !== 'block') {
+				alertBox.style.display = 'block';
+				setTimeout(() => {
+					alertBox.style.display = 'none';
+				}, 3000); // Hide the alert after 3 seconds
+			}
+		}
+
+		// 1. Disable Right-Click Context Menu
+		document.addEventListener('contextmenu', function (e) {
+			e.preventDefault();
+			showProtectionAlert();
+		});
+
+		// 2. Listen for key presses to block common shortcuts
+		document.addEventListener('keydown', function (e) {
+			if (e.ctrlKey && ['s', 'p', 'c', 'u'].includes(e.key.toLowerCase()) || e.key === 'F12') {
+				e.preventDefault();
+				showProtectionAlert();
+			}
+		});
+
+		// 3. Detect Print Screen key press
+		document.addEventListener('keyup', function (e) {
+			if (e.key === 'PrintScreen') {
+				navigator.clipboard.writeText('').catch(err => {
+					console.warn('Could not clear clipboard:', err);
+				});
+				showProtectionAlert();
+			}
+		});
+
+		// 4. NEW: Add overlay when window loses focus
+		window.addEventListener('blur', function () {
+			overlay.classList.add('active');
+		});
+
+		// 5. NEW: Remove overlay when window regains focus
+		window.addEventListener('focus', function () {
+			overlay.classList.remove('active');
+		});
+
+		// 6. Copy Paste prohibited
+		document.addEventListener('selectstart', function (e) {
+			e.preventDefault();
+			showProtectionAlert("Text selection is disabled.");
+		});
+
+		// 7. Disable Tab Switching
+		(function () {
+			const warnLimit = 1;   // max tab switches allowed
+			let count = <?= $_SESSION['ct']; ?>;
+			let navigatingAway = false;  // flag to ignore genuine navigation
+
+			window.addEventListener("beforeunload", () => {
+				navigatingAway = true;
+			});
+
+			document.addEventListener("visibilitychange", () => {
+				if (document.hidden && !navigatingAway) {
+					count++;
+					// update session via AJAX
+					fetch("tab_change_tracker.php", {
+						method: "POST",
+						headers: { "Content-Type": "application/json" },
+						body: JSON.stringify({ action: "increment" })
+					});
+
+					if (count > warnLimit) {
+						submit_and_exit(1);
+					} else {
+						showProtectionAlert("Warning: Changing tabs is not allowed. Next time test will be submitted.");
+					}
+				}
+			});
+		})();
+
+		// 8. Prevent Back Navigation
+		window.history.forward();
+
 	</script>
-	<div>
-		<div>
-			<div>
-				<?php include "footer.php" ?>
+
+	<style>
+		body {
+			/* Add padding to the bottom to prevent the fixed footer from overlapping content */
+			padding-bottom: 80px;
+		}
+
+		#footer {
+			position: fixed;
+			bottom: 0;
+			width: 100%;
+			height: 80px;
+			background-color: #222;
+			/* Equivalent to bg-dark */
+			color: #9d9d9d;
+			/* Equivalent to text-white-50 */
+			padding-top: 20px;
+		}
+
+		.social-link {
+			transition: transform 0.2s ease-in-out, color 0.2s ease-in-out;
+			font-size: 24px;
+			/* Larger icon size */
+			color: #9d9d9d;
+			margin-left: 15px;
+		}
+
+		.social-link:hover,
+		.social-link:focus {
+			color: #ffffff !important;
+			transform: scale(1.15);
+			text-decoration: none;
+		}
+	</style>
+
+	<footer id="footer">
+		<div class="container">
+			<div class="row">
+				<!-- Left Side: Copyright -->
+				<div class="col-md-12 text-center">
+					<p style="margin-top:10px;">
+						Copyright &copy; 2025 CA-FIEM. All Rights Reserved.
+					</p>
+				</div>
+			</div>
+		</div>
+	</footer>
+
+	<!-- Bootstrap 3 requires jQuery -->
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+	<!-- Bootstrap JS v3.3.0 -->
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
+</body>
+
+</html>

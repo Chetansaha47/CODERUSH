@@ -8,11 +8,15 @@ if (empty($session)) {
 //echo $_SESSION['photo'];'
 // print_r($_SESSION); die;
 
+if (isset($_SESSION["examid"]) && !empty($_SESSION["examid"])) {
+  header("location: question_each.php?Qno=" . base64_encode(0));
+}
+
 $_SESSION['photo'] = '';
 if (isset($_SESSION['email'])) {
   $sess = $_SESSION['email'];
 
-  $image = ($_SESSION['photo'] != null) ? "profile-images\\" . $_SESSION['photo'] : "images\Default_Profile_Image.jpg";
+  $image = ($_SESSION['photo'] != null) ? "student_profile_pics/" . $_SESSION['photo'] : "images\Default_Profile_Image.jpg";
   //$image ="images\\".$_SESSION['photo'];
   //echo "<script>alert($sess);</script>"; ?>
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
@@ -23,21 +27,21 @@ if (isset($_SESSION['email'])) {
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
   <!-- plugins:css -->
-  <link rel="stylesheet" href="assets/vendors/iconfonts/mdi/css/materialdesignicons.min.css">
-  <link rel="stylesheet" href="assets/vendors/iconfonts/ionicons/dist/css/ionicons.css">
-  <link rel="stylesheet" href="assets/vendors/iconfonts/flag-icon-css/css/flag-icon.min.css">
-  <link rel="stylesheet" href="assets/vendors/css/vendor.bundle.base.css">
-  <link rel="stylesheet" href="assets/vendors/css/vendor.bundle.addons.css">
+  <link rel="stylesheet" href="<?= $_SESSION['base_url']; ?>assets/vendors/iconfonts/mdi/css/materialdesignicons.min.css">
+  <link rel="stylesheet" href="<?= $_SESSION['base_url']; ?>assets/vendors/iconfonts/ionicons/dist/css/ionicons.css">
+  <link rel="stylesheet" href="<?= $_SESSION['base_url']; ?>assets/vendors/iconfonts/flag-icon-css/css/flag-icon.min.css">
+  <link rel="stylesheet" href="<?= $_SESSION['base_url']; ?>assets/vendors/css/vendor.bundle.base.css">
+  <link rel="stylesheet" href="<?= $_SESSION['base_url']; ?>assets/vendors/css/vendor.bundle.addons.css">
   <!-- endinject -->
   <!-- plugin css for this page -->
   <!-- End plugin css for this page -->
   <!-- inject:css -->
-  <link rel="stylesheet" href="assets/css/shared/style.css">
+  <link rel="stylesheet" href="<?= $_SESSION['base_url']; ?>assets/css/shared/style.css">
   <!-- endinject -->
   <!-- Layout styles -->
-  <link rel="stylesheet" href="assets/css/demo_1/style.css">
+  <link rel="stylesheet" href="<?= $_SESSION['base_url']; ?>assets/css/demo_1/style.css">
   <!-- End Layout styles -->
-  <link rel="shortcut icon" href="assets/images/favicon.ico" />
+  <link rel="shortcut icon" href="<?= $_SESSION['base_url']; ?>assets/images/favicon.ico" />
 
   <!-- DataTables CSS -->
   <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css">
@@ -53,10 +57,9 @@ if (isset($_SESSION['email'])) {
     <!-- partial:partials/_navbar.html -->
     <nav class="navbar default-layout col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
       <div class="text-center navbar-brand-wrapper d-flex align-items-top justify-content-center">
-        <a class="navbar-brand brand-logo" href="index.html">
-          <img class="rounded-circle" src="http://localhost/CODERUSH/assets/images/ca-dept-fiem.svg" alt="logo" height="110%" width="110%" /> </a>
-        <a class="navbar-brand brand-logo-mini" href="index.html">
-          <img src="assets/images/logo-mini.svg" alt="logo" /> </a>
+        <a class="brand-logo" href="index.html">
+          <img class="rounded-circle" src="<?= $_SESSION['base_url']; ?>assets/images/ca-main.png" alt="logo"
+            height="100%" width="100%" /> </a>
       </div>
       <div class="navbar-menu-wrapper d-flex align-items-center">
         <ul class="navbar-nav">
@@ -298,6 +301,6 @@ if (isset($_SESSION['email'])) {
           </li>
         </ul>
       </nav>
-<?php } else {
-  header("location:". $_SESSION["base_url"] ."student/index.php");
+    <?php } else {
+  header("location:" . $_SESSION["base_url"] . "student/index.php");
 } ?>
