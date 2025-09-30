@@ -213,6 +213,22 @@ if (isset($_SESSION["user_id"]) && !empty($_SESSION["user_id"])) {
                 </div>
             </div>
         </div>
+        <?php
+        switch ($user_type) {
+            case "student":
+                include "student/footer.php";
+                break;
+            case "admin":
+                include "admin/footer.php";
+                break;
+            case "teacher":
+                include "footer.php";
+                break;
+            default:
+                header("location:" . $_SESSION['base_url'] . "student/index.php");
+                exit;
+        }
+        ?>
     </div>
     </div>
     </div>
@@ -220,20 +236,6 @@ if (isset($_SESSION["user_id"]) && !empty($_SESSION["user_id"])) {
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <?php
     // Include the footer file based on user type
-    switch ($user_type) {
-        case "student":
-            include "student/footer.php";
-            break;
-        case "admin":
-            include "admin/footer.php";
-            break;
-        case "teacher":
-            include "footer.php";
-            break;
-        default:
-            header("location:" . $_SESSION['base_url'] . "student/index.php");
-            exit;
-    }
 } else {
     // If the user is not logged in, redirect them
     header("location:" . $_SESSION['base_url'] . "student/index.php");

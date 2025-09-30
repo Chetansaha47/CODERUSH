@@ -19,8 +19,11 @@ try {
 			if (!empty($res['user_id'])) {
 				foreach ($res as $key => $value) {
 					$_SESSION[$key] = $value;
+					// print_r($key . " -> " . $value);
+					// echo "<br>";
 				}
 
+				// print_r($_SESSION); die;
 				echo "<script>window.location.href='" . $_SESSION['base_url'] . "student/container.php'</script>";
 			}
 		} else {

@@ -12,11 +12,10 @@ if (isset($_SESSION["examid"]) && !empty($_SESSION["examid"])) {
   header("location: question_each.php?Qno=" . base64_encode(0));
 }
 
-$_SESSION['photo'] = '';
 if (isset($_SESSION['email'])) {
   $sess = $_SESSION['email'];
 
-  $image = ($_SESSION['photo'] != null) ? "student_profile_pics/" . $_SESSION['photo'] : "images\Default_Profile_Image.jpg";
+  $image = ($_SESSION['photo'] != null) ? $_SESSION['base_url'] . "student/" . $_SESSION['photo'] : "images\Default_Profile_Image.jpg";
   //$image ="images\\".$_SESSION['photo'];
   //echo "<script>alert($sess);</script>"; ?>
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
@@ -57,7 +56,7 @@ if (isset($_SESSION['email'])) {
     <!-- partial:partials/_navbar.html -->
     <nav class="navbar default-layout col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
       <div class="text-center navbar-brand-wrapper d-flex align-items-top justify-content-center">
-        <a class="brand-logo" href="index.html">
+        <a class="brand-logo" href="<?= $_SESSION['base_url']; ?>faq.php">
           <img class="rounded-circle" src="<?= $_SESSION['base_url']; ?>assets/images/ca-main.png" alt="logo"
             height="100%" width="100%" /> </a>
       </div>
@@ -104,88 +103,6 @@ if (isset($_SESSION['email'])) {
           </div>
         </form>
         <ul class="navbar-nav ml-auto">
-          <li class="nav-item dropdown">
-            <a class="nav-link count-indicator" id="messageDropdown" href="#" data-toggle="dropdown"
-              aria-expanded="false">
-              <i class="mdi mdi-bell-outline"></i>
-              <span class="count">0</span>
-            </a>
-            <div class="dropdown-menu dropdown-menu-right navbar-dropdown preview-list pb-0"
-              aria-labelledby="messageDropdown">
-              <a class="dropdown-item py-3">
-                <p class="mb-0 font-weight-medium float-left">You have 0 unread mails </p>
-                <span class="badge badge-pill badge-primary float-right">View all</span>
-              </a>
-              <div class="dropdown-divider"></div>
-              <a class="dropdown-item preview-item">
-                <div class="preview-thumbnail">
-                  <img src="assets/images/faces/face10.jpg" alt="image" class="img-sm profile-pic">
-                </div>
-                <div class="preview-item-content flex-grow py-2">
-                  <p class="preview-subject ellipsis font-weight-medium text-dark">Marian Garner </p>
-                  <p class="font-weight-light small-text"> The meeting is cancelled </p>
-                </div>
-              </a>
-              <a class="dropdown-item preview-item">
-                <div class="preview-thumbnail">
-                  <img src="assets/images/faces/face12.jpg" alt="image" class="img-sm profile-pic">
-                </div>
-                <div class="preview-item-content flex-grow py-2">
-                  <p class="preview-subject ellipsis font-weight-medium text-dark">David Grey </p>
-                  <p class="font-weight-light small-text"> The meeting is cancelled </p>
-                </div>
-              </a>
-              <a class="dropdown-item preview-item">
-                <div class="preview-thumbnail">
-                  <img src="assets/images/faces/face1.jpg" alt="image" class="img-sm profile-pic">
-                </div>
-                <div class="preview-item-content flex-grow py-2">
-                  <p class="preview-subject ellipsis font-weight-medium text-dark">Travis Jenkins </p>
-                  <p class="font-weight-light small-text"> The meeting is cancelled </p>
-                </div>
-              </a>
-            </div>
-          </li>
-          <li class="nav-item dropdown">
-            <a class="nav-link count-indicator" id="notificationDropdown" href="#" data-toggle="dropdown">
-              <i class="mdi mdi-email-outline"></i>
-              <span class="count bg-success">0</span>
-            </a>
-            <div class="dropdown-menu dropdown-menu-right navbar-dropdown preview-list pb-0"
-              aria-labelledby="notificationDropdown">
-              <a class="dropdown-item py-3 border-bottom">
-                <p class="mb-0 font-weight-medium float-left">You have 0 new notifications </p>
-                <span class="badge badge-pill badge-primary float-right">View all</span>
-              </a>
-              <a class="dropdown-item preview-item py-3">
-                <div class="preview-thumbnail">
-                  <i class="mdi mdi-alert m-auto text-primary"></i>
-                </div>
-                <div class="preview-item-content">
-                  <h6 class="preview-subject font-weight-normal text-dark mb-1">Application Error</h6>
-                  <p class="font-weight-light small-text mb-0"> Just now </p>
-                </div>
-              </a>
-              <a class="dropdown-item preview-item py-3">
-                <div class="preview-thumbnail">
-                  <i class="mdi mdi-settings m-auto text-primary"></i>
-                </div>
-                <div class="preview-item-content">
-                  <h6 class="preview-subject font-weight-normal text-dark mb-1">Settings</h6>
-                  <p class="font-weight-light small-text mb-0"> Private message </p>
-                </div>
-              </a>
-              <a class="dropdown-item preview-item py-3">
-                <div class="preview-thumbnail">
-                  <i class="mdi mdi-airballoon m-auto text-primary"></i>
-                </div>
-                <div class="preview-item-content">
-                  <h6 class="preview-subject font-weight-normal text-dark mb-1">New user registration</h6>
-                  <p class="font-weight-light small-text mb-0"> 2 days ago </p>
-                </div>
-              </a>
-            </div>
-          </li>
           <li class="nav-item dropdown d-none d-xl-inline-block user-dropdown">
             <a class="nav-link dropdown-toggle" id="UserDropdown" href="#" data-toggle="dropdown" aria-expanded="false">
               <img class="img-xs rounded-circle" src=<?php echo $image ?> alt="Profile image"> </a>
@@ -195,11 +112,11 @@ if (isset($_SESSION['email'])) {
                 <p class="mb-1 mt-3 font-weight-semibold"><?php echo $_SESSION['client'] ?></p>
                 <p class="font-weight-light text-muted mb-0"><?php echo $_SESSION['email'] ?></p>
               </div>
-              <a class="dropdown-item">My Profile <span class="badge badge-pill badge-danger">0</span><i
+              <a class="dropdown-item" href="<?= $_SESSION['base_url']; ?>student/editprofile_dash.php">My Profile<i
                   class="dropdown-item-icon ti-dashboard"></i></a>
-              <a class="dropdown-item">Messages<i class="dropdown-item-icon ti-comment-alt"></i></a>
               <a class="dropdown-item">Activity<i class="dropdown-item-icon ti-location-arrow"></i></a>
-              <a class="dropdown-item">FAQ<i class="dropdown-item-icon ti-help-alt"></i></a>
+              <a class="dropdown-item" href="<?= $_SESSION['base_url']; ?>faq.php">FAQ<i
+                  class="dropdown-item-icon ti-help-alt"></i></a>
               <a class="dropdown-item" href="logout.php">Sign Out<i class="dropdown-item-icon ti-power-off"></i></a>
             </div>
           </li>
@@ -212,7 +129,6 @@ if (isset($_SESSION['email'])) {
     </nav>
     <!-- partial -->
     <div class="container-fluid page-body-wrapper">
-      <!-- partial:partials/_sidebar.html -->
       <nav class="sidebar sidebar-offcanvas" id="sidebar">
         <ul class="nav">
           <li class="nav-item nav-profile">
@@ -253,21 +169,6 @@ if (isset($_SESSION['email'])) {
             </div>
           </li>
           <li class="nav-item">
-            <a class="nav-link" data-toggle="collapse" href="#auth" aria-expanded="false" aria-controls="auth">
-              <i class="menu-icon typcn typcn-document-add"></i>
-              <span class="menu-title">User Pages</span>
-              <i class="menu-arrow"></i>
-            </a>
-            <div class="collapse" id="auth">
-              <ul class="nav flex-column sub-menu">
-                <li class="nav-item">
-                  <a class="nav-link" href="editprofile_dash.php"> Profile Management </a>
-                </li>
-              </ul>
-
-            </div>
-          </li>
-          <li class="nav-item">
             <p class="nav-link" data-toggle="collapse" href="#auth0" aria-expanded="false" aria-controls="auth0">
               <i class="menu-icon typcn typcn-document-add"></i>
               <span class="menu-title">Today is : <?php echo date("d/m/Y");
@@ -301,6 +202,52 @@ if (isset($_SESSION['email'])) {
           </li>
         </ul>
       </nav>
+      <style>
+        #protection-alert {
+          display: none;
+          position: fixed;
+          bottom: 100px;
+          /* Position it above the footer */
+          left: 50%;
+          transform: translateX(-50%);
+          background-color: #d9534f;
+          /* Bootstrap's 'danger' red */
+          color: white;
+          padding: 15px;
+          border-radius: 5px;
+          z-index: 10002;
+          /* High z-index to appear on top */
+          font-size: 16px;
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+          text-align: center;
+        }
+      </style>
+      <div id="protection-alert">Right click is prohibited.</div>
+      <script>
+        const alertBox = document.getElementById('protection-alert');
+
+        function showProtectionAlert(message = "Right click is prohibited.") {
+          alertBox.textContent = message;
+          if (alertBox.style.display !== 'block') {
+            alertBox.style.display = 'block';
+            setTimeout(() => {
+              alertBox.style.display = 'none';
+            }, 3000); // Hide the alert after 3 seconds
+          }
+        }
+
+        // 1. Disable Right-Click Context Menu
+        document.addEventListener('contextmenu', function (e) {
+          e.preventDefault();
+          showProtectionAlert();
+        });
+
+        // 2. Disable Text Selection
+        document.addEventListener('selectstart', function (e) {
+          e.preventDefault();
+          showProtectionAlert("Text selection is disabled.");
+        });
+      </script>
     <?php } else {
   header("location:" . $_SESSION["base_url"] . "student/index.php");
 } ?>

@@ -1,19 +1,27 @@
 <?php
 
-if (empty(session_id())) {
-  session_start();
-}
+session_start();
+include "connection.php";
 
 if (isset($_SESSION["examid"]) || isset($_SESSION["testcode"]) || isset($_SESSION["noquestions"]) || isset($_SESSION["examdate"])) {
   // Missing required session data
-  header("Location: ".$_SESSION['base_url']."student/question_each.php?Qid=".base64_encode(0));
+  header("Location: " . $_SESSION['base_url'] . "student/question_each.php?Qid=" . base64_encode(0));
   exit();
 }
-
-if (isset($_SESSION['user_type']) && $_SESSION['user_type'] === 'student') {
-  header("Location: ".$_SESSION['base_url']."student/container.php");
+if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 1) {
+  header("location:" . $_SESSION['base_url'] . "teacher/container.php");
+} else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 0) {
+  header("location:" . $_SESSION['base_url'] . "teacher/editprofile.php");
+} else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'student') {
+  header("location:" . $_SESSION['base_url'] . "student/container.php");
   exit();
-}
+} else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'admin') {
+  header("location:" . $_SESSION['base_url'] . "admin/container.php");
+  exit();
+} else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] === 'student') {
+  header("Location: " . $_SESSION['base_url'] . "student/container.php");
+  exit();
+} else {
 // print_r($_SESSION); die;
 ?>
 
@@ -88,10 +96,6 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] === 'student') {
                   </div>
                   <a href="register.php" class="text-small forgot-password text-black">Register Here</a>
                 </div>
-                <!--  <div class="form-group">
-                    <button class="btn btn-block g-login">
-                      <img class="mr-3" src="assets/images/file-icons/icon-google.svg" alt="">Log in with Google</button>
-                  </div>-->
 
               </form>
             </div>
@@ -128,3 +132,5 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] === 'student') {
 </body>
 
 </html>
+
+<?php }?>
