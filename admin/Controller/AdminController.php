@@ -125,6 +125,7 @@ class AdminController
                         $query = $conn->prepare($sql);
 
                         if ($query->execute($res1)) {
+                            
                             $sql = "INSERT INTO user_login (id,	uname,	upass,	user_type,	v_lock) VALUES(:id,	:uname,	:upass,	:user_type,	:v_lock)";
 
                             $query = $conn->prepare($sql);
@@ -259,5 +260,24 @@ class AdminController
         } else {
             return '-3';
         }
+    }
+
+    public function get_teacher_request_details($data, PDO $conn)
+    {
+        $req_id = $data['req_id'] ?? '';
+
+
+        if (isset($_POST['req_id'])) {
+            $req_id = intval($_POST['req_id']);
+            $qry = "SELECT * FROM teacher_profile_req WHERE req_id = $req_id";
+            $result = $conn->query($qry);
+            try{
+                $row = $result->fetchAll(PDO::FETCH_ASSOC)[0];
+                return $row;
+            } catch (Exception $e) {
+                return -1;
+            }
+        }
+
     }
 }

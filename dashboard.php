@@ -73,7 +73,8 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
     <nav class="navbar default-layout col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
       <div class="text-center navbar-brand-wrapper d-flex align-items-top justify-content-center">
         <a class="brand-logo" href="<?= $_SESSION['base_url']; ?>faq.php">
-          <img class="rounded-circle" src="<?php echo $_SESSION['base_url'] ?>assets/images/ca-main.png" alt="logo" height="100%" width="100%"/> </a>
+          <img class="rounded-circle" src="<?php echo $_SESSION['base_url'] ?>assets/images/ca-main.png" alt="logo"
+            height="100%" width="100%" /> </a>
       </div>
       <div class="navbar-menu-wrapper d-flex align-items-center">
         <ul class="navbar-nav">
@@ -214,10 +215,14 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
                 <p class="mb-1 mt-3 font-weight-semibold"><?php echo $_SESSION['client'] ?></p>
                 <p class="font-weight-light text-muted mb-0"><?php echo $_SESSION['email'] ?></p>
               </div>
-              <a class="dropdown-item" href="<?= $_SESSION['base_url']; ?>editprofile_dash.php">My Profile <!-- <span class="badge badge-pill badge-danger">0</span> --> <i class="dropdown-item-icon ti-dashboard"></i></a>
+              <a class="dropdown-item" href="<?= $_SESSION['base_url']; ?>editprofile_dash.php">My Profile
+                <!-- <span class="badge badge-pill badge-danger">0</span> --> <i
+                  class="dropdown-item-icon ti-dashboard"></i></a>
               <a class="dropdown-item">Messages<i class="dropdown-item-icon ti-comment-alt"></i></a>
-              <a class="dropdown-item" href="<?= $_SESSION['base_url']; ?>activity_teacher.php">Activity<i class="dropdown-item-icon ti-location-arrow"></i></a>
-              <a class="dropdown-item" href="<?= $_SESSION['base_url']; ?>faq.php">FAQ<i class="dropdown-item-icon ti-help-alt"></i></a>
+              <a class="dropdown-item" href="<?= $_SESSION['base_url']; ?>activity_teacher.php">Activity<i
+                  class="dropdown-item-icon ti-location-arrow"></i></a>
+              <a class="dropdown-item" href="<?= $_SESSION['base_url']; ?>faq.php">FAQ<i
+                  class="dropdown-item-icon ti-help-alt"></i></a>
               <a class="dropdown-item" href="logout.php">Sign Out<i class="dropdown-item-icon ti-power-off"></i></a>
             </div>
           </li>
@@ -360,7 +365,7 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
                 var ampm = x.getHours() >= 12 ? ' PM' : ' AM';
 
                 var x1 = x.getMonth() + 1 + "/" + x.getDate() + "/" + x.getFullYear();
-                x1 = x.getHours() + ":" + x.getMinutes() + ":" + x.getSeconds() + ":" + ampm;
+                x1 = x.getHours() + ":" + x.getMinutes() + ":" + x.getSeconds() + " " + ampm;
                 document.getElementById('ct5').innerHTML = x1;
                 display_c5();
               }
@@ -369,25 +374,70 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
                 mytime = setTimeout('display_ct5()', refresh)
 
               }
-              display_c5()
+              display_c5();
+
             </script>
 
           </li>
         </ul>
       </nav>
+      <style>
+        #protection-alert {
+          display: none;
+          position: fixed;
+          bottom: 100px;
+          /* Position it above the footer */
+          left: 50%;
+          transform: translateX(-50%);
+          background-color: #d9534f;
+          /* Bootstrap's 'danger' red */
+          color: white;
+          padding: 15px;
+          border-radius: 5px;
+          z-index: 10002;
+          /* High z-index to appear on top */
+          font-size: 16px;
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+          text-align: center;
+        }
+      </style>
+      <div id="protection-alert">Right click is prohibited.</div>
+      <script>
+        const alertBox = document.getElementById('protection-alert');
+
+        function showProtectionAlert(message = "Right click is prohibited.") {
+          alertBox.textContent = message;
+          if (alertBox.style.display !== 'block') {
+            alertBox.style.display = 'block';
+            setTimeout(() => {
+              alertBox.style.display = 'none';
+            }, 3000); // Hide the alert after 3 seconds
+          }
+        }
+        // 1. Disable Right-Click Context Menu
+        document.addEventListener('contextmenu', function (e) {
+          e.preventDefault();
+          showProtectionAlert();
+        });
+        // 2. Disable Text Selection
+        document.addEventListener('selectstart', function (e) {
+          e.preventDefault();
+          showProtectionAlert("Text selection is disabled.");
+        });
+      </script>
       <?php
-} else if(isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 0) { 
-  header("location:".$_SESSION['base_url']."editprofile.php");
+} else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 0) {
+  header("location:" . $_SESSION['base_url'] . "editprofile.php");
 } else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'student') {
   //echo 'My session..';
-  header("location:".$_SESSION['base_url']."student/container.php");
+  header("location:" . $_SESSION['base_url'] . "student/container.php");
   exit();
   //echo $_SESSION['user_id'];
 } else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'admin') {
-  header("location:".$_SESSION['base_url']."admin/container.php");
+  header("location:" . $_SESSION['base_url'] . "admin/container.php");
   exit();
 } else {
-  header("location:".$_SESSION['base_url']."student/index.php");
+  header("location:" . $_SESSION['base_url'] . "student/index.php");
   exit();
 }
 ?>

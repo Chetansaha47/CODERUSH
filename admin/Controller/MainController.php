@@ -43,4 +43,29 @@ if(isset($data['functionName']) && $data['functionName'] == '1'){
         echo -1;
         die;
     }
+} else if(isset($data['functionName']) && $data['functionName'] == '3'){
+    try{
+
+        $result = 0;
+
+        if(!isset($data['req_id']) || $data['req_id'] == ''){
+            echo -3; die;
+        }
+        $result = $adminController->get_teacher_request_details($data, $conn);
+        
+        // $result = 1;
+
+        $_SESSION['req_id'] = $data['req_id'];
+
+        echo json_encode($result);
+
+        die;
+
+    } catch (Exception $e) {
+        // echo $e->getMessage();
+        echo -1;
+        die;
+    }
+} else {
+    echo -2; die;
 }

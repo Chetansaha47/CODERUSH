@@ -181,6 +181,7 @@ $email = $_SESSION['email'];
     </div>
 
   </div>
+  <?php include "footer.php"; ?>
 </div>
 </div>
 </div>
@@ -216,5 +217,3 @@ $email = $_SESSION['email'];
     }
   }
 </script>
-
-<?php include("footer.php") ?>

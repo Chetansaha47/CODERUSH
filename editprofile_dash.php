@@ -203,7 +203,7 @@ if ($data > 0) {
                 }
             </script>
         <?php }
-} ?>
+} include "footer.php"; ?>
 </div>
 </div>
 </div>
@@ -213,27 +213,3 @@ if ($data > 0) {
 
 </div>
 
-
-<script>
-
-    // function checkPassword() {
-    //     var new_password = document.getElementById("new_password").value;
-    //     var confirm_password = document.getElementById("confirm_password").value;
-    //     if(new_password == confirm_password)
-    //     {
-    //         window.location.href  = 'editprofileaction.php?pass='+new_password;
-    //     }
-    //     else
-    //     {
-    //         document.getElementById('danger').innerHTML = "Password Missmatch"
-    //     }
-    // }
-    // function checkPassword(){
-    //     var alt_contact = document.getElementById("alt_contact").value;
-    //     window.location.href  = 'editprofileaction.php?alt_contact='+alt_contact;
-    // }
-    // function uploadPicture(){
-    //     var upload_file = document.getElementById("formFile").value;
-    //     window.location.href  = 'editprofileaction.php?upload_file='+upload_file;
-    // }
-</script><?php include("footer.php") ?>

@@ -1,21 +1,21 @@
 <?php
-include("connection.php");
+include "connection.php";
 session_start();
 
 if (isset($_REQUEST['Q_id']) && isset($_SESSION['user_type']) && ($_SESSION['user_type'] == 'teacher' or $_SESSION['user_type'] == 'admin')) {
   $Q_ID = trim($_REQUEST['Q_id']);
   $C_ID = trim(preg_replace('/\s\s+/', '', $_REQUEST['CQ_id']));
   $U_ID = trim($_SESSION['email']);
-  $Question = trim($_REQUEST['question']);
+  $Question = trim(preg_replace('/\'/', "\'", $_REQUEST['question']));
 
 
-  $CODE = $_REQUEST['code'];
-  $ANS1 = trim($_REQUEST['ans1']);
-  $ANS2 = trim($_REQUEST['ans2']);
-  $ANS3 = trim($_REQUEST['ans3']);
-  $ANS4 = trim($_REQUEST['ans4']);
-  $CORRECT = trim($_REQUEST['correct']);
-  $D_Level = trim($_REQUEST['level']);
+  $CODE = preg_replace('/\'/', "\'", $_REQUEST['code']);
+  $ANS1 = trim(preg_replace('/\'/', "\'", $_REQUEST['ans1']));
+  $ANS2 = trim(preg_replace('/\'/', "\'", $_REQUEST['ans2']));
+  $ANS3 = trim(preg_replace('/\'/', "\'", $_REQUEST['ans3']));
+  $ANS4 = trim(preg_replace('/\'/', "\'", $_REQUEST['ans4']));
+  $CORRECT = trim(preg_replace('/\'/', "\'", $_REQUEST['correct']));
+  $D_Level = trim(preg_replace('/\'/', "\'", $_REQUEST['level']));
   $v_lock = 'v';
   $put_date = date("d/m/Y");
   $nameF = "";

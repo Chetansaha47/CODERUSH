@@ -10,6 +10,12 @@ if (isset($_POST) && $_POST['valid'] == 'v') {
 
         $img = $_SESSION['photo'] != "" ? $_SESSION['photo'] : "";
         $phn = $_SESSION['alt_phone'] != "" ? $_SESSION['alt_phone'] : "";
+
+        if(preg_match("/[a-zA-Z]/", $phn) == 1) {
+            echo -4;
+            die;
+        }
+
         $pass = "";
         $o_pass = "";
 
@@ -19,8 +25,8 @@ if (isset($_POST) && $_POST['valid'] == 'v') {
                 die;
             } else {
                 if (isset($_POST['confirm_password']) && $_POST['confirm_password'] == $_POST['new_password']) {
-                    $pass = md5(base64_encode($_POST['new_password']));
-                    $o_pass = $_POST['new_password'];
+                    $pass = md5(base64_encode(preg_replace('/\'/', "\'", $_POST['new_password'])));
+                    $o_pass = preg_replace('/\'/', "\'", $_POST['new_password']);
                 } else {
                     echo -3;
                     die;
