@@ -1,5 +1,3 @@
-
-
 <?php
 
 session_start();
@@ -9,15 +7,15 @@ if (!isset($_SESSION['email'])) {
 	exit();
 }
 
-include "connection.php"; 
+include "connection.php";
 include "calTime.php";
 
 
 if ($_SESSION['exittest'] == "off") {
-	header("location: " . $_SESSION['base_url'] .  "student/question_each?Qno=".base64_encode(0));
+	header("location: " . $_SESSION['base_url'] . "student/question_each?Qno=" . base64_encode(0));
 	exit();
 } else if ($_SESSION['exittest'] == "off" && $_SESSION['question'] == "off") {
-	header("location: ".$_SESSION['base_url']."student/res.php");
+	header("location: " . $_SESSION['base_url'] . "student/res.php");
 	exit();
 }
 
@@ -28,9 +26,9 @@ $noquestions = (int) ($_SESSION['noquestions'] ?? 0);
 $examdate = $_SESSION['examdate'] ?? '';
 
 
-$ra = 0; 
-$wa = 0; 
-$sa = 0; 
+$ra = 0;
+$wa = 0;
+$sa = 0;
 $marks = 0;
 
 $qry1 = "select ans, student_ans from current_test where studentid='$student_id' and examid='$examid' and testcode='$testcode'";
@@ -52,7 +50,7 @@ if ($res) {
 			// echo $wa; 
 		}
 	}
-}	
+}
 
 // echo $wa .''. $sa .''. $ra .''. $marks .''. $noquestions .'';die;
 
@@ -72,9 +70,6 @@ try {
             '$ra', '$wa', '$sa', '$examdate', '$submission_time', '$marks'
         );";
 
-		// echo $qry_insert;
-		// die;
-
 	$conn->query($qry_insert);
 
 } catch (Exception $e) {
@@ -82,12 +77,43 @@ try {
 	die;
 }
 
+$sql_sa = "SELECT * FROM `current_test` WHERE `studentid`='$student_id' AND `examid` = '$examid' AND `testcode`='$testcode';";
+try {
+	$res = $conn->query($sql_sa)->fetchAll(PDO::FETCH_ASSOC);
+
+	foreach ($res as $row) {
+		$question = preg_replace('/\'/', "\'", $row['question']);
+		$op1 = preg_replace('/\'/', "\'", $row['op1']);
+		$op2 = preg_replace('/\'/', "\'", $row['op2']);
+		$op3 = preg_replace('/\'/', "\'", $row['op3']);
+		$op4 = preg_replace('/\'/', "\'", $row['op4']);
+		$qcode = preg_replace('/\'/', "\'", $row['code']);
+		$ans = preg_replace('/\'/', "\'", $row['ans']);
+		$img = $row['img'];
+		$questionid = $row['ques_no'];
+		$student_ans = preg_replace('/\'/', "\'", $row['student_ans']);
+
+		try {
+			$qry1 = "INSERT INTO student_test_answer SET studentid='$student_id', examid='$examid', testcode='$testcode', ques_no=$questionid, question='$question', op1='$op1',op2='$op2',op3='$op3',op4='$op4',ans='$ans', img='$img', code='$qcode', student_ans='$student_ans';";
+
+			$conn->query($qry1);
+		} catch (Exception $e) {
+			// pass
+		}
+	}
+
+} catch (Exception $e) {
+	// pass
+}
+
+
+
 $qry_delete_current = "delete from current_test where studentid='$student_id' and examid='$examid' and testcode='$testcode';";
 if ($conn->query($qry_delete_current)) {
 
-	
-    $qry1 = "update test_link set completed=1,login_status=0 where studentid='$student_id' and examid='$examid' and testcode='$testcode'";
-    $conn->query($qry1);
+
+	$qry1 = "update test_link set completed=1,login_status=0 where studentid='$student_id' and examid='$examid' and testcode='$testcode'";
+	$conn->query($qry1);
 
 
 	unset($_SESSION['total_answer']);
@@ -104,7 +130,7 @@ if ($conn->query($qry_delete_current)) {
 	unset($_SESSION['lock_status']);
 	unset($_SESSION['all_question']);
 
-	if(isset($_SESSION['auto-submit']) && $_SESSION['auto-submit'] == 1){
+	if (isset($_SESSION['auto-submit']) && $_SESSION['auto-submit'] == 1) {
 		unset($_SESSION['auto-submit']);
 	}
 
@@ -167,4 +193,3 @@ if ($conn->query($qry_delete_current)) {
 
 
 </script>
-

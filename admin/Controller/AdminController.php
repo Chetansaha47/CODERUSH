@@ -16,15 +16,16 @@ class AdminController
 
         try {
             $category = $data['TC_NAME'] ?? '';
+            $catName = preg_replace('/\'/', "\'", $category);
             $v_lock = 'v';
             $C_ID = $data['C_ID'] ?? '';
 
-            if ($category == '' || $C_ID == '') {
+            if ($catName == '' || $C_ID == '') {
                 return '-1';
             }
 
             $stmt = $conn->prepare("SELECT * FROM tab_testcat  where TC_NAME= :TC_NAME;");
-            $stmt->bindParam(':TC_NAME', $category);
+            $stmt->bindParam(':TC_NAME', $catName);
 
             $stmt->execute();
 
@@ -40,8 +41,10 @@ class AdminController
                 $put_time = $put_time->format("H:i:s A");
                 $des = $_POST['Description'] ?? '';
 
+                $descT = preg_replace('/\'/', "\'", $des);
+
                 $sql = "INSERT INTO tab_testcat (TC_ID,	TC_NAME,	Description,	put_date,	put_time,v_type)
-                VALUES($C_ID, '$category','$des',	'$put_date','$put_time', '$v_lock')";
+                VALUES($C_ID, '$catName','$descT',	'$put_date','$put_time', '$v_lock')";
 
                 if ($conn->query($sql)) {
                     return '1';

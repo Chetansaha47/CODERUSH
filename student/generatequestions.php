@@ -114,7 +114,7 @@ try {
 			$where_clause = "q_type = " . implode(" OR q_type = ", $sanitized_categories);
 
 			// Construct the final query
-			$sel = "SELECT * FROM tab_ques WHERE Exam_Id = '$examid' AND ($where_clause);";
+			$sel = "SELECT * FROM tab_ques WHERE Exam_Id = '$examid' AND ($where_clause) ";
 
 			// Now you can execute the query
 			// $stmt = $conn->query($sel);
@@ -125,25 +125,26 @@ try {
 
 		// echo $sel;
 		// die;
+
+		$sel .= "ORDER BY RAND() LIMIT $noquestions;";
+
 		$rs = $conn->query($sel);
 		$questionid = 1;
-		//$ques=array();
-		// echo "<br>" . $sel;
-		//$data = $conn->query($sel)->fetch(PDO::FETCH_ASSOC);
+
 		$res = $rs->fetchALL(PDO::FETCH_ASSOC);
 		foreach ($res as $row) {
 
-			$opt = [$row['ANS1'], $row['ANS2'], $row['ANS3'], $row['ANS4']];
+			$opt = [preg_replace('/\'/', "\'", $row['ANS1']), preg_replace('/\'/', "\'", $row['ANS2']), preg_replace('/\'/', "\'", $row['ANS3']), preg_replace('/\'/', "\'", $row['ANS4'])];
 			//print_r($opt);
 			shuffle($opt);
-			$question = $row['Question'];
+			$question = preg_replace('/\'/', "\'", $row['Question']);
 			//$aphoto = $row['aphoto'];
-			$op1 = $row['ANS1'];
-			$op2 = $row['ANS2'];
-			$op3 = $row['ANS3'];
-			$op4 = $row['ANS4'];
-			$qcode = $row['CODE'];
-			$ans = $row['q_ans'];
+			$op1 = $opt[0];
+			$op2 = $opt[1];
+			$op3 = $opt[2];
+			$op4 = $opt[3];
+			$qcode = preg_replace('/\'/', "\'", $row['CODE']);
+			$ans = preg_replace('/\'/', "\'", $row['q_ans']);
 			$img = $row['img'];
 
 			try {

@@ -7,7 +7,7 @@ if (!isset($_SESSION['u_type'])) {
   header("location:" . $_SESSION['base_url'] . 'student/index.php');
 } else if (isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "student") {
   header("location:" . $_SESSION['base_url'] . "student/container.php");
-} else if (isset($_SESSION['u_type']) &&  $_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "teacher") {
+} else if (isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "teacher") {
   $_SESSION['view_f'] == 1 ? header("location:" . $_SESSION['base_url'] . "container.php") : header("location:" . $_SESSION['base_url'] . "editprofile.php");
 } else {
   if (isset($_SESSION['email'])) {
@@ -217,8 +217,10 @@ if (!isset($_SESSION['u_type'])) {
                     <a class="dropdown-item">My Profile<i class="dropdown-item-icon ti-dashboard"></i></a>
                     <a class="dropdown-item">Messages<i class="dropdown-item-icon ti-comment-alt"></i></a>
                     <a class="dropdown-item">Activity<i class="dropdown-item-icon ti-location-arrow"></i></a>
-                    <a class="dropdown-item" href="<?= $_SESSION['base_url']; ?>faq.php">FAQ<i class="dropdown-item-icon ti-help-alt"></i></a>
-                    <a class="dropdown-item" href="<?= $_SESSION['base_url']; ?>logout.php">Sign Out<i class="dropdown-item-icon ti-power-off"></i></a>
+                    <a class="dropdown-item" href="<?= $_SESSION['base_url']; ?>faq.php">FAQ<i
+                        class="dropdown-item-icon ti-help-alt"></i></a>
+                    <a class="dropdown-item" href="<?= $_SESSION['base_url']; ?>logout.php">Sign Out<i
+                        class="dropdown-item-icon ti-power-off"></i></a>
                   </div>
                 </li>
               </ul>
@@ -253,7 +255,8 @@ if (!isset($_SESSION['u_type'])) {
                   </a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" data-toggle="collapse" href="#ui-typetest" aria-expanded="false" aria-controls="ui-typetest">
+                  <a class="nav-link" data-toggle="collapse" href="#ui-typetest" aria-expanded="false"
+                    aria-controls="ui-typetest">
                     <i class="menu-icon typcn typcn-coffee"></i>
                     <span class="menu-title">Test Category Management</span>
                     <i class="menu-arrow"></i>
@@ -365,13 +368,16 @@ if (!isset($_SESSION['u_type'])) {
                   <div class="collapse" id="auth">
                     <ul class="nav flex-column sub-menu">
                       <li class="nav-item">
-                        <a class="nav-link" href="<?= $_SESSION['base_url']; ?>admin/stu_details.php" style="text-decoration:none;"> Student Management </a>
+                        <a class="nav-link" href="<?= $_SESSION['base_url']; ?>admin/stu_details.php"
+                          style="text-decoration:none;"> Student Management </a>
                       </li>
                       <li class="nav-item">
-                        <a class="nav-link" href="<?= $_SESSION['base_url']; ?>admin/teachers_approval.php" style="text-decoration:none;"> Teacher Approval </a>
+                        <a class="nav-link" href="<?= $_SESSION['base_url']; ?>admin/teachers_approval.php"
+                          style="text-decoration:none;"> Teacher Approval </a>
                       </li>
                       <li class="nav-item">
-                        <a class="nav-link" href="<?= $_SESSION['base_url']; ?>admin/tec_details.php" style="text-decoration:none;"> Teacher Management </a>
+                        <a class="nav-link" href="<?= $_SESSION['base_url']; ?>admin/tec_details.php"
+                          style="text-decoration:none;"> Teacher Management </a>
                       </li>
                     </ul>
                   </div>
@@ -411,5 +417,49 @@ if (!isset($_SESSION['u_type'])) {
                 </li>
               </ul>
             </nav>
+            <style>
+              #protection-alert {
+                display: none;
+                position: fixed;
+                bottom: 100px;
+                /* Position it above the footer */
+                left: 50%;
+                transform: translateX(-50%);
+                background-color: #d9534f;
+                /* Bootstrap's 'danger' red */
+                color: white;
+                padding: 15px;
+                border-radius: 5px;
+                z-index: 10002;
+                /* High z-index to appear on top */
+                font-size: 16px;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+                text-align: center;
+              }
+            </style>
+            <div id="protection-alert">Right click is prohibited.</div>
+            <script>
+              const alertBox = document.getElementById('protection-alert');
+
+              function showProtectionAlert(message = "Right click is prohibited.") {
+                alertBox.textContent = message;
+                if (alertBox.style.display !== 'block') {
+                  alertBox.style.display = 'block';
+                  setTimeout(() => {
+                    alertBox.style.display = 'none';
+                  }, 3000); // Hide the alert after 3 seconds
+                }
+              }
+              // 1. Disable Right-Click Context Menu
+              document.addEventListener('contextmenu', function (e) {
+                e.preventDefault();
+                showProtectionAlert();
+              });
+              // 2. Disable Text Selection
+              document.addEventListener('selectstart', function (e) {
+                e.preventDefault();
+                showProtectionAlert("Text selection is disabled.");
+              });
+            </script>
       <?php }
 } ?>

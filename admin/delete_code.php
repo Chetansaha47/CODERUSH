@@ -34,8 +34,14 @@ if (!isset($_SESSION['u_type'])) {
         echo -1;
         die;
       }
-      $name = $_REQUEST['tname'];
-      $desc = $_REQUEST['tdesc'];
+      $name = preg_replace('/\'/', "\'", $_REQUEST['tname']);
+      $desc = preg_replace('/\'/', "\'", $_REQUEST['tdesc']);
+
+      if($name == ""){
+        echo -1;
+        die;
+      }
+
       $query = "UPDATE `tab_testcat` SET `TC_NAME`='$name',`Description`='$desc',`put_date`='$put_date',`put_time`='$put_time' WHERE  TC_ID=$id";
       if($conn->query($query)){
         echo 1;

@@ -1,18 +1,29 @@
 <?php
-session_start();
-if (isset($_SESSION['user_type']) && $_SESSION['user_type'] === 'student') {
-	include "dashboard.php";
-	include "calTime.php";
-	include "connection.php";
-} else {
-	header('location:index.php');
-	exit;
-}
+
 
 if (isset($_SESSION["examid"]) && !empty($_SESSION["examid"])) {
 	header("location: question_each.php?Qno=" . base64_encode(0));
 	exit;
 }
+
+
+session_start();
+if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'student') {
+	include "dashboard.php";
+	include "calTime.php";
+	include "connection.php";
+} else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 1) {
+  header("location:" . $_SESSION['base_url'] . "teacher/container.php");
+} else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 0) {
+  header("location:" . $_SESSION['base_url'] . "teacher/editprofile.php");
+} else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'admin') {
+  header("location:" . $_SESSION['base_url'] . "admin/container.php");
+  exit();
+} else {
+	header('location:index.php');
+	exit;
+}
+
 
 date_default_timezone_set('Asia/Kolkata'); // server timezone
 $current_date = date('Y-m-d H:i:s');
@@ -23,9 +34,6 @@ $time = date('H:i:s');
 <script language="javascript" src="calTime.js"></script>
 
 <title>Test View</title>
-<script>
-    document.addEventListener('contextmenu', event => event.preventDefault());
-</script>
 
 <div class="main-panel">
 	<div class="content-wrapper">

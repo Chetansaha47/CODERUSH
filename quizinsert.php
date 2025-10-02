@@ -227,8 +227,7 @@ $email = $_SESSION['email'];
                 </div>
                 <div class="form-group">
                   <label for="exampleInputEmail2">Code(Optional)</label>
-                  <textarea cols="100" rows="10" class="form-control" id="Q_Code" name="code"
-                    placeholder="Enter your sample code"></textarea>
+                  <textarea cols="100" rows="10" class="form-control" id="Q_Code" name="code" placeholder="Enter your sample code"></textarea>
                 </div>
                 <div class="form-group">
                   <label for="exampleInputEmail2">Reference Image(Optional)</label>

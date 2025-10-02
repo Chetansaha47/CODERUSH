@@ -1,17 +1,23 @@
 <?php
 session_start();
-// print_r($_SESSION); die;
-//$msg=$_SESSION['user_id'];
-//echo "<script type='text/javascript'>alert('Container Page');</script>";
 
-if (isset($_SESSION['user_id'])) {
-  //include_once("index.html");
-  include "dashboard.php";
-  //echo "<script type='text/javascript'>alert($_SESSION[user_id]);</script>";
-  //exit;
+if (isset($_SESSION['examid']) && !empty($_SESSION['examid'])) {
+	header("location: " . $_SESSION['base_url'] . "student/question_each.php?Qno=" . base64_encode(0));
+	die;
+}
+
+if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'student') {
+	include 'dashboard.php';
+} else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 1) {
+  header("location:" . $_SESSION['base_url'] . "teacher/container.php");
+} else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 0) {
+  header("location:" . $_SESSION['base_url'] . "teacher/editprofile.php");
+} else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'admin') {
+  header("location:" . $_SESSION['base_url'] . "admin/container.php");
+  exit();
 } else {
-  header('location:index.php');
-  //$username = $_SESSION['role'];
+  header("location:index.php");
+  exit();
 }
 ?>
 <title>Student Dashboard</title>

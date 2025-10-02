@@ -1,8 +1,18 @@
-<!DOCTYPE html>
 <?php
 session_start();
-//include("db.php");
+include "connection.php";
+if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'student') {
+	header("Location".$_SESSION['base_url']."student/container.php");
+} else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 1) {
+  header("location:" . $_SESSION['base_url'] . "teacher/container.php");
+} else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 0) {
+  header("location:" . $_SESSION['base_url'] . "teacher/editprofile.php");
+} else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'admin') {
+  header("location:" . $_SESSION['base_url'] . "admin/container.php");
+  exit();
+} else {
 ?>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -310,3 +320,5 @@ session_start();
 </body>
 
 </html>
+
+<?php } ?>

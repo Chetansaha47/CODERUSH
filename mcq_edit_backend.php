@@ -18,7 +18,7 @@ if (isset($_REQUEST['Q_id']) && isset($_SESSION['user_type']) && ($_SESSION['use
         $U_ID = trim($_SESSION['email']);
         $Question = trim(preg_replace('/\'/', "\'", $_REQUEST['question']));
 
-        $CODE = preg_replace('/\'/', "\'", $_REQUEST['code']);
+        $CODE = preg_replace('/\'/', "\'", $_REQUEST['code']) == " " ? '' : preg_replace('/\'/', "\'", $_REQUEST['code']);
         $ANS1 = trim(preg_replace('/\'/', "\'", $_REQUEST['ans1']));
         $ANS2 = trim(preg_replace('/\'/', "\'", $_REQUEST['ans2']));
         $ANS3 = trim(preg_replace('/\'/', "\'", $_REQUEST['ans3']));

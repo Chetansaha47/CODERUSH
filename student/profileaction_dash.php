@@ -19,8 +19,8 @@ if (isset($_POST) && $_POST['valid'] == 'v') {
                 die;
             } else {
                 if (isset($_POST['confirm_password']) && $_POST['confirm_password'] == $_POST['new_password']) {
-                    $pass = md5(base64_encode($_POST['new_password']));
-                    $o_pass = $_POST['new_password'];
+                    $pass = md5(base64_encode(preg_replace('/\'/', "\'",$_POST['new_password'])));
+                    $o_pass = preg_replace('/\'/', "\'", $_POST['new_password']);
                 } else {
                     echo -3;
                     die;

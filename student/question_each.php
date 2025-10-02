@@ -383,48 +383,55 @@ $Qno = base64_decode($_GET['Qno']);
 		function submit_and_exit(type = 0) {
 			let form_data = new FormData(document.getElementById('myForm'));
 			form_data.append('submit-exit', true);
-			$.ajax({
-				type: "POST",
-				url: "submitanswer.php",
-				data: form_data,
-				processData: false,
-				contentType: false,
-				success: function (response) {
-					if (response == 1) {
-						$.ajax({
-							type: "GET",
-							url: "exitTest.php",
-							success: function (response) {
-								if (response == 1) {
-									if (type == 0) {
-										alert("You have submitted the test. Thank you. We hope for the best");
-									} else {
-										alert("Your test has been submitted due to violation of exam rules.");
+
+			if (confirm("Are you sure you want to submit and exit the test?")) {
+				$.ajax({
+					type: "POST",
+					url: "submitanswer.php",
+					data: form_data,
+					processData: false,
+					contentType: false,
+					success: function (response) {
+						if (response == 1) {
+							$.ajax({
+								type: "GET",
+								url: "exitTest.php",
+								success: function (response) {
+									if (response == 1) {
+										if (type == 0) {
+											alert("You have submitted the test. Thank you. We hope for the best");
+										} else {
+											alert("Your test has been submitted due to violation of exam rules.");
+										}
+										localStorage.clear();
+										window.location.href = '<?= $_SESSION['base_url']; ?>student/res.php';
 									}
-									localStorage.clear();
-									window.location.href = '<?= $_SESSION['base_url']; ?>student/res.php';
+									else {
+										alert("Some error occured -- A1");
+										alert(response);
+									}
+								},
+								error: function (error) {
+									console.log(error);
+									alert("Some error occured -- A2");
 								}
-								else {
-									alert("Some error occured -- A1");
-									alert(response);
-								}
-							},
-							error: function (error) {
-								console.log(error);
-								alert("Some error occured -- A2");
-							}
-						});
+							});
+						}
+						else {
+							alert(response);
+							alert("Some error occured -- B");
+						}
+					},
+					error: function (error) {
+						console.log(error);
+						alert("Some error occured -- C");
 					}
-					else {
-						alert(response);
-						alert("Some error occured -- B");
-					}
-				},
-				error: function (error) {
-					console.log(error);
-					alert("Some error occured -- C");
-				}
-			});
+				});
+
+			} else {
+				return false;
+
+			}
 		}
 
 		const alertBox = document.getElementById('protection-alert');
