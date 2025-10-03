@@ -151,7 +151,7 @@ if (!isset($_SESSION['u_type'])) {
                                 <select class="form-control" name="exam" id="exam_id" onchange="run()">
                                     <option value="">Select One</option>
                                 <?php
-                                $sql = "SELECT * FROM exam_link WHERE v_lock='v' AND examdate >= CURDATE();";
+                                $sql = "SELECT * FROM exam_link WHERE v_lock = 'v' AND TIMESTAMP(examdate, starttime) > NOW() ORDER BY examdate ASC, starttime ASC;";
                                 $data = $conn->query($sql)->fetchAll(PDO::FETCH_BOTH);
                                 if ($data) {
                                     foreach ($data as $row) {
@@ -238,6 +238,7 @@ if (!isset($_SESSION['u_type'])) {
                                             $examid = $_POST['exam'];
                                             $syear = $_POST['admyr'];
                                             $sdept = $_POST['dept'];
+                                            $_SESSION['examid'] = $examid;
                                             $_SESSION["E_Type"] = $_POST['test_type'];
 
                                             $checked_arr = array();

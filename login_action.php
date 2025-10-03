@@ -57,12 +57,12 @@ if (isset($_REQUEST['mail']) && !empty($_REQUEST['mail'])) {
 							}
 							break;
 						default:
-							echo "<script>alert('Your account is blocked by admin! Contact admin for unblocking your account.'); window.location.reload();</script>";
+							echo "<script>alert('Your account is blocked by admin! Contact admin for unblocking your account.'); history.back();</script>";
 					}
 					break;
 
 				default:
-					echo "<script>alert('Your are not a valid user for this login interface! Please select your own login interface to continue.'); window.location.reload();</script>";
+					echo "<script>alert('Your are not a valid user for this login interface! Please select your own login interface to continue.'); history.back();</script>";
 			}
 		} else {
 			echo "<script>alert('User not found!'); history.back();</script>";

@@ -100,7 +100,7 @@ if (!isset($_SESSION['u_type'])) {
                                 <select name="exam" id="exam_id" onchange="run();">
                                     <option>Select One</option>
                                 <?php
-                                $sql = "SELECT * FROM exam_link where v_lock='v' AND examdate >= CURDATE();";
+                                $sql = "SELECT * FROM exam_link WHERE v_lock = 'v' AND TIMESTAMP(examdate, starttime) > NOW() ORDER BY examdate ASC, starttime ASC;";
                                 $data = $conn->query($sql)->fetchAll(PDO::FETCH_BOTH);
                                 if ($data > 0) {
                                     foreach ($data as $row) {
@@ -174,7 +174,7 @@ if (!isset($_SESSION['u_type'])) {
                         <div id="results_question"></div>
                     </div>
                 </div>
-                <?php include "footer.php"; ?>
+        <?php include "footer.php"; ?>
             </div>
 
 

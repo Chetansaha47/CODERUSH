@@ -452,10 +452,10 @@ if (!isset($_SESSION['u_type'])) {
                 }
               }
               // 1. Disable Right-Click Context Menu
-              // document.addEventListener('contextmenu', function (e) {
-              //   e.preventDefault();
-              //   showProtectionAlert();
-              // });
+              document.addEventListener('contextmenu', function (e) {
+                e.preventDefault();
+                showProtectionAlert();
+              });
               // 2. Disable Text Selection
               document.addEventListener('selectstart', function (e) {
                 e.preventDefault();

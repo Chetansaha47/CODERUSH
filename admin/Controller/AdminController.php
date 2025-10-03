@@ -59,7 +59,9 @@ class AdminController
 
     public function getCatName($catID, PDO $conn)
     {
-        $sql = (is_string($catID)) ? "SELECT C_NAME FROM tab_category;" : "SELECT C_NAME FROM tab_category WHERE C_ID = $catID;";
+        $cat = (int) $catID;
+
+        $sql = "SELECT C_NAME FROM tab_category WHERE C_ID = $cat;";
 
         $query = $conn->prepare($sql);
 
@@ -282,5 +284,39 @@ class AdminController
             }
         }
 
+    }
+
+    public function deleteTest($data, PDO $conn){
+        $exam_id = $data['testId'];
+
+        $sql = "DELETE FROM exam_link WHERE examid = '$exam_id';";
+
+        try{
+            if($conn->query($sql)) {
+                $sql = "DELETE FROM test_link WHERE examid = '$exam_id';";
+
+                try{
+                    if($conn->query($sql)) {
+                        $sql = "DELETE FROM tab_ques WHERE Exam_Id = '$exam_id';";
+                        try{
+                            if($conn->query($sql)) {
+                                return 1;
+                            } else {
+                                return 0;
+                            }
+                        } catch (Exception $e) {
+                            return -1;
+                        }
+                    } else {
+                        return -2;
+                    }
+                } catch (Exception $e) {
+                    return -3;
+                }
+            }
+            return -4;
+        } catch (Exception $e) {
+            return -5;
+        }
     }
 }

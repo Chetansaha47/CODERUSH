@@ -66,6 +66,28 @@ if(isset($data['functionName']) && $data['functionName'] == '1'){
         echo -1;
         die;
     }
+} else if(isset($data['functionName']) && $data['functionName'] == '4'){
+    try{
+
+        $result = 0;
+
+        if(!isset($data['testId']) || $data['testId'] == ''){
+            echo -3; die;
+        }
+
+        $result = $adminController->deleteTest($data, $conn);
+        
+        // $result = 1;
+
+        echo $result;
+
+        die;
+
+    } catch (Exception $e) {
+        // echo $e->getMessage();
+        echo -1;
+        die;
+    }
 } else {
     echo -2; die;
 }
