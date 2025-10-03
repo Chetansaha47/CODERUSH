@@ -1,77 +1,69 @@
 <?php
-
 session_start();
-
 include "connection.php";
 
 $studentid = $_SESSION["email"];
 
-$sql = "SELECT el.examid
-FROM test_link AS tl
-INNER JOIN exam_link AS el ON tl.examid = el.examid
-WHERE tl.studentid = '$studentid'
-  AND el.examdate = CURDATE()
-  AND tl.login_status = 0
-  AND TIMESTAMPDIFF(
-        MINUTE,
-        TIMESTAMP(CURDATE(), el.starttime),
-        NOW()
-      ) > el.buffertime;
-";
+$sql = "SELECT el.examid FROM exam_link AS el INNER JOIN test_link AS tl ON tl.examid = el.examid WHERE tl.studentid = :studentid AND tl.login_status = 0 AND NOW() > TIMESTAMP(el.examdate, el.starttime) + INTERVAL el.buffertime MINUTE;";
 
-$result = $conn->query($sql);
+$stmt = $conn->prepare($sql);
+$stmt->execute([':studentid' => $studentid]);
+$exams = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-while ($row = $result->fetch(PDO::FETCH_ASSOC)) {
-    $examid = $row['examid'];
+foreach ($exams as $exam) {
+    $examid = $exam['examid'];
 
-    $sql = "SELECT * FROM exam_result WHERE examcode = '$examid' AND studentid = '$studentid';";
+    // Check if exam_result already exists
+    $checkSql = "SELECT 1 FROM exam_result WHERE examcode = :examid AND studentid = :studentid";
+    $checkStmt = $conn->prepare($checkSql);
+    $checkStmt->execute([':examid' => $examid, ':studentid' => $studentid]);
 
-    switch ($conn->query($sql)->rowCount()) {
-        case 0:
-            $updateSql = "UPDATE test_link SET is_abs = 1 WHERE studentid = '$studentid' AND examid = '$examid'";
+    if ($checkStmt->fetch() === false) {
+        // Mark as absent in test_link
+        $updateSql = "UPDATE test_link SET is_abs = 1 WHERE studentid = :studentid AND examid = :examid";
+        $updateStmt = $conn->prepare($updateSql);
+        if ($updateStmt->execute([':studentid' => $studentid, ':examid' => $examid])) {
 
-            try {
-                if ($conn->query($updateSql)) {
+            // Get exam details
+            $examSql = "SELECT noquestions FROM exam_link WHERE examid = :examid";
+            $examStmt = $conn->prepare($examSql);
+            $examStmt->execute([':examid' => $examid]);
+            $examRow = $examStmt->fetch(PDO::FETCH_ASSOC);
 
-                    $sql = "SELECT * FROM exam_link WHERE examid = '$examid';";
+            if ($examRow) {
+                $nq = $examRow["noquestions"];
+                $testcode = $_SESSION['classroll'];
 
-                    try {
-                        $result = $conn->query($sql);
-                        $row = $result->fetch(PDO::FETCH_ASSOC);
-
-                        $nq = $row["noquestions"];
-
-                        $testcode = $_SESSION['classroll'];
-
-                        $sql = "INSERT INTO exam_result (examcode, testcode, studentid, total_questions, right_answer, wrong_answer, skip_question, examdate, submission_time, marks, is_abs) VALUES ('$examid', '$testcode', '$studentid', $nq, 0, 0, 0, CURDATE(), NOW(), 0, 1);";
-
-                        try {
-                            if ($conn->query($sql)) {
-                                echo "success";
-                                continue;
-                            } else {
-                                echo "failed-inner-A";
-                                continue;
-                            }
-                        } catch (Exception $e) {
-                            echo "Error: INNER - C - " . $e->getMessage();
-                            continue;
-                        }
-                    } catch (Exception $e) {
-                        echo "Error: INNER - B - " . $e->getMessage();
-                        continue;
-                    }
+                // Insert absent record into exam_result
+                $insertSql = "
+                    INSERT INTO exam_result 
+                        (examcode, testcode, studentid, total_questions, right_answer, wrong_answer, skip_question, examdate, submission_time, marks, is_abs, status)
+                    VALUES 
+                        (:examid, :testcode, :studentid, :nq, 0, 0, 0, CURDATE(), NOW(), 0, 1, 'Failed')
+                ";
+                $insertStmt = $conn->prepare($insertSql);
+                if ($insertStmt->execute([
+                    ':examid'    => $examid,
+                    ':testcode'  => $testcode,
+                    ':studentid' => $studentid,
+                    ':nq'        => $nq
+                ])) {
+                    echo "success";
+                    continue;
                 } else {
-                    echo "failed-outer-A";
+                    echo "failed-insert";
                     continue;
                 }
-            } catch (Exception $e) {
-                echo "Error: OUTTER - A - " . $e->getMessage();
+            } else {
+                echo "failed-no-exam-data";
                 continue;
             }
-        default:
-            echo "failed-outer-0";
+        } else {
+            echo "failed-update";
             continue;
+        }
+    } else {
+        echo "already-exists";
+        continue;
     }
 }
-

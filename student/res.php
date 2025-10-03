@@ -52,6 +52,7 @@ $sid = $_SESSION['email'];
 							<th scope="col">Exam Date</th>
 							<th scope="col">Submission Time</th>
 							<th scope="col">Marks</th>
+							<th scope="col">Result Status</th>
 							<th scope="col">Analise Test</th>
 						</tr>
 					</thead>
@@ -77,19 +78,36 @@ $sid = $_SESSION['email'];
 									<td><?= $row['skip_question']; ?></td>
 									<td><?= $row['examdate']; ?></td>
 									<td><?= $row['submission_time']; ?></td>
-									<td><?= $row['is_abs'] == 1 ? '<span style="color:red;">ABSENT</span>' : $row['marks']; ?>
+									<td><?= $row['marks']; ?>
 									</td>
 									<td>
 										<?php
-											if($row['is_abs'] == 1) {
-												echo "Fail";
-											} else {
-												?><button class="view-details-btn"
-													data-examcode="<?= htmlspecialchars($row['examcode']); ?>"
-													data-testcode="<?= htmlspecialchars($row['testcode']); ?>">
-													View Details
-												</button><?php
-											}
+										switch ($row['status']) {
+											case 1:
+												// Blue badge for neutral/in-progress status
+												echo '<span class="badge badge-primary p-2">Under Evaluation</span>';
+												break;
+											case 2:
+												// Green badge for success status
+												echo '<span class="badge badge-success p-2">Pass</span>';
+												break;
+											default:
+												// Red badge for failed/error status
+												echo '<span class="badge badge-danger p-2">Failed</span>';
+												break;
+										}
+										?>
+									</td>
+									<td>
+										<?php
+										if ($row['is_abs'] == 1) {
+											echo "<span class=\"badge badge-danger p-2\">ABSENT</span>";
+										} else {
+											?><button class="view-details-btn" data-examcode="<?= htmlspecialchars($row['examcode']); ?>"
+												data-testcode="<?= htmlspecialchars($row['testcode']); ?>">
+												View Details
+											</button><?php
+										}
 										?>
 									</td>
 								</tr>
@@ -389,7 +407,7 @@ $sid = $_SESSION['email'];
 					options.forEach(optionText => {
 						let optionClasses = 'option';
 
-						// Check if this option is the correct answer
+						// Check if th5is option is the correct answer
 						if (optionText === item.ans) {
 							optionClasses += ' correct-option';
 						}
@@ -406,7 +424,7 @@ $sid = $_SESSION['email'];
 					});
 
 					// --- 3. Prepare other HTML elements ---
-					let imgSrc = item.img != "" ? "<?php $_SESSION['base_url']."uploads_mcq/"; ?>"+item.img : "";
+					let imgSrc = item.img != "" ? "<?php $_SESSION['base_url'] . "uploads_mcq/"; ?>" + item.img : "";
 					let imgClass = item.img ? "question-image" : "question-image hidden";
 					let imageTag = `<img src="${imgSrc}" class="${imgClass}" alt="Question Image">`;
 					let codeTextarea = item.code ? `<textarea readonly class="code-display">${item.code}</textarea>` : "";

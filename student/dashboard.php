@@ -241,10 +241,10 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
               }
 
               // 1. Disable Right-Click Context Menu
-              // document.addEventListener('contextmenu', function (e) {
-              //   e.preventDefault();
-              //   showProtectionAlert();
-              // });
+              document.addEventListener('contextmenu', function (e) {
+                e.preventDefault();
+                showProtectionAlert();
+              });
 
               // 2. Disable Text Selection
               document.addEventListener('selectstart', function (e) {
