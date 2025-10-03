@@ -46,8 +46,9 @@ if (!isset($_SESSION['u_type'])) {
         <link rel="stylesheet" href="<?= $_SESSION['base_url']; ?>assets/css/demo_1/style.css">
         <!-- End Layout styles -->
         <link rel="shortcut icon" href="<?= $_SESSION['base_url']; ?>assets/images/favicon.ico" />
-        <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
-          integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+          integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+          
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"
           integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct" crossorigin="anonymous"></script>
 
@@ -451,10 +452,10 @@ if (!isset($_SESSION['u_type'])) {
                 }
               }
               // 1. Disable Right-Click Context Menu
-              document.addEventListener('contextmenu', function (e) {
-                e.preventDefault();
-                showProtectionAlert();
-              });
+              // document.addEventListener('contextmenu', function (e) {
+              //   e.preventDefault();
+              //   showProtectionAlert();
+              // });
               // 2. Disable Text Selection
               document.addEventListener('selectstart', function (e) {
                 e.preventDefault();
