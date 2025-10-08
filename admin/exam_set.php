@@ -1,5 +1,6 @@
 <?php
 session_start();
+include_once "connection.php";
 if (!isset($_SESSION['u_type'])) {
   header("location:" . $_SESSION['base_url'] . 'student/index.php');
 } else if (isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "student") {
@@ -7,7 +8,6 @@ if (!isset($_SESSION['u_type'])) {
 } else if (isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "teacher") {
   $_SESSION['view_f'] == 1 ? header("location:" . $_SESSION['base_url'] . "container.php") : header("location:" . $_SESSION['base_url'] . "editprofile.php");
 } else {
-  include "connection.php";
   
   // print_r($_REQUEST); die;
 

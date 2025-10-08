@@ -107,13 +107,6 @@ if (isset($_POST['answer-save'])) //For Save Answer
     die;
 } else if (isset($_POST['auto-save']) && $_POST['auto-save'] == true) // For Auto Submit
 {
-    $questionno = base64_decode($_POST['qno']);
-    $answer = $_POST['ans'];
-    $qry1 = "update current_test set student_ans='$answer' where ques_no='$questionno' and studentid='$student_id' 
-        and examid='$examid' and testcode='$testcode'";
-    //echo $qry1;
-
-    $conn->query($qry1);
 
     ////////// SET SESSION VARIABLE FOR EACH PAGE ////////////////////////
     $_SESSION['student'] = "on";

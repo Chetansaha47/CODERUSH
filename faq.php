@@ -9,13 +9,13 @@ if (isset($_SESSION["user_id"]) && !empty($_SESSION["user_id"])) {
     // Include the header file based on user type
     switch ($user_type) {
         case "student":
-            include "student/dashboard.php";
+            include "./student/dashboard.php";
             break;
         case "admin":
-            include "admin/dashboard.php";
+            include "./admin/dashboard.php";
             break;
         case "teacher":
-            include "dashboard.php";
+            include "./dashboard.php";
             break;
         default:
             header("location:" . $_SESSION['base_url'] . "student/index.php");
@@ -216,13 +216,13 @@ if (isset($_SESSION["user_id"]) && !empty($_SESSION["user_id"])) {
         <?php
         switch ($user_type) {
             case "student":
-                include "student/footer.php";
+                include "./student/footer.php";
                 break;
             case "admin":
-                include "admin/footer.php";
+                include "./admin/footer.php";
                 break;
             case "teacher":
-                include "footer.php";
+                include "./footer.php";
                 break;
             default:
                 header("location:" . $_SESSION['base_url'] . "student/index.php");

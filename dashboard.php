@@ -4,6 +4,10 @@ if (empty($session)) {
   session_start();
   //echo 'session..';
 }
+
+if (isset($_SESSION["examid"]) && !empty($_SESSION["examid"]) && isset($_SESSION['user_type']) && $_SESSION['user_type'] == "student") {
+  header("location: question_each.php?Qno=" . base64_encode(0));
+}
 //session_start();
 if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 1) {
 
@@ -365,7 +369,7 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
                 var ampm = x.getHours() >= 12 ? ' PM' : ' AM';
 
                 var x1 = x.getMonth() + 1 + "/" + x.getDate() + "/" + x.getFullYear();
-                x1 = x.getHours() + ":" + x.getMinutes() + ":" + x.getSeconds() + " " + ampm;
+                x1 = (x.getHours() < 10 ? "0" + x.getHours() : x.getHours()) + ":" + (x.getMinutes() < 10 ? '0' + x.getMinutes() : x.getMinutes()) + ":" + (x.getSeconds() < 10 ? "0" + x.getSeconds() : x.getSeconds()) + " " + ampm;
                 document.getElementById('ct5').innerHTML = x1;
                 display_c5();
               }

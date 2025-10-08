@@ -1,5 +1,6 @@
 <?php
 $_SESSION['base_url'] = "http://localhost/CODERUSH/";
+date_default_timezone_set("Asia/Kolkata");
 $servername="localhost";
 $user="root";
 $password='';

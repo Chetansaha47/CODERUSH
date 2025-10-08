@@ -1,4 +1,5 @@
 <?php session_start();
+include_once "connection.php";
 try {
 	if (!isset($_SESSION['u_type'])) {
 		header("location:" . $_SESSION['base_url'] . 'student/index.php');
@@ -7,7 +8,6 @@ try {
 	} else if (isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "teacher") {
 		$_SESSION['view_f'] == 1 ? header("location:" . $_SESSION['base_url'] . "container.php") : header("location:" . $_SESSION['base_url'] . "editprofile.php");
 	} else {
-		include "connection.php";
 		include "Controller/AdminController.php";
 
 		$ac = new AdminController();
@@ -17,11 +17,13 @@ try {
 			$category = preg_replace('/\'/', "\'", $_SESSION['category']);
 			$level = $_SESSION['q_level'];
 			$sub = preg_replace('/\'/', "\'", $_SESSION['subject']);
+		} else {
+			echo -1;
+			die;
 		}
 		if (empty($_POST['sample'])) {
-			$_SESSION['status'] = "<span style='color:red'></span>";
-			echo "<script>alert('Atleast One Student Should be Selected!'); location.href = 'map_ques_test.php';</script>";
-
+			echo -1;
+			die;
 		} else {
 			$sample = $_POST['sample'];
 
@@ -57,6 +59,7 @@ try {
 			$len = count($testcode);
 			
 			for ($i = 0; $i < $len; $i++) {
+
 				$qid = $result[$i]['Q_ID'];
 				$Question = preg_replace('/\'/', "\'", $result[$i]['Question']);
 				$CODE = preg_replace('/\'/', "\'", $result[$i]['code']);
@@ -66,17 +69,36 @@ try {
 				$ANS3 = preg_replace('/\'/', "\'", $result[$i]['ANS3']);
 				$ANS4 = preg_replace('/\'/', "\'", $result[$i]['ANS4']);
 				$CORRECT = preg_replace('/\'/', "\'", $result[$i]['CORRECT']);
+
 				$img = $result[$i]['img'];
-				$qry1 = "insert into tab_ques set Exam_Id ='$examcode', Exam_type='$category', q_level='$level', q_type='$catG', Q_ID=$qid, Question='$Question',CODE='$CODE', ANS1='$ANS1', ANS2='$ANS2', ANS3='$ANS3', ANS4='$ANS4',  q_ans='$CORRECT', img='$img';";
-				echo $qry1;
-				try {
-					$res = $conn->query($qry1);
-				} catch (Exception $e) {
-					echo 'Message: INNER-B : ' . $e->getMessage();
-					die;
+				
+				$sql = "SELECT * FROM tab_ques WHERE Exam_Id = '$examcode' AND Q_ID = $qid;";
+				$count = 0;
+				try{
+					$count = $conn->query($sql)->rowCount() ?? 0;
+				} catch(Exception $e) {
+					echo "Error: ". $e->getMessage();
+				}
+
+				// echo $qid."\t";
+
+				switch ($count) {
+					case 0:
+						$qry1 = "insert into tab_ques set Exam_Id ='$examcode', Exam_type='$category', q_level='$level', q_type='$catG', Q_ID=$qid, Question='$Question',CODE='$CODE', ANS1='$ANS1', ANS2='$ANS2', ANS3='$ANS3', ANS4='$ANS4',  q_ans='$CORRECT', img='$img';";
+						// echo $qry1;
+						try {
+							$res = $conn->query($qry1);
+						} catch (Exception $e) {
+							echo 'Message: INNER-B : ' . $e->getMessage();
+							die;
+						}
+						break;
+					default:
+						continue;
 				}
 			}
-			echo "<script>alert('Questions have been maped successfully!'); location.href = 'map_ques_test.php';</script>";
+			echo 1;
+			die;
 			
 		}
 	}
@@ -84,4 +106,3 @@ try {
 	echo 'Message: ' . $e->getMessage();
 	die;
 }
-?>

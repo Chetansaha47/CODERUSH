@@ -1,8 +1,13 @@
 <?php
 session_start();
 include "connection.php";
+
+if (isset($_SESSION["examid"]) && !empty($_SESSION["examid"]) && isset($_SESSION['user_type']) && $_SESSION['user_type'] == "student") {
+  header("location: question_each.php?Qno=" . base64_encode(0));
+}
+
 if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'student') {
-	header("Location".$_SESSION['base_url']."student/container.php");
+	header("Location:".$_SESSION['base_url']."student/container.php");
 } else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 1) {
   header("location:" . $_SESSION['base_url'] . "teacher/container.php");
 } else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 0) {
@@ -230,7 +235,7 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'student') {
               <label><strong>Preferred Area:</strong></label>
               <?php
               include("connection.php");
-              $sql = "SELECT * FROM tab_category where v_type='v'";
+              $sql = "SELECT * FROM tab_category where v_type='v' AND C_ID != 0;";
               $data = $conn->query($sql)->fetchAll(PDO::FETCH_BOTH);
               if ($data > 0) {
                 foreach ($data as $row) {
@@ -277,6 +282,13 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'student') {
   </div>
 
   <script>
+    window.addEventListener('pageshow', function(event) {
+      if (event.persisted) {
+        // Page loaded from bfcache, force a server-side check
+        window.location.reload(); 
+      }
+    });
+
     let deptSelect = document.querySelector('select#dept');
     let deptInput = document.querySelector('input#dept');
 

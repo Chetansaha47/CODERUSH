@@ -111,10 +111,10 @@ if( !isset($_SESSION['u_type']) ) {
                 // $('#exam_id').on('change', function(){
                 var Temp_exam_id = $('#Temp_exam_id').val();
                 // alert(Temp_exam_id);
-                if (Temp_exam_id) {
+                if (Temp_exam_id != '') {
                   $.ajax({
                     type: 'POST',
-                    url: 'ajaxData.php',
+                    url: 'ajaxDataTestType.php',
                     data: 'exam_id=' + Temp_exam_id,
                     success: function(html) {
                       $('#exam_Type').html(html);

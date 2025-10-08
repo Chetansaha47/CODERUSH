@@ -145,6 +145,10 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
           -moz-osx-font-smoothing: grayscale;
         }
       </style>
+
+      <script>
+        window.history.forward();
+      </script>
     </body>
 
     </html>

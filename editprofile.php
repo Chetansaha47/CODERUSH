@@ -97,35 +97,6 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
             </form>
 
             <ul class="navbar-nav ml-auto">
-              <!-- Notifications -->
-              <li class="nav-item dropdown">
-                <a class="nav-link count-indicator" id="messageDropdown" href="#" data-toggle="dropdown"
-                  aria-expanded="false">
-                  <i class="mdi mdi-bell-outline"></i><span class="count">0</span>
-                </a>
-                <div class="dropdown-menu dropdown-menu-right navbar-dropdown preview-list pb-0"
-                  aria-labelledby="messageDropdown">
-                  <a class="dropdown-item py-3">
-                    <p class="mb-0 font-weight-medium float-left">You have 0 unread mails</p>
-                    <span class="badge badge-pill badge-primary float-right">View all</span>
-                  </a>
-                  <div class="dropdown-divider"></div>
-                </div>
-              </li>
-
-              <li class="nav-item dropdown">
-                <a class="nav-link count-indicator" id="notificationDropdown" href="#" data-toggle="dropdown">
-                  <i class="mdi mdi-email-outline"></i><span class="count bg-success">0</span>
-                </a>
-                <div class="dropdown-menu dropdown-menu-right navbar-dropdown preview-list pb-0"
-                  aria-labelledby="notificationDropdown">
-                  <a class="dropdown-item py-3 border-bottom">
-                    <p class="mb-0 font-weight-medium float-left">You have 0 new notifications</p>
-                    <span class="badge badge-pill badge-primary float-right">View all</span>
-                  </a>
-                </div>
-              </li>
-
               <!-- User Dropdown -->
               <li class="nav-item dropdown d-none d-xl-inline-block user-dropdown">
                 <a class="nav-link dropdown-toggle" id="UserDropdown" href="#" data-toggle="dropdown" aria-expanded="false">
@@ -137,11 +108,7 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
                     <p class="mb-1 mt-3 font-weight-semibold"><?= $_SESSION['client'] ?></p>
                     <p class="font-weight-light text-muted mb-0"><?= $_SESSION['email'] ?></p>
                   </div>
-                  <a class="dropdown-item">My Profile <span class="badge badge-pill badge-danger">0</span></a>
-                  <a class="dropdown-item">Messages</a>
-                  <a class="dropdown-item">Activity</a>
-                  <a class="dropdown-item">FAQ</a>
-                  <a class="dropdown-item" href="logout.php">Sign Out</a>
+                  <a class="dropdown-item" href="<?= $_SESSION['base_url']; ?>logout.php">Sign Out</a>
                 </div>
               </li>
             </ul>
@@ -239,7 +206,7 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
                             $checked_arr[] = $r['cname'];
                           }
 
-                          $sel = "SELECT * FROM tab_category WHERE v_type='v'";
+                          $sel = "SELECT * FROM tab_category WHERE v_type='v' AND C_ID != 0;";
                           $rs2 = $conn->query($sel)->fetchAll(PDO::FETCH_BOTH);
                           foreach ($rs2 as $cat) {
                             $checked = in_array($cat['C_NAME'], $checked_arr) ? "checked" : "";
@@ -266,6 +233,12 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
         </div>
 
         <script>
+          window.addEventListener('pageshow', function(event) {
+            if (event.persisted) {
+              // Page loaded from bfcache, force a server-side check
+              window.location.reload(); 
+            }
+          });
           document.getElementById("formFile").addEventListener("change", function (event) {
             const [file] = event.target.files;
             if (file) {

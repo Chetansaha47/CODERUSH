@@ -14,7 +14,7 @@ foreach ($exams as $exam) {
     $examid = $exam['examid'];
 
     // Check if exam_result already exists
-    $checkSql = "SELECT 1 FROM exam_result WHERE examcode = :examid AND studentid = :studentid";
+    $checkSql = "SELECT * FROM exam_result WHERE examcode = :examid AND studentid = :studentid";
     $checkStmt = $conn->prepare($checkSql);
     $checkStmt->execute([':examid' => $examid, ':studentid' => $studentid]);
 

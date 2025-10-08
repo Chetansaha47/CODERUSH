@@ -150,6 +150,23 @@ $Qno = base64_decode($_GET['Qno']);
 				padding: 50px;
 			}
 		}
+
+		/* Optional: Style for the locked tab content */
+		.locked-content {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			height: 300px;
+			background-color: #f8f9fa;
+			border: 1px solid #dee2e6;
+			border-top: none;
+			border-radius: 0 0 .25rem .25rem;
+		}
+
+		.locked-content i {
+			font-size: 2rem;
+			margin-right: 15px;
+		}
 	</style>
 </head>
 
@@ -174,7 +191,7 @@ $Qno = base64_decode($_GET['Qno']);
 	</nav>
 
 	<div class="container main-container">
-		<div class="row">
+		<div class="row" id="main-desktop-content">
 			<div class="col-md-3 col-sm-12">
 				<div class="panel panel-default">
 					<div class="panel-heading">Question Matrix</div>
@@ -271,9 +288,31 @@ $Qno = base64_decode($_GET['Qno']);
 				</div>
 			</div>
 		</div>
+		<div class="row" id="mobile-tablet-warning" style="display: none;">
+			<div class="bg-light text-center">
+				<div class="container p-4">
+					<i class="bi bi-laptop-fill text-danger" style="font-size: 4rem;"></i>
+					<h1 class="display-5 mt-3 mb-3 text-danger fw-bold">Device Not Supported</h1>
+					<p class="lead">
+						This application requires a Desktop/Monitor.
+					</p>
+					<p class="fs-6 text-muted">
+						Please access on a desktop computer.
+					</p>
+					<div class="mt-4">
+						<i class="bi bi-phone-fill me-2 text-secondary"></i>
+						<i class="bi bi-tablet-landscape-fill me-2 text-secondary"></i>
+						<span class="text-muted">Not Allowed</span>
+						<i class="bi bi-pc-display-horizontal ms-3 text-success"></i>
+						<span class="text-muted">Required</span>
+					</div>
+				</div>
+			</div>
+		</div>
 	</div>
 
 	<div id="protection-alert">Right click is prohibited.</div>
+
 
 	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
 	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
@@ -383,8 +422,50 @@ $Qno = base64_decode($_GET['Qno']);
 		function submit_and_exit(type = 0) {
 			let form_data = new FormData(document.getElementById('myForm'));
 			form_data.append('submit-exit', true);
-
-			if (confirm("Are you sure you want to submit and exit the test?")) {
+			if (type == 0) {
+				if (confirm("Are you sure you want to submit and exit the test?")) {
+					$.ajax({
+						type: "POST",
+						url: "submitanswer.php",
+						data: form_data,
+						processData: false,
+						contentType: false,
+						success: function (response) {
+							if (response == 1) {
+								$.ajax({
+									type: "GET",
+									url: "exitTest.php",
+									success: function (response) {
+										if (response == 1) {
+											alert("You have submitted the test. Thank you. We hope for the best");
+											localStorage.clear();
+											window.location.href = '<?= $_SESSION['base_url']; ?>student/res.php';
+										}
+										else {
+											alert("Some error occured -- A1");
+											alert(response);
+										}
+									},
+									error: function (error) {
+										console.log(error);
+										alert("Some error occured -- A2");
+									}
+								});
+							}
+							else {
+								alert(response);
+								alert("Some error occured -- B");
+							}
+						},
+						error: function (error) {
+							console.log(error);
+							alert("Some error occured -- C");
+						}
+					});
+				} else {
+					return false;
+				}
+			} else {
 				$.ajax({
 					type: "POST",
 					url: "submitanswer.php",
@@ -398,11 +479,7 @@ $Qno = base64_decode($_GET['Qno']);
 								url: "exitTest.php",
 								success: function (response) {
 									if (response == 1) {
-										if (type == 0) {
-											alert("You have submitted the test. Thank you. We hope for the best");
-										} else {
-											alert("Your test has been submitted due to violation of exam rules.");
-										}
+										alert("Your test has been submitted due to violation of exam rules.");
 										localStorage.clear();
 										window.location.href = '<?= $_SESSION['base_url']; ?>student/res.php';
 									}
@@ -427,9 +504,6 @@ $Qno = base64_decode($_GET['Qno']);
 						alert("Some error occured -- C");
 					}
 				});
-
-			} else {
-				return false;
 
 			}
 		}
@@ -518,6 +592,57 @@ $Qno = base64_decode($_GET['Qno']);
 
 		// 8. Prevent Back Navigation
 		window.history.forward();
+
+		// --- Configuration ---
+		// The maximum width for which the restriction should be active.
+		// 992px is the Bootstrap 'lg' breakpoint, covering most tablets in landscape.
+		// Using 1200px (Bootstrap 'xl') restricts even large tablets.
+		const RESTRICT_MAX_WIDTH = 1200; // Pixels (Restricts Mobile/Small Tablet/Large Tablet)
+
+		// ID of the main content wrapper (the part to hide)
+		const CONTENT_ID = 'main-desktop-content';
+
+		// ID of the warning message wrapper (the part to show)
+		const WARNING_ID = 'mobile-tablet-warning';
+
+		// -------------------------------------------------------------
+
+		/**
+		 * Checks the viewport width and toggles the visibility of the content 
+		 * and the warning message accordingly.
+		 */
+		function enforceRestriction() {
+			const mainContent = document.getElementById(CONTENT_ID);
+			const warningMessage = document.getElementById(WARNING_ID);
+
+			// Safety check: ensure both elements exist
+			if (!mainContent || !warningMessage) {
+				console.error("Missing required DOM elements (main-desktop-content or mobile-tablet-warning).");
+				return;
+			}
+
+			// Use window.matchMedia for reliable, dynamic media query checking
+			const mediaQuery = window.matchMedia(`(max-width: ${RESTRICT_MAX_WIDTH - 1}px)`);
+
+			if (mediaQuery.matches) {
+				// Condition: Screen is too small (Mobile or Tablet)
+				mainContent.style.display = 'none';
+				warningMessage.style.display = 'flex'; // Use flex to center content
+			} else {
+				// Condition: Screen is large enough (Desktop/XL)
+				mainContent.style.display = 'flex'; // or 'grid', 'flex', etc. based on your layout
+				warningMessage.style.display = 'none';
+			}
+		}
+
+		// 1. Run the check when the page loads
+		window.onload = enforceRestriction;
+
+		// 2. Run the check whenever the browser window is resized (e.g., orientation change on mobile)
+		window.addEventListener('resize', enforceRestriction);
+
+		// 3. (Optional but recommended) Run on DOMContentLoaded for faster initial check
+		document.addEventListener('DOMContentLoaded', enforceRestriction);
 
 	</script>
 

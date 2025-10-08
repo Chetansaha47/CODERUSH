@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-if (isset($_SESSION['examid']) && !empty($_SESSION['examid'])) {
+if (isset($_SESSION['examid']) && !empty($_SESSION['examid']) && isset($_SESSION['user_type']) && $_SESSION['user_type'] == "student") {
 	header("location: " . $_SESSION['base_url'] . "student/question_each.php?Qno=" . base64_encode(0));
 	die;
 }
@@ -40,89 +40,91 @@ $sid = $_SESSION['email'];
 					<h4 class="page-title">Result Dashboard</h4>
 
 				</div>
-				<table id="tab_record" class="table">
-					<thead class="thead-dark">
-						<tr>
-							<th scope="col">Exam Code</th>
-							<th scope="col">Test Code</th>
-							<th scope="col">Total Questions</th>
-							<th scope="col">Right Answer</th>
-							<th scope="col">Wrong Answer</th>
-							<th scope="col">Skip Questions</th>
-							<th scope="col">Exam Date</th>
-							<th scope="col">Submission Time</th>
-							<th scope="col">Marks</th>
-							<th scope="col">Result Status</th>
-							<th scope="col">Analise Test</th>
-						</tr>
-					</thead>
-					<tbody>
-						<?php
-						$sql = "SELECT * FROM `exam_result` WHERE studentid = '$sid' ORDER BY `examcode` DESC, `examdate` DESC, `submission_time` DESC;";
+				<div class="table-responsive">
+					<table id="tab_record" class="table">
+						<thead class="thead-dark">
+							<tr>
+								<th scope="col">Exam Code</th>
+								<th scope="col">Test Code</th>
+								<th scope="col">Total Questions</th>
+								<th scope="col">Right Answer</th>
+								<th scope="col">Wrong Answer</th>
+								<th scope="col">Skip Questions</th>
+								<th scope="col">Exam Date</th>
+								<th scope="col">Submission Time</th>
+								<th scope="col">Marks</th>
+								<th scope="col">Result Status</th>
+								<th scope="col">Analise Test</th>
+							</tr>
+						</thead>
+						<tbody>
+							<?php
+							$sql = "SELECT * FROM `exam_result` WHERE studentid = '$sid' ORDER BY `examdate` DESC, `submission_time` DESC;";
 
-						try {
-							$stmt = $conn->query($sql);
+							try {
+								$stmt = $conn->query($sql);
 
-							$res = $stmt->fetchAll(PDO::FETCH_ASSOC);
+								$res = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-							foreach ($res as $row) {
+								foreach ($res as $row) {
 
-								?>
+									?>
 
-								<tr>
-									<td><?= $row['examcode']; ?></td>
-									<td><?= $row['testcode']; ?></td>
-									<td><?= $row['total_questions']; ?></td>
-									<td><?= $row['right_answer']; ?></td>
-									<td><?= $row['wrong_answer']; ?></td>
-									<td><?= $row['skip_question']; ?></td>
-									<td><?= $row['examdate']; ?></td>
-									<td><?= $row['submission_time']; ?></td>
-									<td><?= $row['marks']; ?>
-									</td>
-									<td>
-										<?php
-										switch ($row['status']) {
-											case 1:
-												// Blue badge for neutral/in-progress status
-												echo '<span class="badge badge-primary p-2">Under Evaluation</span>';
-												break;
-											case 2:
-												// Green badge for success status
-												echo '<span class="badge badge-success p-2">Pass</span>';
-												break;
-											default:
-												// Red badge for failed/error status
-												echo '<span class="badge badge-danger p-2">Failed</span>';
-												break;
-										}
-										?>
-									</td>
-									<td>
-										<?php
-										if ($row['is_abs'] == 1) {
-											echo "<span class=\"badge badge-danger p-2\">ABSENT</span>";
-										} else {
-											?><button class="view-details-btn" data-examcode="<?= htmlspecialchars($row['examcode']); ?>"
-												data-testcode="<?= htmlspecialchars($row['testcode']); ?>">
-												View Details
-											</button><?php
-										}
-										?>
-									</td>
-								</tr>
+									<tr>
+										<td><?= $row['examcode']; ?></td>
+										<td><?= $row['testcode']; ?></td>
+										<td><?= $row['total_questions']; ?></td>
+										<td><?= $row['right_answer']; ?></td>
+										<td><?= $row['wrong_answer']; ?></td>
+										<td><?= $row['skip_question']; ?></td>
+										<td><?= $row['examdate']; ?></td>
+										<td><?= $row['submission_time']; ?></td>
+										<td><?= $row['marks']; ?>
+										</td>
+										<td>
+											<?php
+											switch ($row['status']) {
+												case 1:
+													// Blue badge for neutral/in-progress status
+													echo '<span class="badge badge-primary p-2">Under Evaluation</span>';
+													break;
+												case 2:
+													// Green badge for success status
+													echo '<span class="badge badge-success p-2">Pass</span>';
+													break;
+												default:
+													// Red badge for failed/error status
+													echo '<span class="badge badge-danger p-2">Failed</span>';
+													break;
+											}
+											?>
+										</td>
+										<td>
+											<?php
+											if ($row['is_abs'] == 1) {
+												echo "<span class=\"badge badge-danger p-2\">ABSENT</span>";
+											} else {
+												?><button class="view-details-btn" data-examcode="<?= htmlspecialchars($row['examcode']); ?>"
+													data-testcode="<?= htmlspecialchars($row['testcode']); ?>">
+													View Details
+												</button><?php
+											}
+											?>
+										</td>
+									</tr>
 
-								<?php
+									<?php
 
+								}
+
+							} catch (PDOException $e) {
+								echo 'ERROR _ A - ' . $e->getMessage();
 							}
 
-						} catch (PDOException $e) {
-							echo 'ERROR _ A - ' . $e->getMessage();
-						}
-
-						?>
-					</tbody>
-				</table>
+							?>
+						</tbody>
+					</table>
+				</div>
 			</div>
 
 			<script>
@@ -223,7 +225,7 @@ $sid = $_SESSION['email'];
 		}
 
 		.bg-score {
-			background-color: #28a745;
+			background-color: #30cb54ff;
 		}
 
 		.bg-percentage {
@@ -231,7 +233,7 @@ $sid = $_SESSION['email'];
 		}
 
 		.bg-correct {
-			background-color: #007bff;
+			background-color: #b0e038ff;
 		}
 
 		.bg-incorrect {
@@ -355,6 +357,12 @@ $sid = $_SESSION['email'];
 	</script>
 
 	<script>
+		window.addEventListener('pageshow', function (event) {
+			if (event.persisted) {
+				// Page loaded from bfcache, force a server-side check
+				window.location.reload();
+			}
+		});
 		$(document).ready(function () {
 
 			const modal = $('#resultModal');
@@ -424,7 +432,7 @@ $sid = $_SESSION['email'];
 					});
 
 					// --- 3. Prepare other HTML elements ---
-					let imgSrc = item.img != "" ? "<?php $_SESSION['base_url'] . "uploads_mcq/"; ?>" + item.img : "";
+					let imgSrc = item.img != "" ? "<?php echo $_SESSION['base_url']; ?>" + item.img : "";
 					let imgClass = item.img ? "question-image" : "question-image hidden";
 					let imageTag = `<img src="${imgSrc}" class="${imgClass}" alt="Question Image">`;
 					let codeTextarea = item.code ? `<textarea readonly class="code-display">${item.code}</textarea>` : "";
@@ -434,51 +442,69 @@ $sid = $_SESSION['email'];
 					if (!item['student_ans']) {
 						// Case: Unanswered
 						summaryHTML = `
-				Your Answer: <span style="color:#6c757d;">Not Answered</span>
-				<br>
-				Correct Answer: <span class="correct">${item.ans}</span>`;
+							Your Answer: <span style="color:#6c757d;">Not Answered</span>
+							<br>
+							Correct Answer: <span class="correct">${item.ans}</span>`;
 					} else {
 						// Case: Answered
 						let isCorrect = (item['student_ans'] === item.ans);
 						let resultClass = isCorrect ? 'correct' : 'incorrect';
 						summaryHTML = `
-				Your Answer: <span class="${resultClass}">${item['student_ans']}</span>
-				<br>
-				Correct Answer: <span class="correct">${item.ans}</span>`;
+							Your Answer: <span class="${resultClass}">${item['student_ans']}</span>
+							<br>
+							Correct Answer: <span class="correct">${item.ans}</span>`;
 					}
 
 					// --- 5. Assemble the final card ---
 					let questionCardHTML = `
-			<div class="question-card">
-				<div class="question-header">Question ${item['ques_no']}</div>
-				<div class="question-content">
-					<p>${item.question}</p>
-					${imageTag}
-					${codeTextarea}
-				</div>
-				<div class="options-container mt-3">
-					${optionsHTML}
-				</div>
-				<div class="answer-summary">
-					${summaryHTML}
-				</div>
-			</div>`;
+					<div class="question-card">
+						<div class="question-header">Question ${item['ques_no']}</div>
+						<div class="question-content">
+							<p>${item.question}</p>
+							${imageTag}
+							${codeTextarea}
+						</div>
+						<div class="options-container mt-3">
+							${optionsHTML}
+						</div>
+						<div class="answer-summary">
+							${summaryHTML}
+						</div>
+					</div>`;
 
 					$('#question-details').append(questionCardHTML);
 				});
-
 				// --- 6. Update Summary Cards at the top (this is unchanged) ---
 				let totalQuestions = data.length;
 				let percentage = totalQuestions > 0 ? (correct / totalQuestions) * 100 : 0;
 				$('#result-summary').html(`
-		<div class="result-summary-card bg-score"><h6>SCORE</h6><h1>${correct} / ${totalQuestions}</h1></div>
-		<div class="result-summary-card bg-percentage"><h6>PERCENTAGE</h6><h1>${percentage.toFixed(1)}%</h1></div>
-		<div class="result-summary-card bg-correct"><h6>CORRECT</h6><h1>${correct}</h1></div>
-		<div class="result-summary-card bg-incorrect"><h6>INCORRECT</h6><h1>${incorrect + unanswered}</h1></div>
-	`);
+					<div class="result-summary-card bg-correct m-3"><h6>CORRECT</h6><h1>${correct}</h1></div>
+					<div class="result-summary-card bg-incorrect m-3"><h6>INCORRECT</h6><h1>${incorrect}</h1></div>
+					<div class="result-summary-card bg-warning m-3"><h6>NOT-ANSWERED</h6><h1>${unanswered}</h1></div><br>
+					<div class="result-summary-card bg-score m-3"><h6>SCORE</h6><h1>${correct} / ${totalQuestions}</h1></div>
+					<div class="result-summary-card bg-percentage m-3"><h6>PERCENTAGE</h6><h1>${percentage.toFixed(1)}%</h1></div>
+				`);
+
+				let status = data[0].status;
+				
+				if(status == 1){
+					$('#result-summary').append(`
+				<div class="result-summary-card bg-info m-3"><h6>RESULT</h6><h4 class="mt-2">UNDER EVALUATION</h4></div>
+					`);
+				} else if(status == 2){
+					$('#result-summary').append(`
+				<div class="result-summary-card bg-success m-3"><h6>RESULT</h6><h4 class="mt-2">PASSED</h4></div>
+					`);
+				} else {
+					$('#result-summary').append(`
+				<div class="result-summary-card bg-danger m-3"><h6>RESULT</h6><h4 class="mt-2">FAILED</h4></div>
+					`);
+				}
+		
 			}
 
 		});
+		
 	</script>
 
 	<?php include "footer.php" ?>

@@ -294,16 +294,23 @@ if (!isset($_SESSION['u_type'])) {
 
             <!-- Optional: Smooth Scroll to Table -->
             <script>
+                window.addEventListener('pageshow', function (event) {
+                    if (event.persisted) {
+                        // Page loaded from bfcache, force a server-side check
+                        window.location.reload();
+                    }
+                });
+                
                 function run() {
                     var exam = document.getElementById("exam_id").value;
                     document.getElementById("Temp_exam_id").value = document.getElementById("exam_id").value;
                     document.getElementById("exam_Type").disabled = false;
                     $(document).ready(function () {
                         var Temp_exam_id = $('#Temp_exam_id').val();
-                        if (Temp_exam_id) {
+                        if (Temp_exam_id != '') {
                             $.ajax({
                                 type: 'POST',
-                                url: 'ajaxData.php',
+                                url: 'ajaxDataTestType.php',
                                 data: 'exam_id=' + Temp_exam_id,
                                 success: function (html) {
                                     $('#exam_Type').html(html);

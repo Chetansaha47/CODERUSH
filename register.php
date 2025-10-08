@@ -48,7 +48,7 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
                     FUTURE INSTITUTE OF ENGINEERING AND MANAGEMENT (CA DEPARTMENT)
                   </td>
                   <td rowspan="2">
-                    <img src="Static Images/Screenshot 2024-01-17 194204.png" alt="FIEM" height="90px" width="90px">
+                    <img src="<?= $_SESSION['base_url']; ?>assets/fiem-logo.png" alt="FIEM" height="90px" width="90px">
                   </td>
                 </tr>
                 <tr>

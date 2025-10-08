@@ -1,6 +1,6 @@
 <?php
 
-if (isset($_SESSION["examid"]) && !empty($_SESSION["examid"])) {
+if (isset($_SESSION["examid"]) && !empty($_SESSION["examid"]) && isset($_SESSION['user_type']) && $_SESSION['user_type'] == "student") {
   header("location: question_each.php?Qno=" . base64_encode(0));
 }
 ?>

@@ -1,9 +1,57 @@
+<?php
+
+if (isset($_SESSION["examid"]) && !empty($_SESSION["examid"]) && isset($_SESSION['user_type']) && $_SESSION['user_type'] == "student") {
+  header("location: question_each.php?Qno=" . base64_encode(0));
+}
+
+?>
+
 <style>
   footer {
     width: 100%;
     margin-top: auto;
+    margin-bottom: 0%;
+  }
+  .social-icon {
+    display: inline-block;
+    width: 55px;
+    height: 55px;
+    line-height: 55px;
+    /* margin: 0 6px; */
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    /* lighter background for contrast */
+    color: #ffffff;
+    /* icon color white for gray bg */
+    text-align: center;
+    font-size: 18px;
+    transition: all .2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    text-decoration: none;
+  }
+
+  .social-icon:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.4);
+    color: #000000;
+    /* optional: invert icon on hover */
+  }
+
+  .social-icon i {
+    vertical-align: middle;
+  }
+
+  @media (max-width:480px) {
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      line-height: 40px;
+      margin: 0 4px;
+      font-size: 16px;
+    }
   }
 </style>
+
 <footer class="footer">
   <div class="container-fluid">
     <div class="row">

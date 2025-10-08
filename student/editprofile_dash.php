@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-if (isset($_SESSION["examid"]) && !empty($_SESSION["examid"])) {
+if (isset($_SESSION["examid"]) && !empty($_SESSION["examid"])&& isset($_SESSION['user_type']) && $_SESSION['user_type'] == "student") {
     header("location: question_each.php?Qno=" . base64_encode(0));
 }
 
@@ -36,7 +36,7 @@ $stmt_interests->execute([':sid' => $user['email']]);
 $user_interests = $stmt_interests->fetchAll(PDO::FETCH_COLUMN);
 
 // Fetch all available categories
-$stmt_categories = $conn->prepare("SELECT C_NAME FROM tab_category WHERE v_type = 'v'");
+$stmt_categories = $conn->prepare("SELECT C_NAME FROM tab_category WHERE v_type = 'v' AND C_ID != 0;");
 $stmt_categories->execute();
 $all_categories = $stmt_categories->fetchAll(PDO::FETCH_ASSOC);
 
@@ -149,7 +149,7 @@ if ($data > 0) {
                                                     $checked_arr[] = $r['cname'];
                                                 }
 
-                                                $sel = "SELECT * FROM tab_category WHERE v_type='v'";
+                                                $sel = "SELECT * FROM tab_category WHERE v_type='v' AND C_ID != 0;";
                                                 $rs2 = $conn->query($sel)->fetchAll(PDO::FETCH_BOTH);
                                                 foreach ($rs2 as $cat) {
                                                     $checked = in_array($cat['C_NAME'], $checked_arr) ? "checked" : "";
@@ -175,6 +175,12 @@ if ($data > 0) {
             </div>
 
             <script>
+                window.addEventListener('pageshow', function (event) {
+                    if (event.persisted) {
+                        // Page loaded from bfcache, force a server-side check
+                        window.location.reload();
+                    }
+                });
                 document.getElementById("formFile").addEventListener("change", function (event) {
                     const [file] = event.target.files;
                     if (file) {

@@ -459,7 +459,7 @@ if (!isset($_SESSION['u_type'])) {
                     $index++;
                     ?>
 
-                      <option value="<?= $row['TC_NAME']; ?>" id="opt_tc_<?= $index; ?>">
+                      <option value="<?= trim($row['TC_NAME']); ?>" id="opt_tc_<?= $index; ?>">
                     <?= $row['TC_NAME']; ?>
                       </option>
 
@@ -890,6 +890,13 @@ if (!isset($_SESSION['u_type'])) {
             "visible": false,
             "searchable": false
           }]
+        });
+        
+        window.addEventListener('pageshow', function(event) {
+          if (event.persisted) {
+            // Page loaded from bfcache, force a server-side check
+            window.location.reload(); 
+          }
         });
       </script>
 

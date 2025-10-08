@@ -3,6 +3,8 @@
 // session_start(['cookie_lifetime'=>10]);
 //echo $_SESSION['photo'];
 // print_r($_SESSION); die();
+include_once "connection.php";
+
 if (!isset($_SESSION['u_type'])) {
   header("location:" . $_SESSION['base_url'] . 'student/index.php');
 } else if (isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "student") {
@@ -220,7 +222,7 @@ if (!isset($_SESSION['u_type'])) {
                     <a class="dropdown-item">Activity<i class="dropdown-item-icon ti-location-arrow"></i></a>
                     <a class="dropdown-item" href="<?= $_SESSION['base_url']; ?>faq.php">FAQ<i
                         class="dropdown-item-icon ti-help-alt"></i></a>
-                    <a class="dropdown-item" href="<?= $_SESSION['base_url']; ?>logout.php">Sign Out<i
+                    <a class="dropdown-item" href="<?= $_SESSION['base_url']; ?>admin/logout.php">Sign Out<i
                         class="dropdown-item-icon ti-power-off"></i></a>
                   </div>
                 </li>
@@ -302,12 +304,12 @@ if (!isset($_SESSION['u_type'])) {
                 <li class="nav-item">
                   <a class="nav-link" data-toggle="collapse" href="#ui-test-d" aria-expanded="false" aria-controls="ui-test-d">
                     <i class="menu-icon typcn typcn-coffee"></i>
-                    <span class="menu-title">Test Details</span>
+                    <span class="menu-title">Test Result</span>
                     <i class="menu-arrow"></i>
                   </a>
                   <div class="collapse" id="ui-test-d">
                     <ul class="nav flex-column sub-menu">
-                      <li class="nav-item">
+                      <!-- <li class="nav-item">
                         <a class="nav-link" href="<?= $_SESSION['base_url']; ?>admin/select-question.php">List of Question</a>
                       </li>
                       <li class="nav-item">
@@ -315,14 +317,14 @@ if (!isset($_SESSION['u_type'])) {
                       </li>
                       <li class="nav-item">
                         <a class="nav-link" href="<?= $_SESSION['base_url']; ?>admin/viewMapStudents.php">Test Report</a>
-                      </li>
+                      </li> -->
                       <li class="nav-item">
-                        <a class="nav-link" href="#">View Result</a>
+                        <a class="nav-link" href="<?= $_SESSION['base_url']; ?>admin/e_r_s.php">View Result</a>
                       </li>
                     </ul>
                   </div>
                 </li>
-                <li class="nav-item">
+                <!-- <li class="nav-item">
                   <a class="nav-link" data-toggle="collapse" href="#ui-cate" aria-expanded="false" aria-controls="ui-cate">
                     <i class="menu-icon typcn typcn-coffee"></i>
                     <span class="menu-title">Category</span>
@@ -338,12 +340,12 @@ if (!isset($_SESSION['u_type'])) {
                       </li>
                     </ul>
                   </div>
-                </li>
+                </li> -->
 
                 <li class="nav-item">
                   <a class="nav-link" data-toggle="collapse" href="#ui-Quiz" aria-expanded="false" aria-controls="ui-Quiz">
                     <i class="menu-icon typcn typcn-coffee"></i>
-                    <span class="menu-title">Quiz</span>
+                    <span class="menu-title">MCQ Management</span>
                     <i class="menu-arrow"></i>
                   </a>
                   <div class="collapse" id="ui-Quiz">
@@ -402,7 +404,7 @@ if (!isset($_SESSION['u_type'])) {
                       var ampm = x.getHours() >= 12 ? ' PM' : ' AM';
 
                       var x1 = x.getMonth() + 1 + "/" + x.getDate() + "/" + x.getFullYear();
-                      x1 = x.getHours() + ":" + x.getMinutes() + ":" + x.getSeconds() + ":" + ampm;
+                      x1 = (x.getHours() < 10 ? "0"+x.getHours() : x.getHours()) + ":" + (x.getMinutes() < 10 ? '0'+x.getMinutes() : x.getMinutes()) + ":" + (x.getSeconds() < 10 ? "0"+x.getSeconds() : x.getSeconds()) + " " + ampm;
                       document.getElementById('ct5').innerHTML = x1;
                       display_c5();
                     }
@@ -452,14 +454,21 @@ if (!isset($_SESSION['u_type'])) {
                 }
               }
               // 1. Disable Right-Click Context Menu
-              document.addEventListener('contextmenu', function (e) {
-                e.preventDefault();
-                showProtectionAlert();
-              });
+              // document.addEventListener('contextmenu', function (e) {
+              //   e.preventDefault();
+              //   showProtectionAlert();
+              // });
               // 2. Disable Text Selection
               document.addEventListener('selectstart', function (e) {
                 e.preventDefault();
                 showProtectionAlert("Text selection is disabled.");
+              });
+
+              window.addEventListener('pageshow', function(event) {
+                if (event.persisted) {
+                  // Page loaded from bfcache, force a server-side check
+                  window.location.reload(); 
+                }
               });
             </script>
       <?php }

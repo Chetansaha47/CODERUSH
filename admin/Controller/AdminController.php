@@ -130,7 +130,7 @@ class AdminController
                         $query = $conn->prepare($sql);
 
                         if ($query->execute($res1)) {
-                            
+
                             $sql = "INSERT INTO user_login (id,	uname,	upass,	user_type,	v_lock) VALUES(:id,	:uname,	:upass,	:user_type,	:v_lock)";
 
                             $query = $conn->prepare($sql);
@@ -276,7 +276,7 @@ class AdminController
             $req_id = intval($_POST['req_id']);
             $qry = "SELECT * FROM teacher_profile_req WHERE req_id = $req_id";
             $result = $conn->query($qry);
-            try{
+            try {
                 $row = $result->fetchAll(PDO::FETCH_ASSOC)[0];
                 return $row;
             } catch (Exception $e) {
@@ -286,37 +286,118 @@ class AdminController
 
     }
 
-    public function deleteTest($data, PDO $conn){
+    public function deleteTest($data, PDO $conn)
+    {
         $exam_id = $data['testId'];
 
         $sql = "DELETE FROM exam_link WHERE examid = '$exam_id';";
 
-        try{
-            if($conn->query($sql)) {
+        try {
+            if ($conn->query($sql)) {
                 $sql = "DELETE FROM test_link WHERE examid = '$exam_id';";
 
-                try{
-                    if($conn->query($sql)) {
+                try {
+                    if ($conn->query($sql)) {
                         $sql = "DELETE FROM tab_ques WHERE Exam_Id = '$exam_id';";
-                        try{
-                            if($conn->query($sql)) {
-                                return 1;
+                        try {
+                            if ($conn->query($sql)) {
+                                $sql = "DELETE FROM student_test_answer WHERE examid = '$exam_id'";
+                                try {
+                                    if ($conn->query($sql)) {
+                                        return 1;
+                                    } else {
+                                        return 0;
+                                    }
+                                } catch (Exception $e) {
+                                    return -1;
+                                }
                             } else {
-                                return 0;
+                                return -2;
                             }
                         } catch (Exception $e) {
-                            return -1;
+                            return -3;
                         }
                     } else {
-                        return -2;
+                        return -4;
                     }
                 } catch (Exception $e) {
-                    return -3;
+                    return -5;
                 }
             }
-            return -4;
+            return -6;
         } catch (Exception $e) {
-            return -5;
+            return -7;
         }
+    }
+    
+    public function updateExamResult($data, PDO $conn){
+
+        try{
+            $examid = $data["examid"];
+
+            $sql = "UPDATE exam_result SET status=";
+
+            switch ($data['pfr']) {
+                case 'PA':
+                    $sql .= "2 WHERE examcode = '$examid';";
+                    break;
+                case 'FA':
+                    $sql .= "3 WHERE examcode = '$examid';";
+                    break;
+                case 'PS':
+                    $sql .= "2 WHERE examcode = '$examid' AND id IN (";
+
+                    for ($i = 0; $i < count($data["id_er"]); $i++) {
+                        $id = $data["id_er"][$i];
+
+                        switch ($i) {
+                            case 0:
+                                $sql .= (string) $id;
+                                break;
+                            default:
+                                $sql .= ", $id";
+                        }
+                    }
+
+                    $sql .= ");";
+                    break;
+                case "FS":
+                    $sql .= "3 WHERE examcode = '$examid' AND id IN (";
+
+                    for ($i = 0; $i < count($data["id_er"]); $i++) {
+                        $id = $data["id_er"][$i];
+
+                        switch ($i) {
+                            case 0:
+                                $sql .= (string) $id;
+                                break;
+                            default:
+                                $sql .= ", $id";
+                        }
+                    }
+
+                    $sql .= ");";
+                    break;
+                case "PO":
+                    $sql .= "2 WHERE examcode = '$examid' AND status=1;";
+                    break;
+                case "FO":
+                    $sql .= "3 WHERE examcode = '$examid' AND status=1;";
+                    break;
+                default:
+                    return -1;
+            }
+
+            // return $sql;
+
+            if($conn->query($sql)) {
+                return 1;
+            } else {
+                return 0;
+            }
+        } catch (Exception $e) {
+            return -1;
+        }
+
     }
 }

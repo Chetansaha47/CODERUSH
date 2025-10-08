@@ -3,16 +3,16 @@ session_start();
 include "connection.php";
 if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 1) {
   include "dashboard.php";
-} else if(isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 0) { 
-  header("location:".$_SESSION['base_url']."editprofile.php");
+} else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 0) {
+  header("location:" . $_SESSION['base_url'] . "editprofile.php");
 } else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'student') {
-  header("location:".$_SESSION['base_url']."student/container.php");
+  header("location:" . $_SESSION['base_url'] . "student/container.php");
   exit();
 } else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'admin') {
   header("location:" . $_SESSION['base_url'] . "admin/container.php");
   exit();
 } else {
-  header("location:".$_SESSION['base_url']."student/index.php");
+  header("location:" . $_SESSION['base_url'] . "student/index.php");
   exit();
 }
 if (session_status() == PHP_SESSION_NONE) {
@@ -24,70 +24,182 @@ $email = $_SESSION['email'];
 <script src="function1.js" type="text/javascript"></script>
 <title>Code Update</title>
 <style>
+  /* --- General Style Enhancements --- */
+  .card {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: none;
+    transition: all 0.3s ease-in-out;
+  }
+
+  .card:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  }
+
+  .card-title {
+    font-weight: 600;
+  }
+
+  .page-title-header .page-title {
+    font-weight: 700;
+    color: #333;
+  }
+
+  /* --- Form Styling --- */
+  .form-group label {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #495057;
+  }
+
+  .form-control {
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .form-control:focus {
+    border-color: #80bdff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, .25);
+  }
+
+  /* Custom Radio Buttons */
+  .difficulty-selector {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 1.5rem;
+  }
+
+  .difficulty-selector label {
+    cursor: pointer;
+    padding: 10px 20px;
+    border-radius: 50px;
+    border: 1px solid #ddd;
+    transition: all 0.3s;
+    font-weight: 500;
+  }
+
+  .difficulty-selector input[type="radio"] {
+    display: none;
+  }
+
+  .difficulty-selector input[type="radio"]:checked+label {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+  }
+
+  .options-list {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .options-list li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.75rem;
+  }
+
+  .options-list li span {
+    margin-right: 10px;
+    font-weight: 600;
+    background-color: #f1f1f1;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Image Preview */
   #preview {
-    width: 500px;
-    height: 500px;
+    width: 100%;
+    max-width: 400px;
+    height: auto;
     object-fit: cover;
-    margin-top: 10px;
-    border: 1px solid #ccc;
+    margin-top: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 5px;
+  }
+
+  .table thead th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    border-bottom: 2px solid #dee2e6;
   }
 
   .thumb {
-    width: 150px;
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
     cursor: pointer;
     border: 2px solid #ccc;
     border-radius: 8px;
-    margin: 10px;
-    transition: 0.3s;
+    margin: 5px;
+    transition: transform 0.3s, box-shadow 0.3s;
   }
 
   .thumb:hover {
-    border-color: #333;
+    transform: scale(1.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   }
 
-  /* Modal background */
+  /* --- Modal Styling --- */
   .modal {
     display: none;
     position: fixed;
-    z-index: 9999;
-    padding-top: 60px;
+    z-index: 1050;
+    padding-top: 100px;
     left: 0;
     top: 0;
     width: 100%;
     height: 100%;
     overflow: auto;
-    background-color: rgba(0, 0, 0, 0.8);
+    background-color: rgba(0, 0, 0, 0.9);
+    animation: fadeIn 0.3s;
   }
 
-  /* Modal image */
   .modal-content {
     margin: auto;
     display: block;
-    max-width: 90%;
-    max-height: 80%;
+    max-width: 80%;
+    max-height: 80vh;
     border-radius: 10px;
-    box-shadow: 0 0 15px #000;
   }
 
-  /* Close button */
   .close {
     position: absolute;
-    top: 20px;
-    right: 40px;
-    color: #fff;
+    top: 25px;
+    right: 45px;
+    color: #f1f1f1;
     font-size: 40px;
     font-weight: bold;
-    cursor: pointer;
     transition: 0.3s;
+    cursor: pointer;
   }
 
-  .close:hover {
-    color: #ff5555;
+  .close:hover,
+  .close:focus {
+    color: #bbb;
+    text-decoration: none;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
   }
 </style>
+
 <div class="main-panel">
   <div class="content-wrapper">
-    <div class="row page-title-header">
+    <div class="row page-title-header mb-4">
       <div class="col-12">
         <div class="page-header">
           <h4 class="page-title">Edit/Update Code</h4>
@@ -96,345 +208,347 @@ $email = $_SESSION['email'];
     </div>
 
     <div class="row">
-      <div class="col-md-6 align-items-stretch grid-margin">
-        <form class="forms-sample" id="quiz-edit" onsubmit="return false;" enctype="multipart/form-data">
+      <div class="col-lg-6 grid-margin stretch-card">
+        <form class="forms-sample w-100" id="quiz-edit" onsubmit="return false;" enctype="multipart/form-data">
           <div class="card">
             <div class="card-body">
-              <h5>Please select difficulty level:</h5>
-              <div>
-                <input type="radio" id="easy" name="dlevel" value="E">
-                <label for="contactChoice1">Easy</label>
+              <h4 class="card-title">Quiz Edit Form</h4>
+              <p class="card-description">Update your quiz question details below.</p>
 
-                <input type="radio" id="medium" name="dlevel" value="M">
-                <label for="contactChoice2">Medium</label>
+              <div class="form-group">
+                <label>Difficulty Level</label>
+                <div class="difficulty-selector">
+                  <input type="radio" id="easy" name="dlevel" value="E">
+                  <label for="easy">Easy</label>
 
-                <input type="radio" id="hard" name="dlevel" value="H">
-                <label for="contactChoice3">Hard</label>
+                  <input type="radio" id="medium" name="dlevel" value="M">
+                  <label for="medium">Medium</label>
+
+                  <input type="radio" id="hard" name="dlevel" value="H">
+                  <label for="hard">Hard</label>
+                </div>
               </div>
-              <div class="mb-2">
-                <h5>Question Category:</h5>
-                <select class="form-control" id="CQ_id" name="CQ_id">
-                  <option disabled selected>Select One</option>
 
+              <div class="form-group">
+                <label for="CQ_id">Question Category</label>
+                <select class="form-control" id="CQ_id" name="CQ_id">
+                  <option disabled selected>Select a Category</option>
                   <?php
                   $sql = "SELECT * FROM category_student where sid='$email'";
                   $data = $conn->query($sql)->fetchAll(PDO::FETCH_BOTH);
                   if ($data > 0) {
                     foreach ($data as $row) {
                       $category = $row['cname'];
-                      //$id =$row['C_ID'];
-                  
                       ?>
-                      <option value="<?php echo $row['cid']; ?>"><?php echo $category; ?> </option>
+                      <option value="<?php echo $row['cid']; ?>"><?php echo htmlspecialchars($category); ?></option>
                       <?php
                     }
-
                   } ?>
                 </select>
               </div>
-              <h4 class="card-title">Quiz Edit form</h4>
-              <p class="card-description"> Update your quiz question </p>
 
-              <label name="Q_id1" id="Q_id1"><?php echo "Question Id: $QID"; ?></label>
-              <input style="display:none" type="text" id="Q_id" name="Q_id"
-                value="<?php echo $_SESSION['Q_id']; ?>">
+              <hr class="my-4">
+
+              <label class="font-weight-bold" name="Q_id1" id="Q_id1"><?php echo "Question Id: $QID"; ?></label>
+              <input style="display:none" type="text" id="Q_id" name="Q_id" value="<?php echo $_SESSION['Q_id']; ?>">
+
               <div class="form-group">
-                <label for="exampleInputEmail1">Question</label>
-                <input type="text" class="form-control" id="question" name="question"
-                  value="<?php echo $_SESSION['Question']; ?>">
+                <label for="question">Question</label>
+                <input type="text" class="form-control" id="question" name="question" placeholder="Enter the question"
+                  value="<?php echo htmlspecialchars($_SESSION['Question']); ?>">
               </div>
+
               <div class="form-group">
-                <label for="exampleInputEmail2">Code(Optional) </label>
-                <textarea cols="50" rows="8" class="form-control" id="code"
-                  name="code"><?php echo $_SESSION['code']; ?></textarea>
+                <label for="code">Code (Optional)</label>
+                <textarea cols="50" rows="8" class="form-control" id="code" name="code"
+                  placeholder="Enter code snippet here..."><?php echo htmlspecialchars($_SESSION['code']); ?></textarea>
               </div>
+
               <div class="form-group">
-                <label for="exampleInputEmail2">Reference Image(Optional)</label>
+                <label for="photo">Reference Image (Optional)</label>
                 <input type="file" name="photo" id="photo" accept="image/*" class="form-control">
-                <img id="preview" src="#" alt="Preview" style="display:none;">
+                <img id="preview" src="#" alt="Image Preview" style="display:none;">
               </div>
+
               <div class="form-group">
-                <label for="exampleInputPassword1">Options </label>
-                <ul>
-                  <li>A<input type="text" class="form-control" id="QA1" name="ans1"
-                      value="<?php echo $_SESSION['ANS1']; ?>"></li>
-                  <li>B<input type="text" class="form-control" id="QA2" name="ans2"
-                      value="<?php echo $_SESSION['ANS2']; ?>"></li>
-                  <li>C<input type="text" class="form-control" id="QA3" name="ans3"
-                      value="<?php echo $_SESSION['ANS3']; ?>"></li>
-                  <li>D<input type="text" class="form-control" id="QA4" name="ans4"
-                      value="<?php echo $_SESSION['ANS4']; ?>"></li>
+                <label>Options</label>
+                <ul class="options-list">
+                  <li><span>A</span><input type="text" class="form-control" id="QA1" name="ans1"
+                      value="<?php echo htmlspecialchars($_SESSION['ANS1']); ?>"></li>
+                  <li><span>B</span><input type="text" class="form-control" id="QA2" name="ans2"
+                      value="<?php echo htmlspecialchars($_SESSION['ANS2']); ?>"></li>
+                  <li><span>C</span><input type="text" class="form-control" id="QA3" name="ans3"
+                      value="<?php echo htmlspecialchars($_SESSION['ANS3']); ?>"></li>
+                  <li><span>D</span><input type="text" class="form-control" id="QA4" name="ans4"
+                      value="<?php echo htmlspecialchars($_SESSION['ANS4']); ?>"></li>
                 </ul>
               </div>
-              <div class="form-group">
-                <label for="exampleInputPassword1">Answer </label>
-                <input type="text" class="form-control" name="correct" id="QC_Ans"
-                  value="<?php echo $_SESSION['CORRECT']; ?>">
-              </div>
-              <input class="btn btn-success" type="button" id="recordUpdate" value="Save">
 
-              <input type="button" name="cancel" class="btn btn-info" value="Cancel" id="resetdata" />
+              <div class="form-group">
+                <label for="QC_Ans">Correct Answer</label>
+                <input type="text" class="form-control" name="correct" id="QC_Ans" placeholder="e.g., A"
+                  value="<?php echo htmlspecialchars($_SESSION['CORRECT']); ?>">
+              </div>
+
+              <input class="btn btn-success mr-2" type="button" id="recordUpdate" value="Save Changes">
+              <input type="button" name="cancel" class="btn btn-light" value="Cancel" id="resetdata" />
             </div>
           </div>
-          <input type="text" id="D_level" name="D_level" hidden>
+          <input type="hidden" id="D_level" name="D_level">
         </form>
       </div>
-      <div class="col-md-6 align-items-stretch grid-margin">
 
+      <div class="col-lg-6 grid-margin stretch-card">
         <div class="card">
           <div class="card-body">
-            <h4 class="card-title">Quiz view form</h4>
-            <p class="card-description"> Select your option here </p>
+            <h4 class="card-title">Quiz Question List</h4>
+            <p class="card-description">Select a question to modify or delete.</p>
             <div class="table-responsive">
               <table class="table table-striped table-hover" id="tableqwe">
                 <thead>
                   <tr>
-
-                    <th>Modify</th>
-                    <th>Q ID</th>
-                    <th>Question Category</th>
+                    <th>Actions</th>
+                    <th>ID</th>
+                    <th>Category</th>
                     <th>Level</th>
                     <th>Question</th>
                     <th>Code</th>
-                    <th>IMG</th>
-                    <th>Option A</th>
-                    <th>Option B</th>
-                    <th>Option C</th>
-                    <th>Option D</th>
+                    <th>Image</th>
+                    <th>Opt A</th>
+                    <th>Opt B</th>
+                    <th>Opt C</th>
+                    <th>Opt D</th>
                     <th>Answer</th>
                     <th>Date</th>
-
                   </tr>
                 </thead>
                 <tbody>
                   <?php
                   $sql = "SELECT * FROM tab_mcq where U_ID=(SELECT user_id FROM `tab_userprof` where email='$email' and v_lock='v' and user_type!='student') and v_lock='v'";
-                  $data = $conn->query($sql)->fetchAll(PDO::FETCH_BOTH);
-                  if (!empty($data)) {
-                    $rowID = 0;
-                    foreach ($data as $row) {
-                      $rowID++;
-                      $id = $row['Q_ID'];
-                      ?>
-                      <tr class="delete_mem<?php echo $id ?>">
-                        <td>
-                          <input type="button" name="update" value="Update" class="btn btn-success" id="updateBtn"
-                            onClick="setUpdateAction(<?php echo $row["Q_ID"]; ?>, <?= $rowID ?>)" />
-
-                          <input type="button" class="btn btn-danger" name="delete"
-                            onClick="setDeleteAction(<?php echo $row["Q_ID"]; ?>)" value="Delete" />
-                        </td>
-                        <td><?php echo $row['Q_ID']; ?></td>
-                        <td>
-                          <?php
-                          $sql = "SELECT * FROM `tab_category` WHERE `C_ID` = " . $row['C_ID'] . ";";
-                          $data = $conn->query($sql)->fetchAll(PDO::FETCH_ASSOC);
-                          $cat = "";
-                          if (!empty($data) && isset($data[0]['C_NAME'])) {
-                            echo $data[0]['C_NAME'];
-                            $cat = $data[0]['C_ID'];
-                          } else {
-                            echo '-?-';
-                          }
-                          ?>
-                          <input type="text" name="cat_mcq_<?=$rowID;?>" id="cat_mcq_<?=$rowID;?>" value="<?= $cat; ?>" hidden>
-                        </td>
-                        <td><?php echo $row['D_Level']; ?></td>
-                        <td><?php echo $row['Question']; ?></td>
-                        <td><?php echo $row['code']; ?></td>
-                        <td><?php if (isset($row['img']) && $row['img'] != "") { ?><img
-                              src="<?= $_SESSION['base_url'] . $row['img']; ?>" alt="<?= "Question - " . $row['Q_ID']; ?>"
-                              class="thumb" id="myImg_<?= $i; ?>" onload="myFunc(this.id);"><?php } else { ?>
-                            ---
-                          <?php } ?>
-                        </td>
-                        <td><?php echo $row['ANS1']; ?></td>
-                        <td><?php echo $row['ANS2']; ?></td>
-                        <td><?php echo $row['ANS3']; ?></td>
-                        <td><?php echo $row['ANS4']; ?></td>
-                        <td><?php echo $row['CORRECT']; ?></td>
-                        <td><?php echo $row['put_date']; ?></td>
-
-                      </tr>
-                    <?php }
+                  $stmt = $conn->query($sql);
+                  if ($stmt) {
+                    $data = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                    if (!empty($data)) {
+                      $rowID = 0;
+                      foreach ($data as $row) {
+                        $rowID++;
+                        $id = $row['Q_ID'];
+                        ?>
+                        <tr class="delete_mem<?php echo $id ?>">
+                          <td data-label="Actions">
+                            <button type="button" name="update" class="btn btn-success btn-sm" id="updateBtn"
+                              onClick="setUpdateAction(<?php echo $row['Q_ID']; ?>, <?= $rowID ?>)">Update</button>
+                            <button type="button" class="btn btn-danger btn-sm mt-1" name="delete"
+                              onClick="setDeleteAction(<?php echo $row['Q_ID']; ?>)">Delete</button>
+                          </td>
+                          <td data-label="ID"><?php echo $row['Q_ID']; ?></td>
+                          <td data-label="Category">
+                            <?php
+                            $cat_sql = "SELECT C_NAME, C_ID FROM `tab_category` WHERE `C_ID` = " . $row['C_ID'];
+                            $cat_stmt = $conn->query($cat_sql);
+                            $cat_data = $cat_stmt->fetch(PDO::FETCH_ASSOC);
+                            $cat_name = "";
+                            $cat_id = "";
+                            if ($cat_data) {
+                              $cat_name = $cat_data['C_NAME'];
+                              $cat_id = $cat_data['C_ID'];
+                              echo htmlspecialchars($cat_name);
+                            } else {
+                              echo '-?-';
+                            }
+                            ?>
+                            <input type="hidden" name="cat_mcq_<?= $rowID; ?>" id="cat_mcq_<?= $rowID; ?>"
+                              value="<?= htmlspecialchars($cat_id); ?>">
+                          </td>
+                          <td data-label="Level"><?php echo htmlspecialchars($row['D_Level']); ?></td>
+                          <td data-label="Question"><?php echo htmlspecialchars($row['Question']); ?></td>
+                          <td data-label="Code"><?php echo htmlspecialchars($row['code']); ?></td>
+                          <td data-label="Image">
+                            <?php if (!empty($row['img'])) { ?>
+                              <img src="<?= $_SESSION['base_url'] . htmlspecialchars($row['img']); ?>"
+                                alt="<?= "Q-" . $row['Q_ID']; ?>" class="thumb">
+                            <?php } ?>
+                          </td>
+                          <td data-label="Opt A"><?php echo htmlspecialchars($row['ANS1']); ?></td>
+                          <td data-label="Opt B"><?php echo htmlspecialchars($row['ANS2']); ?></td>
+                          <td data-label="Opt C"><?php echo htmlspecialchars($row['ANS3']); ?></td>
+                          <td data-label="Opt D"><?php echo htmlspecialchars($row['ANS4']); ?></td>
+                          <td data-label="Answer"><?php echo htmlspecialchars($row['CORRECT']); ?></td>
+                          <td data-label="Date"><?php echo htmlspecialchars($row['put_date']); ?></td>
+                        </tr>
+                      <?php }
+                    }
                   }
-                  $_SESSION['Q_id'] = NULL ?>
+                  $_SESSION['Q_id'] = NULL;
+                  ?>
                 </tbody>
               </table>
             </div>
-
           </div>
         </div>
-
       </div>
     </div>
   </div>
   <?php include "footer.php"; ?>
 </div>
 
-</div>
-</div>
 <div id="imgModal" class="modal">
   <span class="close">&times;</span>
-  <img class="modal-content" id="modalImg" src="">
+  <img class="modal-content" id="modalImg">
 </div>
+
 <script>
-
+  window.addEventListener('pageshow', function(event) {
+    if (event.persisted) {
+      // Page loaded from bfcache, force a server-side check
+      window.location.reload(); 
+    }
+  });
   function setUpdateAction(id, rowID) {
-    var Qid = id;
-    var table1 = document.getElementById('tableqwe');
-    document.getElementById("Q_id1").textContent = "Question Id: " + Qid;
-    for (var i = 1; i < table1.rows.length; i++) {
-      table1.rows[i].onclick = function () {
-        rIndex = this.rowIndex;
+    const table1 = document.getElementById('tableqwe');
+    const row = document.querySelector(`#cat_mcq_${rowID}`).closest('tr');
+    if (!row) return;
 
-        document.getElementById("Q_id").value = this.cells[1].innerHTML;
-        document.getElementById("CQ_id").value = document.getElementById('cat_mcq_'+rowID).value;
-        document.getElementById("D_level").value = this.cells[3].innerHTML;
-        document.getElementById("question").value = this.cells[4].innerHTML;
-        document.getElementById("code").value = this.cells[5].innerHTML;
-        document.getElementById("QA1").value = this.cells[7].innerHTML;
-        document.getElementById("QA2").value = this.cells[8].innerHTML;
-        document.getElementById("QA3").value = this.cells[9].innerHTML;
-        document.getElementById("QA4").value = this.cells[10].innerHTML;
-        document.getElementById("QC_Ans").value = this.cells[11].innerHTML;
+    document.getElementById("Q_id1").textContent = "Question Id: " + id;
+    document.getElementById("Q_id").value = row.cells[1].innerHTML;
+    document.getElementById("CQ_id").value = document.getElementById('cat_mcq_' + rowID).value;
+    document.getElementById("D_level").value = row.cells[3].innerHTML;
+    document.getElementById("question").value = row.cells[4].innerHTML;
+    document.getElementById("code").value = row.cells[5].innerHTML;
+    document.getElementById("QA1").value = row.cells[7].innerHTML;
+    document.getElementById("QA2").value = row.cells[8].innerHTML;
+    document.getElementById("QA3").value = row.cells[9].innerHTML;
+    document.getElementById("QA4").value = row.cells[10].innerHTML;
+    document.getElementById("QC_Ans").value = row.cells[11].innerHTML;
 
-        if (document.getElementById("D_level").value == "E") {
-          document.getElementById("easy").checked = true;
-        }
-        else if (document.getElementById("D_level").value == "M") {
-          document.getElementById("medium").checked = true;
-        }
-        else {
-          document.getElementById("hard").checked = true;
-        }
-        const preview = document.getElementById("preview");
-        if (this.cells[6].querySelector('img')) {
-          let img_src = this.cells[6].querySelector('img').src;
-          if (img_src != "") {
-            document.getElementById('photo').value = "";
-            preview.src = img_src;
-            preview.style.display = "block";
-          } else {
-            if (preview.style.display == "block") {
-              preview.style.display = "none";
-            }
-          }
-        } else {
-          if (preview.style.display == "block") {
-            preview.style.display = "none";
-          }
-        }
-      }
+    // Set radio button for difficulty
+    const difficulty = document.getElementById("D_level").value;
+    if (difficulty === "E") {
+      document.getElementById("easy").checked = true;
+    } else if (difficulty === "M") {
+      document.getElementById("medium").checked = true;
+    } else {
+      document.getElementById("hard").checked = true;
     }
 
+    // Handle image preview
+    const preview = document.getElementById("preview");
+    const imgInCell = row.cells[6].querySelector('img');
+    if (imgInCell) {
+      preview.src = imgInCell.src;
+      preview.style.display = "block";
+    } else {
+      preview.src = "#";
+      preview.style.display = "none";
+    }
+    document.getElementById('photo').value = ""; // Reset file input
+
+    // Scroll to the form for better UX
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function setDeleteAction(id) {
-    var Qid = id;
-    if (confirm("Are you sure want to delete these rows?")) {
+    if (confirm("Are you sure want to delete this record?")) {
       $.ajax({
         type: "POST",
         url: "delete_code.php",
-        data: ({
-          id: Qid
-        }),
+        data: { id: id },
         cache: false,
         success: function (html) {
-          $(".delete_mem" + id).fadeOut('slow');
+          // You might want to check the response from delete_code.php
+          // For now, just fading out.
+          $(".delete_mem".concat(id)).fadeOut('slow');
+        },
+        error: function () {
+          alert("Could not connect to the server to delete the record.");
         }
       });
-    } else {
-      return false;
     }
   }
 
-  $(document).ready(function () {
+  // Wait for the DOM to be fully loaded
+  document.addEventListener("DOMContentLoaded", function () {
+
+    // Reset form data
     $("#resetdata").click(function () {
-      document.getElementById("question").value = "";
-      document.getElementById("QA1").value = "";
-      document.getElementById("QA2").value = "";
-      document.getElementById("QA3").value = "";
-      document.getElementById("QA4").value = "";
-      document.getElementById("QC_Ans").value = "";
-      document.getElementById("code").value = "";
-      var elements = document.getElementsByTagName("input");
-      for (var i = 0; i < elements.length; i++) {
-        if (elements[i].type == "radio") {
-          elements[i].checked = false;
-        }
-      }
+      $('#quiz-edit').trigger("reset");
+      const preview = document.getElementById("preview");
+      preview.style.display = 'none';
+      preview.src = '#';
     });
+
+    // Handle form submission for update
     $("#recordUpdate").click(function () {
-      const form_data = new FormData(document.getElementById('quiz-edit'));
+      const form = document.getElementById('quiz-edit');
+      const formData = new FormData(form);
 
       $.ajax({
         url: "<?= $_SESSION['base_url'] ?>mcq_edit_backend.php",
-        data: form_data,
-        type: 'post',
+        data: formData,
+        type: 'POST',
         processData: false,
         contentType: false,
         success: function (response) {
-          if (response == -1) {
-            alert("The connection cannot be established with the server at this moment try again later.");
-
+          if (response == 1) {
+            alert("The MCQ has been modified successfully. MCQ ID: " + formData.get('Q_id'));
             window.location.reload();
-          } else if (response == 1) {
-            alert("The mcq has been modified. MCQ ID : " + form_data.get('Q_id'));
-
+          } else if (response == -1) {
+            alert("A connection error occurred. Please try again later.");
             window.location.reload();
           } else {
-            alert(response);
-            // alert("The question (Q - " + form_data.get('Q_id') + ") is not available in the server.");
-            // window.location.reload();
+            alert("An error occurred: " + response);
           }
         },
         error: function () {
-          alert("Server cannot be reached at this moment.");
+          alert("The server could not be reached. Please check your connection.");
         }
       });
     });
-  });
-  document.getElementById("photo").addEventListener("change", function (event) {
-    const [file] = event.target.files;
-    if (file) {
-      const preview = document.getElementById("preview");
-      preview.src = URL.createObjectURL(file);
-      preview.style.display = "block";
+
+    // Handle file input change for image preview
+    document.getElementById("photo").addEventListener("change", function (event) {
+      const [file] = event.target.files;
+      if (file) {
+        const preview = document.getElementById("preview");
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+      }
+    });
+
+    // Initialize DataTable for the questions table
+    if (typeof DataTable !== 'undefined') {
+      const table = new DataTable("#tableqwe");
     }
-  });
-  const table = new DataTable("#tableqwe");
-  
-  document.getElementById("photo").addEventListener("change", function (event) {
-    const [file] = event.target.files;
-    if (file) {
-      const preview = document.getElementById("preview");
-      preview.src = URL.createObjectURL(file);
-      preview.style.display = "block";
+
+    // --- Modern Image Modal Logic ---
+    const modal = document.getElementById("imgModal");
+    const modalImg = document.getElementById("modalImg");
+    const closeModal = document.querySelector("#imgModal .close");
+    const tableBody = document.querySelector("#tableqwe tbody");
+
+    // Event delegation for opening the modal
+    if (tableBody) {
+      tableBody.addEventListener('click', function (e) {
+        if (e.target && e.target.classList.contains('thumb')) {
+          modal.style.display = "block";
+          modalImg.src = e.target.src;
+        }
+      });
     }
-  });
 
-  var modal = document.getElementById("imgModal");
-  var modalImg = document.getElementById("modalImg");
-  var span = document.getElementsByClassName("close")[0];
-
-  // When thumbnail is clicked
-  function myFunc(id) {
-    document.getElementById(id).onclick = function () {
-      modal.style.display = "block";
-      modalImg.src = this.src; // set clicked image src
-    };
-  }
-
-  // Close modal when X clicked
-  span.onclick = function () {
-    modal.style.display = "none";
-  }
-
-  // Close modal when clicking outside image
-  modal.onclick = function (e) {
-    if (e.target === modal) {
+    // Close the modal
+    const closeTheModal = () => {
       modal.style.display = "none";
     }
-  }
+
+    closeModal.onclick = closeTheModal;
+
+    // Close modal when clicking outside the image
+    window.onclick = function (event) {
+      if (event.target == modal) {
+        closeTheModal();
+      }
+    }
+  });
+
 </script>

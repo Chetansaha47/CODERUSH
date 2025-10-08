@@ -11,7 +11,7 @@ if (!empty($_POST)) {
 	$classroll = trim($_POST['classroll']); 
 	$uniroll = trim($_POST['uniroll']);
 	$studentmail = trim($_POST['Emailid']); 
-	$pass = trim($_POST['Password']);
+	$opass = $pass = trim($_POST['Password']);
 
 	$numlength = strlen((string) $pass);
 
@@ -49,7 +49,7 @@ if (!empty($_POST)) {
 			}
 
 			$qry1 = "INSERT INTO tab_userprof SET user_id='$S_ID', name='$studentname', dept='$dept', admission_year='$year', classroll='$classroll', 
-					uniroll='$uniroll',email='$studentmail',pass='$pass', user_type='student', v_lock='v'";
+					uniroll='$uniroll',email='$studentmail',pass='$pass',o_pass='$opass', user_type='student', v_lock='v'";
 
 			try {
 				$conn->query($qry1);

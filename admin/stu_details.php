@@ -228,5 +228,14 @@ if( !isset($_SESSION['u_type']) ) {
       display: flex;
     }
   </style>
+
+  <script>
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) {
+        // Page loaded from bfcache, force a server-side check
+        window.location.reload();
+      }
+    });
+  </script>
 <?php include("footer.php");
 } ?>

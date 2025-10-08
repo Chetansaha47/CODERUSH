@@ -3,7 +3,7 @@
 session_start();
 include "connection.php";
 
-if (isset($_SESSION["examid"]) || isset($_SESSION["testcode"]) || isset($_SESSION["noquestions"]) || isset($_SESSION["examdate"])) {
+if ((isset($_SESSION["examid"]) || isset($_SESSION["testcode"]) || isset($_SESSION["noquestions"]) || isset($_SESSION["examdate"])) && isset($_SESSION['user_type']) && $_SESSION['user_type'] == "student") {
   // Missing required session data
   header("Location: " . $_SESSION['base_url'] . "student/question_each.php?Qid=" . base64_encode(0));
   exit();
@@ -129,6 +129,10 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
   <script src="<?= $_SESSION['base_url']; ?>assets/js/shared/misc.js"></script>
   <!-- endinject -->
   <script src="<?= $_SESSION['base_url']; ?>assets/js/shared/jquery.cookie.js" type="text/javascript"></script>
+
+  <script>
+    window.history.forward();
+  </script>
 </body>
 
 </html>

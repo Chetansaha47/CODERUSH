@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-if (isset($_SESSION['examid']) && !empty($_SESSION['examid'])) {
+if (isset($_SESSION['examid']) && !empty($_SESSION['examid']) && isset($_SESSION['user_type']) && $_SESSION['user_type'] == "student") {
 	header("location: " . $_SESSION['base_url'] . "student/question_each.php?Qno=" . base64_encode(0));
 	die;
 }
@@ -29,6 +29,15 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'student') {
 
 <div class="main-panel">
   <div class="content-wrapper"></div>
+
+  <script>
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) {
+        // Page loaded from bfcache, force a server-side check
+        window.location.reload();
+      }
+    });
+  </script>
 
   <?php 
     include "footer.php";

@@ -1,6 +1,6 @@
 <?php
-include("connection.php");
 session_start();
+include_once "connection.php";
 if (!isset($_SESSION['u_type'])) {
     header("location:" . $_SESSION['base_url'] . 'student/index.php');
 } else if (isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "student") {
@@ -118,30 +118,16 @@ if (!isset($_SESSION['u_type'])) {
                             <!-- Exam Type -->
                             <div class="col-md-3">
                                 <label for="exam_Type">Exam Type</label>
-                                <select name="type" id="exam_Type" disabled onchange="run3();">
-                                    <option>Select One</option>
+                                <select name="type" id="exam_Type" disabled onchange="run3(); run_testCat();">
+                                    <option disabled selected>Select One</option>
                                 </select>
                             </div>
 
                             <!-- Subject Category -->
                             <div class="col-md-3">
                                 <label for="category">Select Subject</label>
-                                <select name="category" id="cat_id" onchange="run1()">
-                                    <option>Select One</option>
-                                <?php
-                                $sql = "SELECT * FROM tab_category where v_type='v';";
-                                $data = $conn->query($sql)->fetchAll(PDO::FETCH_BOTH);
-                                if ($data > 0) {
-                                    foreach ($data as $row) {
-                                        $category = $row['C_NAME'];
-                                        $id = $row['C_ID'];
-                                        ?>
-                                            <option value="<?php echo $category; ?>"><?php echo $category; ?></option>
-                                    <?php
-                                    }
-                                }
-                                ?>
-                                    <option value="All">All</option>
+                                <select name="category" id="cat_id" onchange="run1();" disabled>
+                                    <option disabled selected>Select One</option>
                                 </select>
                             </div>
 
@@ -149,11 +135,11 @@ if (!isset($_SESSION['u_type'])) {
                             <div class="col-sm-3">
                                 <label for="level">Select Difficulty Level</label>
                                 <select id="dlevel" name="dlevel" onchange="run2()">
-                                    <option>Select One</option>
-                                    <option value="E">Easy</option>
-                                    <option value="M">Medium</option>
-                                    <option value="H">Hard</option>
+                                    <option disabled selected>Select One</option>
                                     <option value="A">ALL</option>
+                                    <option value="E">Easy</option>
+                                    <option value="H">Hard</option>
+                                    <option value="M">Medium</option>
                                 </select>
                             </div>
 
@@ -179,6 +165,13 @@ if (!isset($_SESSION['u_type'])) {
 
 
             <script>
+                window.addEventListener('pageshow', function (event) {
+                    if (event.persisted) {
+                        // Page loaded from bfcache, force a server-side check
+                        window.location.reload();
+                    }
+                });
+                
                 function run1() {
                     document.getElementById("selcat").value = document.getElementById("cat_id").value;
                 }
@@ -192,17 +185,55 @@ if (!isset($_SESSION['u_type'])) {
                     document.getElementById("exam_Type").disabled = false;
 
                     var Temp_exam_id = $('#Temp_exam_id').val();
-                    if (Temp_exam_id) {
+                    if (Temp_exam_id != '') {
                         $.ajax({
                             type: 'POST',
-                            url: 'ajaxData.php',
+                            url: 'ajaxDataTestType.php',
                             data: 'exam_id=' + Temp_exam_id,
                             success: function (html) {
+                                if (html == -1) {
+                                    swal("Server Denied!", "Server denied the request as verification details are not sent correctly! Try again latter...", "error");
+                                    return false;
+                                }
                                 $('#exam_Type').html(html);
+                            },
+                            error: function (xhr, status, error) {
+                                console.log(xhr + " " + status + " " + error);
+                                swal("Server Denied!", "Something went wrong! Try again latter...", "error");
+                                return false;
                             }
                         });
                     } else {
-                        $('#exam_Type').html('<option value="" disabled selected>Select None</option>');
+                        swal("Server Denied!", "Server denied the request as verification details are not sent correctly! Try again latter...", "error");
+                        return false;
+                    }
+                }
+
+                function run_testCat() {
+                    document.getElementById("cat_id").disabled = false;
+
+                    var Temp_exam_id = $('#Temp_exam_id').val();
+                    if (Temp_exam_id != '') {
+                        $.ajax({
+                            type: 'POST',
+                            url: 'ajaxDataTestCat.php',
+                            data: 'exam_id=' + Temp_exam_id,
+                            success: function (html) {
+                                if (html == -1) {
+                                    swal("Server Denied!", "Server denied the request as verification details are not sent correctly! Try again latter...", "error");
+                                    return false;
+                                }
+                                $('#cat_id').html(html);
+                            },
+                            error: function (xhr, status, error) {
+                                console.log(xhr + " " + status + " " + error);
+                                swal("Server Denied!", "Something went wrong! Try again latter...", "error");
+                                return false;
+                            }
+                        });
+                    } else {
+                        swal("Server Denied!", "Server denied the request as verification details are not sent correctly! Try again latter...", "error");
+                        return false;
                     }
                 }
 

@@ -4,7 +4,7 @@ if (empty($session)) {
   session_start();
 }
 
-if (isset($_SESSION["examid"]) && !empty($_SESSION["examid"])) {
+if (isset($_SESSION["examid"]) && !empty($_SESSION["examid"]) && isset($_SESSION['user_type']) && $_SESSION['user_type'] == "student") {
   header("location: question_each.php?Qno=" . base64_encode(0));
 }
 
@@ -20,7 +20,7 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
 
   $sess = $_SESSION['email'];
 
-  $image = ($_SESSION['photo'] != null) ? $_SESSION['base_url'] . "student/" . $_SESSION['photo'] : "images\Default_Profile_Image.jpg";
+  $image = ($_SESSION['photo'] != null) ? $_SESSION['base_url'] . "student/" . $_SESSION['photo'] : $_SESSION['base_url'] . "student/images/Default_Profile_Image.jpg";
   ?>
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
 
@@ -98,6 +98,11 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
                         <i class="flag-icon flag-icon-ru"></i>
                       </div>Russian
                     </a>
+                    <a class="dropdown-item">
+                      <div class="flag-icon-holder">
+                        <i class="flag-icon flag-icon-in"></i>
+                      </div>বাংলা
+                    </a>
                   </div>
                 </li>
               </ul>
@@ -150,7 +155,7 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
                 </li>
                 <li class="nav-item nav-category">Main Menu</li>
                 <li class="nav-item">
-                  <a class="nav-link" href="container.php">
+                  <a class="nav-link" href="<?= $_SESSION['base_url']; ?>student/container.php">
                     <i class="menu-icon typcn typcn-document-text"></i>
                     <span class="menu-title">Dashboard</span>
                   </a>
@@ -164,10 +169,10 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
                   <div class="collapse" id="ui-typetest">
                     <ul class="nav flex-column sub-menu">
                       <li class="nav-item">
-                        <a class="nav-link" href="student_test.php">Test Management</a>
+                        <a class="nav-link" href="<?= $_SESSION['base_url']; ?>student/student_test.php">Test Management</a>
                       </li>
                       <li class="nav-item">
-                        <a class="nav-link" href="res.php">View Test Result</a>
+                        <a class="nav-link" href="<?= $_SESSION['base_url']; ?>student/res.php">View Test Result</a>
                       </li>
                     </ul>
                   </div>
@@ -191,8 +196,9 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
                       var ampm = x.getHours() >= 12 ? ' PM' : ' AM';
 
                       var x1 = x.getMonth() + 1 + "/" + x.getDate() + "/" + x.getFullYear();
-                      x1 = x.getHours() + ":" + x.getMinutes() + ":" + x.getSeconds() + ":" + ampm;
+                      x1 = (x.getHours() < 10 ? "0" + x.getHours() : x.getHours()) + ":" + (x.getMinutes() < 10 ? '0' + x.getMinutes() : x.getMinutes()) + ":" + (x.getSeconds() < 10 ? "0" + x.getSeconds() : x.getSeconds()) + " " + ampm;
                       document.getElementById('ct5').innerHTML = x1;
+
                       display_c5();
                     }
                     function display_c5() {
@@ -241,10 +247,10 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
               }
 
               // 1. Disable Right-Click Context Menu
-              document.addEventListener('contextmenu', function (e) {
-                e.preventDefault();
-                showProtectionAlert();
-              });
+              // document.addEventListener('contextmenu', function (e) {
+              //   e.preventDefault();
+              //   showProtectionAlert();
+              // });
 
               // 2. Disable Text Selection
               document.addEventListener('selectstart', function (e) {
@@ -276,8 +282,13 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
               // Set the interval to call updateSession every 5000 milliseconds (5 seconds)
               updateBufferSession();
 
-
+              window.addEventListener('pageshow', function (event) {
+                if (event.persisted) {
+                  // Page loaded from bfcache, force a server-side check
+                  window.location.reload();
+                }
+              });
             </script>
-<?php } else {
+    <?php } else {
   header("location:" . $_SESSION["base_url"] . "student/index.php");
 } ?>

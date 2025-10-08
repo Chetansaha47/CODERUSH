@@ -135,6 +135,14 @@ if (!isset($_SESSION['u_type'])) {
       </div>
       </div>
       <script>
+
+        window.addEventListener('pageshow', function (event) {
+          if (event.persisted) {
+            // Page loaded from bfcache, force a server-side check
+            window.location.reload();
+          }
+        });
+        
         let table = new DataTable('#testCat_view_frm', {
           // options
         });

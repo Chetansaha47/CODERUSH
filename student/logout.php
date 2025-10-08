@@ -7,15 +7,6 @@
 </script>
 
 <?php
-//session_start();
-// include("connection.php");
-//$_SESSION['user_id']=null;
-//session_unset();
-//header("location:index.php");
-?>
-
-
-<?php
 session_start();
 include "connection.php";
 if(isset($_SESSION['lock_status']))
@@ -41,11 +32,9 @@ if(isset($_SESSION['lock_status']) && isset($_SESSION['examid'])&& isset($_SESSI
 	$res=$conn->query($qry1); 
 }
 
-?>
-<script type="text/javascript">
-    window.location="index.php";
-</script>
+session_unset();
 
-<?php
-	session_destroy();
-?>
+// include_once "connection.php";
+$_SESSION["base_url"] = "http://localhost/CODERUSH/";
+
+header("location:".$_SESSION['base_url']."student/index.php");

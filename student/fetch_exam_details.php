@@ -2,6 +2,7 @@
 session_start();
 header('Content-Type: application/json');
 
+
 // Basic security checks
 if (!isset($_SESSION['email']) || !isset($_POST['examcode']) || !isset($_POST['testcode'])) {
     echo json_encode(['success' => false, 'message' => 'Authentication or required parameters missing.']);
@@ -23,17 +24,26 @@ $response = [
 try {
     // This query fetches the detailed answers for a specific exam attempt
     // NOTE: Make sure the table and column names match your database schema from the screenshot
-    $sql = "SELECT ques_no, question, img, op1, op2, op3, op4, ans, student_ans, code 
-            FROM student_test_answer 
-            WHERE studentId = :studentid AND examId = :examid AND testcode = :testcode 
-            ORDER BY ques_no ASC";
+    $sql = "SELECT
+    sta.*,
+    er.*
+FROM
+    student_test_answer AS sta
+JOIN
+    exam_result AS er ON er.examcode = sta.examid AND er.studentid = sta.studentid
+WHERE
+    sta.studentid = :studentid
+    AND sta.examid = :examid
+    AND sta.testcode = :testcode
+ORDER BY
+    sta.ques_no ASC;";
 
     $stmt = $conn->prepare($sql);
 
     $stmt->bindParam(':studentid', $student_id);
     $stmt->bindParam(':examid', $examcode);
     $stmt->bindParam(':testcode', $testcode);
-    
+
     $stmt->execute();
 
     $results = $stmt->fetchAll(PDO::FETCH_ASSOC);

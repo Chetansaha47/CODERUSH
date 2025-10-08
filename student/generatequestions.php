@@ -128,6 +128,8 @@ try {
 
 		$sel .= "ORDER BY RAND() LIMIT $noquestions;";
 
+		// echo $sel; die;
+
 		$rs = $conn->query($sel);
 		$questionid = 1;
 

@@ -123,7 +123,7 @@ if ($data > 0) {
                                                     $checked_arr[] = $r['cname'];
                                                 }
 
-                                                $sel = "SELECT * FROM tab_category WHERE v_type='v'";
+                                                $sel = "SELECT * FROM tab_category WHERE v_type='v' AND C_ID != 0;";
                                                 $rs2 = $conn->query($sel)->fetchAll(PDO::FETCH_BOTH);
                                                 foreach ($rs2 as $cat) {
                                                     $checked = in_array($cat['C_NAME'], $checked_arr) ? "checked" : "";
@@ -149,6 +149,13 @@ if ($data > 0) {
             </div>
 
             <script>
+                window.addEventListener('pageshow', function(event) {
+                    if (event.persisted) {
+                        // Page loaded from bfcache, force a server-side check
+                        window.location.reload(); 
+                    }
+                });
+                
                 document.getElementById("formFile").addEventListener("change", function (event) {
                     const [file] = event.target.files;
                     if (file) {

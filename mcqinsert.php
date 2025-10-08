@@ -3,7 +3,6 @@ include "connection.php";
 session_start();
 
 if (isset($_REQUEST['Q_id']) && isset($_SESSION['user_type']) && ($_SESSION['user_type'] == 'teacher' or $_SESSION['user_type'] == 'admin')) {
-  $Q_ID = trim($_REQUEST['Q_id']);
   $C_ID = trim(preg_replace('/\s\s+/', '', $_REQUEST['CQ_id']));
   $U_ID = trim($_SESSION['email']);
   $Question = trim(preg_replace('/\'/', "\'", $_REQUEST['question']));
@@ -61,7 +60,7 @@ if (isset($_REQUEST['Q_id']) && isset($_SESSION['user_type']) && ($_SESSION['use
     echo -2;
     die;
   } else {
-    $sql = "INSERT INTO tab_mcq (Q_ID,	C_ID,	U_ID, D_Level,	Question,	code, ANS1,	ANS2,	ANS3,	ANS4,	CORRECT,	v_lock,	put_date,	put_time, img) VALUES($Q_ID,$c_id,$U_ID ,'$D_Level', '$Question','$CODE',	'$ANS1',	'$ANS2',	'$ANS3',	'$ANS4',	'$CORRECT',	'$v_lock',	'$put_date',	'$put_time', '$nameF')";
+    $sql = "INSERT INTO tab_mcq (C_ID,	U_ID, D_Level,	Question,	code, ANS1,	ANS2,	ANS3,	ANS4,	CORRECT,	v_lock,	put_date,	put_time, img) VALUES($c_id,$U_ID ,'$D_Level', '$Question','$CODE',	'$ANS1',	'$ANS2',	'$ANS3',	'$ANS4',	'$CORRECT',	'$v_lock',	'$put_date',	'$put_time', '$nameF')";
     // echo $sql; die;
     if ($conn->query($sql)) {
       echo 1;

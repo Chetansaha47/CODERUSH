@@ -1,4 +1,5 @@
 <?php session_start();
+include_once "connection.php";
 if (!isset($_SESSION['u_type'])) {
     header("location:" . $_SESSION['base_url'] . 'student/index.php');
 } else if (isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "student") {
@@ -7,7 +8,6 @@ if (!isset($_SESSION['u_type'])) {
     header("location:" . $_SESSION['base_url'] . "container.php");
 } else {
     include "dashboard.php";
-    include "connection.php";
     ?>
 
             <title>Teachers Approval</title>
@@ -142,6 +142,13 @@ if (!isset($_SESSION['u_type'])) {
 
             <script>
 
+                window.addEventListener('pageshow', function (event) {
+                    if (event.persisted) {
+                        // Page loaded from bfcache, force a server-side check
+                        window.location.reload();
+                    }
+                });
+
                 $(document).on("click", ".viewBtn", function () {
                     var reqId = $(this).data("id");
 
@@ -173,7 +180,7 @@ if (!isset($_SESSION['u_type'])) {
                             text: "You are about to approve Teacher [ ID " + req_id + " ]",
                             icon: "warning",
                             buttons: true,
-                            dangerMode: false,
+                            dangerMode: false
                         }).then((willApprove) => {
                             if (willApprove) {
                                 $.ajax({
