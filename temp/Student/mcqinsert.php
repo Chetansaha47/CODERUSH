@@ -1,6 +1,6 @@
  
  <?php
-include("connection.php");
+include_once "connection.php";
 //echo $_REQUEST['Q_id'];
 session_start();
 if(isset($_REQUEST['Q_id'])) {

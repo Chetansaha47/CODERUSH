@@ -1,6 +1,6 @@
 <?php
 session_start();
-include "connection.php";
+include_once "connection.php";
 
 if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 1) {
   header("location:" . $_SESSION['base_url'] . "container.php");

@@ -1,5 +1,5 @@
 <?php  
-include("connection.php");
+include_once "connection.php";
 session_start();
 if(!isset($_SESSION['user_id'])){
 header("location:index.php");
@@ -49,7 +49,7 @@ else{
                               <select class="form-control" name="year[]">
                               <option>Select One</option>
                               <?php
-                                    //include("connection.php");
+                                    //include_once "connection.php";
                                     $sql="SELECT * FROM user_details group BY `admission_year` ";
                                       $data = $conn->query($sql)->fetchAll(PDO::FETCH_BOTH);
                                       if($data > 0)

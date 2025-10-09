@@ -8,7 +8,7 @@ if (isset($_SESSION['examid']) && !empty($_SESSION['examid']) && isset($_SESSION
 
 
 if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'student') {
-	include "connection.php";
+	include_once "connection.php";
 	include "dashboard.php";
 	include "calTime.php";
 } else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 1) {

@@ -3,7 +3,7 @@
     if(!isset($_SESSION['email'])){
     header("location:index.php");
     }
-    include("connection.php");
+    include_once "connection.php";
     include("dashboard.php"); 
     $email_id = $_SESSION['email'];
     //echo $student_id;

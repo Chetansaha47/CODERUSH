@@ -1,7 +1,7 @@
 <?php
 
 session_start();
-include "connection.php";
+include_once "connection.php";
 
 if ((isset($_SESSION["examid"]) || isset($_SESSION["testcode"]) || isset($_SESSION["noquestions"]) || isset($_SESSION["examdate"])) && isset($_SESSION['user_type']) && $_SESSION['user_type'] == "student") {
   // Missing required session data

@@ -1,6 +1,6 @@
 
 <?php
-include("connection.php");
+include_once "connection.php";
 $d=$_POST["dept"];
 $y=$_POST["year"];
 $type=$_POST["type"];

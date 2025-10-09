@@ -16,7 +16,7 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
     header("location:" . $_SESSION['base_url'] . "student/index.php");
     exit();
 }
-include "connection.php";
+include_once "connection.php";
 $email_id = $_SESSION['email'];
 //echo $student_id;
 $sel = "SELECT * FROM tab_userprof WHERE email='$email_id' and v_lock='v';";

@@ -1,6 +1,6 @@
 <?php
 session_start();
-include("connection.php");
+include_once "connection.php";
 
 if( !isset($_SESSION['u_type']) ) {
     header("location:" . $_SESSION['base_url'] . 'student/index.php');

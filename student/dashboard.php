@@ -16,7 +16,7 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
   header("location:" . $_SESSION['base_url'] . "admin/container.php");
   exit();
 } else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'student') {
-  include "connection.php";
+  include_once "connection.php";
 
   $sess = $_SESSION['email'];
 

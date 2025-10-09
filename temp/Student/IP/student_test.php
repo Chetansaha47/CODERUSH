@@ -4,7 +4,7 @@ if(isset($_SESSION['email']))
 {
 	include("dashboard.php");
 	include("calTime.php");
-	include("connection.php");
+	include_once "connection.php";
 	}
 else 
 {

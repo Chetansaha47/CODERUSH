@@ -1,6 +1,6 @@
 <?php
 session_start();
-include "connection.php";
+include_once "connection.php";
 
 if (isset($_POST) && $_POST['valid'] == 'v') {
     unset($_POST['valid']);

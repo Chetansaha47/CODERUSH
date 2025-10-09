@@ -1,6 +1,6 @@
 <?php
 session_start();
-include("connection.php");
+include_once "connection.php";
 if(!isset($_SESSION['user_id'])){
     echo "<script>alert('Hey Some error....\\nSome error occured, Record exists...')</script>";
     //header("location:index.php");

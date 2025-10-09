@@ -8,7 +8,7 @@ if (!isset($_POST['examcode']) || !isset($_POST['testcode'])) {
     exit;
 }
 
-include "connection.php"; // Your database connection file
+include_once "connection.php"; // Your database connection file
 
 $examcode = $_POST['examcode'];
 $testcode = $_POST['testcode'];

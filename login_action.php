@@ -1,6 +1,6 @@
 <?php
 session_start();
-include "connection.php";
+include_once "connection.php";
 if (isset($_REQUEST['mail']) && !empty($_REQUEST['mail'])) {
 	$mail = $_REQUEST['mail'];
 	$cpass = md5(base64_encode($_REQUEST['pass']));

@@ -41,7 +41,7 @@ else{
                         <h4 class="card-title">Category entry form</h4>
                         <p class="card-description"> Enter your Category </p>
                         <?php
-                          include("connection.php");
+                          include_once "connection.php";
                               $STH =$conn -> prepare( "SELECT count(*)+1 as 'ID' FROM tab_category where v_type='v'" );
                               $exe=$STH -> execute();
                               if($result = $STH ->fetch(PDO::FETCH_ASSOC)){
@@ -83,7 +83,7 @@ else{
                 </div>
               </div>
               <?php
-               include("connection.php");
+               include_once "connection.php";
               if(isset($_POST['insert']) && $_POST['category']!="" ){
                 try{
                     $category=$_POST['category'];
@@ -144,7 +144,7 @@ else{
                             </thead>
                             <tbody>
                             <?php
-                              include("connection.php");
+                              include_once "connection.php";
                               $sql="SELECT * FROM tab_category where v_type='v'";
                               //$index = mysqli_query($conn,$sql);
                               //echo $sql;

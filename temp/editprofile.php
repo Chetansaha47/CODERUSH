@@ -4,7 +4,7 @@
        header("location:index.php");
     }
     else{
-    include("connection.php");
+    include_once "connection.php";
     $email_id = $_SESSION['email'];
 	if($_SESSION['editprofile']=="off")
     {

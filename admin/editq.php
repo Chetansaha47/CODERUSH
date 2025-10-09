@@ -1,7 +1,7 @@
 <?php
 // Start output buffering to prevent header errors
 ob_start();
-include("connection.php");
+include_once "connection.php";
 session_start();
 if (!isset($_SESSION['email'])) {
     ob_end_clean();

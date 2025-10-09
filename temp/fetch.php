@@ -1,5 +1,5 @@
 <?php 
-include("connection.php");
+include_once "connection.php";
 if($category == "All")
 {
   $sel="SELECT * FROM user_details where status='student' and v_type='v' order by admission_year DESC";

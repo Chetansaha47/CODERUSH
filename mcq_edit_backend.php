@@ -1,8 +1,8 @@
 <?php
-include("connection.php");
+include_once "connection.php";
 session_start();
 
-if (isset($_REQUEST['Q_id']) && isset($_SESSION['user_type']) && ($_SESSION['user_type'] == 'teacher' or $_SESSION['user_type'] == 'admin')) {
+if (isset($_REQUEST['Q_id']) && isset($_SESSION['user_type']) && ($_SESSION['user_type'] == 'teacher' || $_SESSION['user_type'] == 'admin')) {
 
     $Q_ID = trim($_REQUEST['Q_id']);
 

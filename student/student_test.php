@@ -9,7 +9,7 @@ session_start();
 if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'student') {
     include "dashboard.php";
     include "calTime.php";
-    include "connection.php";
+    include_once "connection.php";
 } else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 1) {
     header("location:" . $_SESSION['base_url'] . "teacher/container.php");
 } else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 0) {

@@ -80,7 +80,7 @@ if (!isset($_SESSION['u_type'])) {
               </div>
             </div>
           <?php
-          include("connection.php");
+          include_once "connection.php";
           if (isset($_POST['insert']) && $_POST['category'] != "") {
             try {
               $category = $_POST['category'];
@@ -139,7 +139,7 @@ if (!isset($_SESSION['u_type'])) {
                           </thead>
                           <tbody>
                           <?php
-                          include("connection.php");
+                          include_once "connection.php";
                           $sql = "SELECT * FROM tab_category where v_type='v'";
                           //$index = mysqli_query($conn,$sql);
                           //echo $sql;

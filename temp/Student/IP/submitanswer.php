@@ -8,7 +8,7 @@
 	{
 		header("location:index.php");
 	}
-	include("connection.php");
+	include_once "connection.php";
 
     $student_id = $_SESSION['email'];
     if(isset($_SESSION['total_ques']))

@@ -57,7 +57,7 @@ if( !isset($_SESSION['u_type']) ) {
                     </thead>
                     <tbody>
                       <?php
-                      include("connection.php");
+                      include_once "connection.php";
                       $sql = "select a.*,b.* FROM exam_link as a CROSS join `test_link` as b on a.examid=b.examid where a.TC_NAME in(b.e_type)";
                       //$index = mysqli_query($conn,$sql);
                       //echo $sql;

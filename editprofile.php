@@ -2,7 +2,7 @@
 session_start();
 // print_r($_SESSION); die;
 if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 0) {
-  include "connection.php";
+  include_once "connection.php";
   $email_id = $_SESSION['email'];
   //echo $student_id;
   $sel = "SELECT * FROM tab_userprof WHERE email='$email_id' and v_lock='v' and user_type='teacher';";
@@ -120,7 +120,7 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
           </div>
         </nav>
 
-        <div class="content-wrapper mt-5 pt-4">
+        <div class="content-wrapper mt-1 pt-2">
           <div class="row">
             <div class="col-md-12 d-flex align-items-stretch grid-margin">
               <div class="row flex-grow w-100">

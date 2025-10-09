@@ -9,7 +9,7 @@ if (!isset($_SESSION['email']) || !isset($_POST['examcode']) || !isset($_POST['t
     exit;
 }
 
-include "connection.php"; // Your database connection file
+include_once "connection.php"; // Your database connection file
 
 $student_id = $_SESSION['email'];
 $examcode = $_POST['examcode'];

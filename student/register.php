@@ -1,6 +1,6 @@
 <?php
 session_start();
-include "connection.php";
+include_once "connection.php";
 
 if (isset($_SESSION["examid"]) && !empty($_SESSION["examid"]) && isset($_SESSION['user_type']) && $_SESSION['user_type'] == "student") {
   header("location: question_each.php?Qno=" . base64_encode(0));
@@ -234,7 +234,7 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'student') {
             <div class="form-group">
               <label><strong>Preferred Area:</strong></label>
               <?php
-              include("connection.php");
+              include_once "connection.php";
               $sql = "SELECT * FROM tab_category where v_type='v' AND C_ID != 0;";
               $data = $conn->query($sql)->fetchAll(PDO::FETCH_BOTH);
               if ($data > 0) {

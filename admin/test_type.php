@@ -1,6 +1,6 @@
 <?php
 session_start();
-include("connection.php");
+include_once "connection.php";
 //echo $_SESSION['user_id'];
 //echo "<script>alert($_SESSION[user_id])</script>";
 if( !isset($_SESSION['u_type']) ) {
@@ -89,7 +89,7 @@ if( !isset($_SESSION['u_type']) ) {
                         </thead>
                         <tbody>
                           <?php
-                          include("connection.php");
+                          include_once "connection.php";
                           $sql = "SELECT DISTINCT * FROM tab_testcat where v_type='v'";
                           //$index = mysqli_query($conn,$sql);
                           //echo $sql;

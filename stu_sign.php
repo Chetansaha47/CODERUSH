@@ -1,6 +1,6 @@
 <?php
 session_start();
-include "connection.php";
+include_once "connection.php";
 try {
 	if (isset($_POST['submit'])) {
 		$studentname = trim($_POST['studentname']);

@@ -7,7 +7,7 @@ if( !isset($_SESSION['u_type']) ) {
 } else if (isset($_SESSION['u_type']) &&  $_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "teacher") {
   $_SESSION['view_f'] == 1 ? header("location:" . $_SESSION['base_url'] . "container.php") : header("location:" . $_SESSION['base_url'] . "editprofile.php");
 }else {
-  include("connection.php");
+  include_once "connection.php";
   header("refresh: 5;");
   if (!isset($_SESSION['examcode'])) {
     $_SESSION['examcode'] = '';

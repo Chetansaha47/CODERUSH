@@ -1,6 +1,6 @@
 <?php
 session_start();
-include "connection.php";
+include_once "connection.php";
 
 // --- START: UNCHANGED PHP LOGIC (SESSION & ROUTING) ---
 if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 1) {
@@ -311,7 +311,7 @@ $email = $_SESSION['email'];
                 <tbody>
                   <?php
                   // --- UNCHANGED PHP LOGIC ---
-                  include("connection.php");
+                  include_once "connection.php";
                   $sql = "SELECT * FROM tab_mcq where U_ID=(SELECT user_id FROM `tab_userprof` where email='$email' and v_lock='v' and user_type!='student') and v_lock='v'";
                   $data = $conn->query($sql)->fetchAll(PDO::FETCH_BOTH);
                   if ($data > 0) {
@@ -407,15 +407,12 @@ $email = $_SESSION['email'];
         var ans4 = $("#QA4").val();
         var correct = $("#QC_Ans").val();
         var uid = $("#u_id").val();
-        ans1 = addslashes(ans1);
-        ans2 = addslashes(ans2);
-        ans3 = addslashes(ans3);
-        ans4 = addslashes(ans4);
-        correct = addslashes(correct);
-        ques = addslashes(ques);
-        function addslashes(str) {
-          return (str + '').replace(/[\\"!'{&}#~`/(^+)@$*,-]/g, '\\$&').replace(/\u0000/g, '\\0');
-        }
+        ans1 = ans1;
+        ans2 = ans2;
+        ans3 = ans3;
+        ans4 = ans4;
+        correct = correct;
+        ques = ques;
 
         const fileInput = document.getElementById("photo").files[0];
         if (!fileInput) {

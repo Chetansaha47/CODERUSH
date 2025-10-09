@@ -7,7 +7,7 @@ else{
     include("dashboard.php");
     //echo $_SESSION['user_id'];
   }
-include("connection.php");
+include_once "connection.php";
 ?>
 
 <title>Test Category </title>

@@ -3,7 +3,7 @@ session_start();
 if (!isset($_SESSION['email'])) {
 	header("location:index.php");
 }
-include "connection.php";
+include_once "connection.php";
 try {
 	$student_id = $_SESSION['email'];
 	$examid = $_GET['examid'];
@@ -39,10 +39,10 @@ try {
 
 	// $ip = (!empty($_SERVER['HTTP_CLIENT_IP'])) ? $_SERVER['HTTP_CLIENT_IP'] : (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) ? $_SERVER['HTTP_X_FORWARDED_FOR'] : $_SERVER['REMOTE_ADDR'];
 
-	$mac_address = '00:00:00:00:00:00'; // Default or placeholder MAC address
+	// $mac_address = '00:00:00:00:00:00'; // Default or placeholder MAC address
 
-	$target_ip = $ip; // Replace with the target IP address
-	$arp_output = shell_exec("arp -a " . $target_ip);
+	// $target_ip = $ip; // Replace with the target IP address
+	// $arp_output = shell_exec(command: "arp -a $target_ip");
 
 	if (preg_match("/([0-9a-fA-F]{2}[:-]){5}([0-9a-fA-F]{2})/", $arp_output, $matches)) {
 		$mac_address = $matches[0];

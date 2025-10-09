@@ -61,12 +61,6 @@ if (isset($_SESSION["examid"]) && !empty($_SESSION["examid"]) && isset($_SESSION
             <p class="mb-1" style="color: dark;">
               Copyright © CA-FIEM
             </p>
-            <p class="mb-1" style="color: dark;">
-              Designed & Developed by ACCOLADES Tech-Team
-            </p>
-            <p class="mb-0" style="color: dark;">
-              Maintained by CA Department, FIEM
-            </p>
           </div>
         </div>
       </div>

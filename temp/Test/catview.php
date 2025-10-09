@@ -49,7 +49,7 @@ include("dashboard.php");
                             </thead>
                             <tbody>
                             <?php
-                              include("connection.php");
+                              include_once "connection.php";
                               $sql="SELECT * FROM tab_mcq where v_lock='v'";
                               //$index = mysqli_query($conn,$sql);
                               //echo $sql;

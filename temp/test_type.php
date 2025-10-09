@@ -1,6 +1,6 @@
 <?php
 session_start();
-include("connection.php");
+include_once "connection.php";
 //echo $_SESSION['user_id'];
 //echo "<script>alert($_SESSION[user_id])</script>";
 if(!isset($_SESSION['user_id'])){
@@ -75,7 +75,7 @@ else{
                 </div>
               </div>
               <?php
-               include("connection.php");
+               include_once "connection.php";
               if(isset($_POST['insert']) && $_POST['category']!="" ){
                 try{
                     $category=$_POST['category'];
@@ -136,7 +136,7 @@ else{
                             </thead>
                             <tbody>
                             <?php
-                              include("connection.php");
+                              include_once "connection.php";
                               $sql="SELECT * FROM tab_testcat where v_type='v'";
                               //$index = mysqli_query($conn,$sql);
                               //echo $sql;

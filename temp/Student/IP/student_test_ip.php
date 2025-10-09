@@ -9,7 +9,7 @@ if(isset($_SESSION['user_id']))
 	include("dashboard.php");
 	include("calTime.php");
 	//exit;
-	include("connection.php");
+	include_once "connection.php";
 	}
 else 
 {

@@ -1,7 +1,7 @@
 <?php
 
 include("dashboard.php"); 
-include("connection.php");
+include_once "connection.php";
 if(!isset($_SESSION['email'])){
   header("location:index.php");
   
@@ -39,7 +39,7 @@ function setCategory() {
                               <option>Select One</option>
                                 
                                   <?php
-                                    include("connection.php");
+                                    include_once "connection.php";
                                     $sql="SELECT * FROM category_student where sid='$email'";
                                       $data = $conn->query($sql)->fetchAll(PDO::FETCH_BOTH);
                                       if($data > 0)
@@ -205,7 +205,7 @@ function setCategory() {
                             </thead>
                             <tbody>
                             <?php
-                              include("connection.php");
+                              include_once "connection.php";
                               $sql="SELECT * FROM tab_mcq where v_lock='v'";
                               //$index = mysqli_query($conn,$sql);
                               //echo $sql;

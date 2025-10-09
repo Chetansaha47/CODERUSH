@@ -152,7 +152,7 @@
                       <p style="text-align:left; font-size: 14px; color:black; font-weight:bold">Preffered Area:&nbsp;&nbsp;&nbsp;</p>
                     <label class="form-check-label"><br>
                     <?php
-                    include("connection.php");
+                    include_once "connection.php";
                         $sql="SELECT * FROM tab_category where v_type='v'";
                         $data = $conn->query($sql)->fetchAll(PDO::FETCH_BOTH);
                         if($data > 0)

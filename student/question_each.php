@@ -7,7 +7,7 @@ if (!isset($_SESSION['email'])) {
 
 // print_r($_SESSION); die;
 include "calTime.php";
-include "connection.php";
+include_once "connection.php";
 
 if (isset($_SESSION['all_question'])) {
 	$data = $_SESSION['all_question'];

@@ -1,5 +1,5 @@
 <?php
-include("connection.php");
+include_once "connection.php";
 $name=$_REQUEST["name"];
 $mail=$_REQUEST["email"];
 $pass=md5($_REQUEST["psw"]);

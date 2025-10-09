@@ -8,7 +8,7 @@
 
 <?php
 session_start();
-include "connection.php";
+include_once "connection.php";
 if(isset($_SESSION['lock_status']))
 {
 	$lock_status = $_SESSION['lock_status']+1;
@@ -35,6 +35,6 @@ if(isset($_SESSION['lock_status']) && isset($_SESSION['examid'])&& isset($_SESSI
 session_unset();
 
 // include_once "connection.php";
-$_SESSION["base_url"] = "http://localhost/CODERUSH/";
+$_SESSION["base_url"] = 'http://172.16.3.101/CODERUSH/';
 
 header("location:".$_SESSION['base_url']."student/index.php");

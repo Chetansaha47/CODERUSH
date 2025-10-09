@@ -11,7 +11,7 @@ if (!isset($_SESSION['u_type'])) {
     exit();
 } else {
     include("dashboard.php");
-    include("connection.php");
+    include_once "connection.php";
 
     // Update logic
     if (isset($_POST['update'])) {

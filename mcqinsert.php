@@ -1,14 +1,20 @@
 <?php
-include "connection.php";
+include_once "connection.php";
 session_start();
 
-if (isset($_REQUEST['Q_id']) && isset($_SESSION['user_type']) && ($_SESSION['user_type'] == 'teacher' or $_SESSION['user_type'] == 'admin')) {
+// print_r($_REQUEST); die;
+
+if (isset($_REQUEST['Q_id']) && isset($_SESSION['user_type']) && ($_SESSION['user_type'] == 'teacher' || $_SESSION['user_type'] == 'admin')) {
   $C_ID = trim(preg_replace('/\s\s+/', '', $_REQUEST['CQ_id']));
   $U_ID = trim($_SESSION['email']);
   $Question = trim(preg_replace('/\'/', "\'", $_REQUEST['question']));
 
+  $C_IDI = $conn->query("SELECT C_ID FROM tab_category WHERE C_NAME = '$C_ID';")->fetch(PDO::FETCH_ASSOC)['C_ID'];
 
-  $CODE = preg_replace('/\'/', "\'", $_REQUEST['code']) == " " ? '': preg_replace('/\'/', "\'", $_REQUEST['code']);
+
+  $CODE = preg_replace('/\'/', "\'", $_REQUEST['code']) == " " ? '' : preg_replace('/\'/', "\'", $_REQUEST['code']);
+
+
   $ANS1 = trim(preg_replace('/\'/', "\'", $_REQUEST['ans1']));
   $ANS2 = trim(preg_replace('/\'/', "\'", $_REQUEST['ans2']));
   $ANS3 = trim(preg_replace('/\'/', "\'", $_REQUEST['ans3']));
@@ -54,17 +60,35 @@ if (isset($_REQUEST['Q_id']) && isset($_SESSION['user_type']) && ($_SESSION['use
     }
   }
 
-  $sql = "select * from tab_mcq where Question='$Question' and C_ID='$C_ID' and CORRECT= trim('$CORRECT') and v_lock='v' ";
-  $data = $conn->query($sql)->fetchAll(PDO::FETCH_BOTH);
-  if ($data) {
+  $sql = "SELECT * FROM tab_mcq WHERE Question = '$Question' AND C_ID = $C_IDI";
+
+  // 2. Conditionally add the 'code' filter
+  if (!empty($CODE)) {
+    $sql .= " AND code = '$CODE'";
+  }
+
+  // 3. Add the answer checks to the query
+  $sql .= " AND CORRECT IN ('$ANS1', '$ANS2', '$ANS3', '$ANS4')
+          AND ANS1 IN ('$ANS1', '$ANS2', '$ANS3', '$ANS4')
+          AND ANS2 IN ('$ANS1', '$ANS2', '$ANS3', '$ANS4')
+          AND ANS3 IN ('$ANS1', '$ANS2', '$ANS3', '$ANS4')
+          AND ANS4 IN ('$ANS1', '$ANS2', '$ANS3', '$ANS4');";
+
+  $duplicate = $conn->query($sql)->rowCount();
+
+  if ($duplicate > 0) {
     echo -2;
     die;
   } else {
     $sql = "INSERT INTO tab_mcq (C_ID,	U_ID, D_Level,	Question,	code, ANS1,	ANS2,	ANS3,	ANS4,	CORRECT,	v_lock,	put_date,	put_time, img) VALUES($c_id,$U_ID ,'$D_Level', '$Question','$CODE',	'$ANS1',	'$ANS2',	'$ANS3',	'$ANS4',	'$CORRECT',	'$v_lock',	'$put_date',	'$put_time', '$nameF')";
     // echo $sql; die;
-    if ($conn->query($sql)) {
-      echo 1;
-      die;
+    try {
+      if ($conn->query($sql)) {
+        echo 1;
+        die;
+      }
+    } catch (PDOException $e) {
+      echo $e->getMessage();
     }
     echo -1;
     die;

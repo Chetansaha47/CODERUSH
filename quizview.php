@@ -3,7 +3,7 @@
 if (session_status() == PHP_SESSION_NONE) {
   session_start();
 }
-include("connection.php");
+include_once "connection.php";
 
 // --- Session and Access Control Logic (Unchanged) ---
 if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 1) {

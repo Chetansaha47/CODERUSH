@@ -1,6 +1,6 @@
 <?php
 session_start();
-include("connection.php");
+include_once "connection.php";
 
       $sql="SELECT count(*)+1 as 'Q_ID' FROM `tab_ques`";
       $data=$conn->prepare($sql);

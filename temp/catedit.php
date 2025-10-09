@@ -42,7 +42,7 @@ if ((isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin') || !isset($_S
                   <h4 class="card-title">Quiz Edit form</h4>
                   <p class="card-description"> Update your quize question </p>
                   <?php
-                  include("connection.php");
+                  include_once "connection.php";
                   //session_start(['cookie_lifetime'=>10]);
                   if (isset($_REQUEST['id'])) {
 
@@ -150,7 +150,7 @@ if ((isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin') || !isset($_S
                       </thead>
                       <tbody>
                         <?php
-                        include("connection.php");
+                        include_once "connection.php";
                         $sql = "SELECT * FROM tab_mcq where v_lock='v' and U_ID= $_SESSION[user_id]";
                         //$index = mysqli_query($conn,$sql);
                         //echo $sql;

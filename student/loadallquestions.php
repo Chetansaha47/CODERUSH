@@ -3,7 +3,7 @@ session_start();
 if (!isset($_SESSION['email'])) {
 	header("location:index.php");
 }
-include "connection.php";
+include_once "connection.php";
 
 
 // if(isset($_SESSION['all_question']))

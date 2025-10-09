@@ -1,6 +1,6 @@
 
 <?php
-include("connection.php");
+include_once "connection.php";
 $category=$_POST["cid"];
 if($_POST["cid"] == "All")
 {

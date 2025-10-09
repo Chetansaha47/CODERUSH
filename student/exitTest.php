@@ -7,7 +7,7 @@ if (!isset($_SESSION['email'])) {
 	exit();
 }
 
-include "connection.php";
+include_once "connection.php";
 include "calTime.php";
 
 

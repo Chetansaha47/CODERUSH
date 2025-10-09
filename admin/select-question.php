@@ -1,5 +1,5 @@
 <?php
-include("connection.php");
+include_once "connection.php";
 session_start();
 if( !isset($_SESSION['u_type']) ) {
     header('Location: ' . $_SESSION['base_url'] . 'student/index.php');

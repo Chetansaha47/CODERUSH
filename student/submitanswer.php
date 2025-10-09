@@ -3,7 +3,7 @@ session_start();
 if (!isset($_SESSION['email'])) {
     header("location:index.php");
 }
-include "connection.php";
+include_once "connection.php";
 
 // print_r($_POST); die;
 
@@ -27,7 +27,7 @@ if (isset($_POST['answer-save'])) //For Save Answer
 
     $qno = base64_decode($_POST['questionno']);
     $questionno = $qno + 1;
-    $answer = $_POST['answer'];
+    $answer = preg_replace('/\'/', "\'", $_POST['answer']);
 
     // echo $student_id.'<br>';
     // echo $total_ques.'<br>';
@@ -83,7 +83,7 @@ if (isset($_POST['answer-save'])) //For Save Answer
 {
     $qno = base64_decode($_POST['questionno']);
     $questionno = $qno + 1;
-    $answer = $_POST['answer'];
+    $answer = preg_replace('/\'/', "\'", $_POST['answer']);
 
     $qry1 = "update current_test set student_ans='$answer' where ques_no='$questionno' and studentid='$student_id' and examid='$examid' and testcode='$testcode'";
     //echo $qry1;

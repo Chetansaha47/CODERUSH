@@ -1,7 +1,7 @@
 <?php
 //session_start();
 include("dashboard.php"); 
-include("connection.php");
+include_once "connection.php";
 if(!isset($_SESSION['email'])){
   header("location:index.php");
   
@@ -58,7 +58,7 @@ $email=$_SESSION['email'];
                             </thead>
                             <tbody>
                             <?php
-                              include("connection.php");
+                              include_once "connection.php";
                              // $sql="SELECT * FROM tab_mcq where v_lock='v'";
                              $sql="SELECT * FROM tab_mcq where U_ID=(SELECT user_id FROM `tab_userprof` where email='$email' and v_lock='v' and user_type!='student') and v_lock='v'";
                               //$index = mysqli_query($conn,$sql);

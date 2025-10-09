@@ -1,5 +1,5 @@
 <?php
-include("connection.php");
+include_once "connection.php";
 session_start();
 if( !isset($_SESSION['u_type']) ) {
     header("location:" . $_SESSION['base_url'] . 'student/index.php');
@@ -57,7 +57,7 @@ if( !isset($_SESSION['u_type']) ) {
             <select class="form-control" id="year" name="year[]" onchange="run2()">
               <option>Select One</option>
               <?php
-              //include("connection.php");
+              //include_once "connection.php";
               $sql = "SELECT * FROM tab_userprof where user_type='student' and v_lock='v' group BY `admission_year` ";
               $data = $conn->query($sql)->fetchAll(PDO::FETCH_BOTH);
               if ($data > 0) {

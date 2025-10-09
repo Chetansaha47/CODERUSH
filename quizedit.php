@@ -410,16 +410,16 @@ $email = $_SESSION['email'];
     if (!row) return;
 
     document.getElementById("Q_id1").textContent = "Question Id: " + id;
-    document.getElementById("Q_id").value = row.cells[1].innerHTML;
+    document.getElementById("Q_id").value = row.cells[1].innerText;
     document.getElementById("CQ_id").value = document.getElementById('cat_mcq_' + rowID).value;
-    document.getElementById("D_level").value = row.cells[3].innerHTML;
-    document.getElementById("question").value = row.cells[4].innerHTML;
+    document.getElementById("D_level").value = row.cells[3].innerText;
+    document.getElementById("question").value = row.cells[4].innerText;
     document.getElementById("code").value = row.cells[5].innerHTML;
-    document.getElementById("QA1").value = row.cells[7].innerHTML;
-    document.getElementById("QA2").value = row.cells[8].innerHTML;
-    document.getElementById("QA3").value = row.cells[9].innerHTML;
-    document.getElementById("QA4").value = row.cells[10].innerHTML;
-    document.getElementById("QC_Ans").value = row.cells[11].innerHTML;
+    document.getElementById("QA1").value = row.cells[7].innerText;
+    document.getElementById("QA2").value = row.cells[8].innerText;
+    document.getElementById("QA3").value = row.cells[9].innerText;
+    document.getElementById("QA4").value = row.cells[10].innerText;
+    document.getElementById("QC_Ans").value = row.cells[11].innerText;
 
     // Set radio button for difficulty
     const difficulty = document.getElementById("D_level").value;

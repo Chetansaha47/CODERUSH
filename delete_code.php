@@ -1,6 +1,6 @@
 <?php
 session_start();
-                include("connection.php");
+                include_once "connection.php";
                 $id=$_REQUEST['id'];
                 //echo $_COOKIE["gfg"]; 
                 //echo "my id ".$id;
