@@ -47,7 +47,7 @@ $data = $conn->query($sel)->fetchAll(PDO::FETCH_BOTH);
 if ($data > 0) {
     ?> <title>Edit Profile</title> <?php
     foreach ($data as $row) {
-        $image = ($row['photo'] != "" && file_exists("/opt/lampp/htdocs/CODERUSH/student/" . $row['photo'])) ? $_SESSION['base_url'] . "student/" . $row['photo'] : $_SESSION['base_url']."images/Default_Profile_Image.jpg";
+        $image = ($row['photo'] != "" && file_exists($uploadDir . $row['photo'])) ? $_SESSION['base_url'] . "student/" . $row['photo'] : $_SESSION['base_url']."images/Default_Profile_Image.jpg";
         ?>
         <div class="main-panel">
             <div class="content-wrapper">

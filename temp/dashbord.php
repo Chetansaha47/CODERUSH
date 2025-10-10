@@ -78,7 +78,7 @@ include_once "connection.php";
       {Today is :<?php echo date("d/m/Y");?> }
     </th>
     <th scope="col">
-      {Your Name : <?php echo $_SESSION['client'] ?>}
+      {Your Name : <?php echo $_SESSION['client'] ?? $_SESSION['name']; ?>}
     </th>
     <th scope="col">
       {Your ID : <?php echo $_SESSION['user_id'] ?>}

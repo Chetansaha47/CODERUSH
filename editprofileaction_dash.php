@@ -45,8 +45,7 @@ if (isset($_POST) && $_POST['valid'] == 'v') {
 
         // print_r($_FILES); die;
 
-        if (isset($_FILES['studentphoto']) && $_FILES['studentphoto']['error'] == 0 && !empty($_FILES['studentphoto'])) {
-            // $uploadDir = "/opt/lampp/htdocs/CODERUSH/";   
+        if (isset($_FILES['studentphoto']) && $_FILES['studentphoto']['error'] == 0 && !empty($_FILES['studentphoto'])) { 
             $file_name = preg_replace("/[^a-zA-Z0-9\._-]/", "_", $_FILES['studentphoto']['name']);;
             $file_tmp = $_FILES['studentphoto']['tmp_name'];
 
@@ -108,8 +107,6 @@ if (isset($_POST) && $_POST['valid'] == 'v') {
                     $sql = "SELECT * FROM `tab_userprof` WHERE `user_id` = $sid;";
 
                     $res = $conn->query($sql)->fetchAll(PDO::FETCH_ASSOC)[0];
-
-                    session_unset();
                 
                     foreach ($res as $key => $value) {
                         $_SESSION[$key] = $value;

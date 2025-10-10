@@ -40,7 +40,6 @@ if (isset($_POST) && $_POST['valid'] == 'v') {
         // print_r($_FILES); die;
 
         if (isset($_FILES['studentphoto']) && $_FILES['studentphoto']['error'] == 0 && !empty($_FILES['studentphoto'])) {
-            // $uploadDir = "/opt/lampp/htdocs/CODERUSH/";   
             $file_name = preg_replace("/[^a-zA-Z0-9\._-]/", "_", $_FILES['studentphoto']['name']);;
             $file_tmp = $_FILES['studentphoto']['tmp_name'];
 

@@ -244,7 +244,7 @@ if (!isset($_SESSION['user_type'])) {
                       <div class="dot-indicator bg-success"></div>
                     </div>
                     <div class="text-wrapper">
-                      <p class="profile-name"><?php echo $_SESSION['client']; ?></p>
+                      <p class="profile-name"><?php echo $_SESSION['client'] ?? $_SESSION['name']; ?> ?></p>
                       <p class="designation">User Id :<?php echo $_SESSION['user_id']; ?></p>
 
                     </div>

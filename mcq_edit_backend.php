@@ -29,7 +29,6 @@ if (isset($_REQUEST['Q_id']) && isset($_SESSION['user_type']) && ($_SESSION['use
         $put_date = date("d/m/Y");
         $nameF = "";
         if (isset($_FILES['photo']) && $_FILES['photo']['error'] === 0) {
-            $uploadDir = "/opt/lampp/htdocs/CODERUSH/";
 
             if (!is_dir($uploadDir)) {
                 mkdir($uploadDir, 0777, true);

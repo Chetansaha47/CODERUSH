@@ -30,7 +30,7 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] != 'admin' && $_SESS
 					$_SESSION['user_type'] = $_SESSION['user_type'] = $res['user_type'];
 				}
 				//echo $_SESSION['user_id'];
-				//echo $_SESSION['client'];
+				// echo $_SESSION['client'] ?? $_SESSION['name'];
 				//echo "<script type='text/javascript'>alert($_SESSION[user_id]);</script>";
 				echo "<script>window.location.href='container.php'</script>";
 			}

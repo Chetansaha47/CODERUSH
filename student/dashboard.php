@@ -118,7 +118,7 @@ if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SE
                   <div class="dropdown-menu dropdown-menu-right navbar-dropdown" aria-labelledby="UserDropdown">
                     <div class="dropdown-header text-center">
                       <img class="img-md rounded-circle" src=<?php echo $image ?> alt="Profile image">
-                      <p class="mb-1 mt-3 font-weight-semibold"><?php echo $_SESSION['client'] ?></p>
+                      <p class="mb-1 mt-3 font-weight-semibold"><?php echo $_SESSION['client'] ?? $_SESSION['name']; ?></p>
                       <p class="font-weight-light text-muted mb-0"><?php echo $_SESSION['email'] ?></p>
                     </div>
                     <a class="dropdown-item" href="<?= $_SESSION['base_url']; ?>student/editprofile_dash.php">My Profile<i
