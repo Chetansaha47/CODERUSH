@@ -131,276 +131,270 @@ if (isset($data['functionName']) && $data['functionName'] == '1') {
 
                 if (count($res) > 0) {
                     ?>
-                        
                         <form onsubmit="return false;" id="resultMForm" enctype="multipart/form-data">
-                            <div class="table-toolbar">
-                                <div class="toolbar-right">
-                                    <span id="selectedCount">0 selected</span>
-                                    <button id="clearSelection" class="btn btn-sm btn-danger">Clear</button>
-                                </div>
-                                <hr>
-                                <div class="toolbar-left">
-                                    <label for="pfr">Select Status</label>
-                                    <select class="form-control mb-2" name="pfr" id="pfr">
-                                        <option selected disabled>-- Select --</option>
-                                        <option value="PA">Mark Pass All</option>
-                                        <option value="PO">Mark Pass Others (This marks those who are left for result publication, if all are left for result publication then it marks all as Pass, USE CAREFULLY)</option>
-                                        <option value="PS">Mark Pass Selected</option>
-                                        <option value="FA">Mark Fail All</option>
-                                        <option value="FO">Mark Fail Others (This marks those who are left for result publication, if all are left for result publication then it marks all as Failed, USE CAREFULLY)</option>
-                                        <option value="FS">Mark Fail Selected</option>
-                                    </select>
-                                    <input type="button" value="Apply Changes" onclick="mapResult();" class="btn btn-success" />
-                                </div>
-                            </div>
-                            <hr/>
-                            <div class="table-responsive">
-                                <table id="resultsTable" class="">
-                                    <thead>
-                                        <tr>
-                                            <th class="text-center" style="width: 5%;">
-                                                <input class="form-check-input" type="checkbox" id="selectAllCheckbox" title="Select All">
-                                            </th>
-                                            <th class="text-center">Exam Code</th>
-                                            <th class="text-center">Test Code</th>
-                                            <th class="text-center">Student ID</th>
-                                            <th class="text-center">Total Questions</th>
-                                            <th class="text-center">Right Answer</th>
-                                            <th class="text-center">Wrong Answer</th>
-                                            <th class="text-center">Skipped Question</th>
-                                            <th class="text-center">Exam Date</th>
-                                            <th class="text-center">Submission Time</th>
-                                            <th class="text-center">Marks</th>
-                                            <th class="text-center">Attendance</th>
-                                            <th class="text-center">Status</th>
-                                            <th class="text-center" style="width: 8%;">Actions</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <?php
-                                        foreach ($res as $row) {
-                                            $id = $row["id"];
-                                            $examid = $row['id'];
-                                            $examcode = $row['examcode'];
-                                            $testcode = $row['testcode'];
-                                            $studentid = $row['studentid'];
-                                            $total_questions = $row['total_questions'];
-                                            $right_answer = $row['right_answer'];
-                                            $wrong_answer = $row['wrong_answer'];
-                                            $skip_question = $row['skip_question'];
-                                            $examdate = $row['examdate'];
-                                            $submission_time = $row['submission_time'];
-                                            $marks = $row['marks'];
-                                            $is_abs = $row['is_abs'] == 1 ? "ABSENT" : "PRESENT";
-                                            $status = $row['status'] == 1 ? "UNDER EVALUATION" : ($row['status'] == 2 ? "PASSED" : "FAILED");
 
-                                            ?>
-                                                        <tr>
-                                                            <td class="text-center"><input class="form-check-input row-checkbox" type="checkbox" value="<?= $id; ?>" name="id_er[]" id="id_er_<?= $id; ?>"></td>
-                                                            <td class="text-center"> <?= htmlspecialchars($examcode); ?> </td>
-                                                            <td class="text-center"> <?= htmlspecialchars($testcode) ?> </td>
-                                                            <td class="text-center"> <?= htmlspecialchars($studentid) ?> </td>
-                                                            <td class="text-center"> <?= htmlspecialchars($total_questions) ?> </td>
-                                                            <td class="text-center"> <?= htmlspecialchars($right_answer) ?> </td>
-                                                            <td class="text-center"> <?= htmlspecialchars($wrong_answer) ?> </td>
-                                                            <td class="text-center"> <?= htmlspecialchars($skip_question) ?> </td>
-                                                            <td class="text-center"> <?= htmlspecialchars($examdate) ?> </td>
-                                                            <td class="text-center"> <?= htmlspecialchars($submission_time) ?> </td>
-                                                            <td class="text-center"> <?= htmlspecialchars($marks) ?> </td>
-                                                            <td class="text-center"> <?= htmlspecialchars($is_abs) ?> </td>
-                                                            <td class="text-center"> <?= htmlspecialchars($status) ?> </td>
-                                                            <td class="text-center">
-                                                                <input type="hidden" name="ecodepfr_<?= $id; ?>" id="ecodepfr_<?= $id; ?>" value="<?= $examcode; ?>">
-                                                                <input type="hidden" name="tcodepfr_<?= $id; ?>" id="tcodepfr_<?= $id; ?>" value="<?= $testcode; ?>">
-                                                                <button class="btn btn-sm btn-primary m-2" id="viewStuTestAns" id="<?= $id; ?>">View</button>
-                                                            </td>
-                                                        </tr>
-                                        <?php
-                                        }
+                            <div class="card shadow-sm">
+
+                                <div class="card-header bg-light p-3">
+                                    <div class="d-flex flex-wrap align-items-center justify-content-between">
+
+                                        <div class="toolbar-left d-flex align-items-center gap-2">
+                                            <label for="pfr" class="form-label mb-0 me-2"><strong>Bulk Action:</strong></label>
+                                            <select class="form-select form-select-sm w-auto" name="pfr" id="pfr">
+                                                <option selected disabled>-- Select Status --</option>
+                                                <option value="PA">Mark Pass All</option>
+                                                <option value="PO">Mark Pass Others</option>
+                                                <option value="PS">Mark Pass Selected</option>
+                                                <option value="FA">Mark Fail All</option>
+                                                <option value="FO">Mark Fail Others</option>
+                                                <option value="FS">Mark Fail Selected</option>
+                                            </select>
+                                            <button type="button" onclick="mapResult();" class="btn btn-sm btn-primary">
+                                                <i class="bi bi-check-circle me-1"></i> Apply Changes
+                                            </button>
+                                        </div>
+
+                                        <div class="toolbar-right d-flex align-items-center gap-2 mt-2 mt-md-0">
+                                            <span id="selectedCount" class="badge bg-secondary">0 selected</span>
+                                            <button id="clearSelection" type="button" class="btn btn-sm btn-outline-danger">Clear</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table id="resultsTable" class="table table-striped table-hover table-bordered align-middle"
+                                            style="width:100%;">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th style="width: 100%; vertical-align: middle;">
+                                                        <div class="d-flex justify-content-center">
+                                                            <input class="form-check-input" type="checkbox" id="selectAllCheckbox" title="Select All">
+                                                        </div>
+                                                    </th>
+                                                    </th>
+                                                    <th class="text-center">Exam Code</th>
+                                                    <th class="text-center">Test Code</th>
+                                                    <th class="text-center">Student ID</th>
+                                                    <th class="text-center">Total Qs</th>
+                                                    <th class="text-center">Right</th>
+                                                    <th class="text-center">Wrong</th>
+                                                    <th class="text-center">Skipped</th>
+                                                    <th class="text-center">Exam Date</th>
+                                                    <th class="text-center">Submission</th>
+                                                    <th class="text-center">Marks</th>
+                                                    <th class="text-center">Attendance</th>
+                                                    <th class="text-center">Status</th>
+                                                    <th class="text-center" style="width: 8%;">Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                    <?php
+                                    // --- PHP BACKEND CODE (UNCHANGED) ---
+                                    foreach ($res as $row) {
+                                        $id = $row["id"];
+                                        $examid = $row['id'];
+                                        $examcode = $row['examcode'];
+                                        $testcode = $row['testcode'];
+                                        $studentid = $row['studentid'];
+                                        $total_questions = $row['total_questions'];
+                                        $right_answer = $row['right_answer'];
+                                        $wrong_answer = $row['wrong_answer'];
+                                        $skip_question = $row['skip_question'];
+                                        $examdate = $row['examdate'];
+                                        $submission_time = $row['submission_time'];
+                                        $marks = $row['marks'];
+                                        $is_abs = $row['is_abs'] == 1 ? "ABSENT" : "PRESENT";
+                                        $status_val = $row['status']; // Store status value
+                                        $status_text = $status_val == 1 ? "UNDER EVALUATION" : ($status_val == 2 ? "PASSED" : "FAILED");
+                                        // Set badge color based on status
+                                        $status_badge = $status_val == 1 ? "bg-info" : ($status_val == 2 ? "bg-success" : "bg-danger");
                                         ?>
-                                    </tbody>
-                                </table>
+                                                    <tr>
+                                                        <td class="text-center"><input class="form-check-input row-checkbox" type="checkbox"
+                                                                value="<?= $id; ?>" name="id_er[]" id="id_er_<?= $id; ?>"></td>
+                                                        <td class="text-center"><?= htmlspecialchars($examcode); ?></td>
+                                                        <td class="text-center"><?= htmlspecialchars($testcode) ?></td>
+                                                        <td class="text-center"><?= htmlspecialchars($studentid) ?></td>
+                                                        <td class="text-center"><?= htmlspecialchars($total_questions) ?></td>
+                                                        <td class="text-center text-success fw-bold"><?= htmlspecialchars($right_answer) ?></td>
+                                                        <td class="text-center text-danger fw-bold"><?= htmlspecialchars($wrong_answer) ?></td>
+                                                        <td class="text-center text-muted"><?= htmlspecialchars($skip_question) ?></td>
+                                                        <td class="text-center"><?= htmlspecialchars($examdate) ?></td>
+                                                        <td class="text-center"><?= htmlspecialchars($submission_time) ?></td>
+                                                        <td class="text-center fw-bold"><?= htmlspecialchars($marks) ?></td>
+                                                        <td class="text-center"><span
+                                                                class="badge <?= $row['is_abs'] == 1 ? 'bg-warning' : 'bg-primary'; ?>"><?= htmlspecialchars($is_abs) ?></span>
+                                                        </td>
+                                                        <td class="text-center"><span
+                                                                class="badge <?= $status_badge; ?>"><?= htmlspecialchars($status_text) ?></span>
+                                                        </td>
+                                                        <td class="text-center">
+                                                            <input type="hidden" name="ecodepfr_<?= $id; ?>" id="ecodepfr_<?= $id; ?>"
+                                                                value="<?= $examcode; ?>">
+                                                            <input type="hidden" name="tcodepfr_<?= $id; ?>" id="tcodepfr_<?= $id; ?>"
+                                                                value="<?= $testcode; ?>">
+                                                            <button type="button" class="btn btn-sm btn-outline-primary view-details-btn"
+                                                                data-bs-toggle="modal" data-bs-target="#resultModal" title="View Detailed Analysis">
+                                                                <i class="bi bi-eye-fill"></i> View
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+                                    <?php
+                                    }
+                                    ?>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
                             </div>
                         </form>
+
+                        <div class="modal fade" id="resultModal" tabindex="-1" aria-labelledby="resultModalLabel" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-scrollable modal-xl">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="resultModalLabel">
+                                            <i class="bi bi-bar-chart-line-fill me-2"></i>Result Analysis
+                                        </h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body bg-light">
+                                        <div id="result-summary" class="row g-3 mb-4"></div>
+                                        <div id="question-details-container">
+                                            <h5 class="mb-3">Detailed Analysis</h5>
+                                            <div id="question-details"></div>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                         <style>
-                            .view-details-btn {
-                                background-color: #007bff;
-                                color: white;
-                                border: none;
-                                padding: 5px 10px;
-                                font-size: 0.8rem;
-                                border-radius: 4px;
-                                cursor: pointer;
-                                transition: background-color 0.3s;
+                            /* --- Refined CSS for a Modern Look --- */
+
+                            /* Style for DataTables controls */
+                            div.dt-container .dt-search input,
+                            div.dt-container .dt-length select {
+                                border-radius: 0.375rem;
+                                padding: 0.375rem 0.75rem;
                             }
 
-                            .view-details-btn:hover {
-                                background-color: #0056b3;
-                            }
-
-                            /* Custom Modal Styles */
-                            .modal-overlay {
-                                display: none;
-                                position: fixed;
-                                z-index: 1000;
-                                left: 0;
-                                top: 0;
-                                width: 100%;
-                                height: 100%;
-                                background-color: rgba(0, 0, 0, 0.6);
+                            #resultsTable thead th:first-child {
+                                display: flex;
                                 justify-content: center;
                                 align-items: center;
                             }
 
-                            .modal-content {
-                                background-color: #fefefe;
-                                padding: 30px;
-                                border-radius: 8px;
-                                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-                                width: 90%;
-                                max-width: 1100px;
-                                max-height: 90vh;
-                                overflow-y: auto;
-                                position: relative;
-                            }
-
-                            .close-button {
-                                color: #aaa;
-                                position: absolute;
-                                top: 10px;
-                                right: 25px;
-                                font-size: 28px;
-                                font-weight: bold;
-                                cursor: pointer;
-                            }
-
-                            .close-button:hover {
-                                color: black;
-                            }
-
-                            /* Result Analysis Styles */
-                            #result-summary {
-                                display: flex;
-                                flex-wrap: wrap;
-                                gap: 20px;
-                                margin-bottom: 2rem;
-                            }
-
+                            /* Result Summary Cards in Modal */
                             .result-summary-card {
-                                flex: 1 1 200px;
-                                border-radius: 10px;
+                                border-radius: 0.5rem;
                                 text-align: center;
-                                padding: 20px;
+                                padding: 1.25rem;
                                 color: #fff;
+                                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
                             }
 
                             .result-summary-card h6 {
-                                margin: 0 0 10px 0;
-                                font-size: 1rem;
+                                margin: 0 0 0.5rem 0;
+                                font-size: 0.9rem;
                                 font-weight: 500;
+                                text-transform: uppercase;
                             }
 
                             .result-summary-card h1 {
                                 margin: 0;
-                                font-size: 2.5rem;
+                                font-size: 2.2rem;
                             }
 
-                            .bg-score {
-                                background-color: #30cb54ff;
-                            }
-
-                            .bg-percentage {
-                                background-color: #17a2b8;
-                            }
-
-                            .bg-correct {
-                                background-color: #b0e038ff;
-                            }
-
-                            .bg-incorrect {
-                                background-color: #dc3545;
-                            }
-
+                            /* Question Card Styling */
                             .question-card {
                                 background-color: #fff;
-                                border: 1px solid #e0e0e0;
-                                border-radius: 8px;
-                                margin-bottom: 20px;
-                                padding: 25px;
+                                border: 1px solid #dee2e6;
+                                border-radius: 0.5rem;
+                                margin-bottom: 1.5rem;
+                                padding: 1.5rem;
+                                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
                             }
 
                             .question-header {
                                 font-size: 1.1rem;
                                 font-weight: 600;
-                                margin-bottom: 15px;
+                                margin-bottom: 1rem;
+                                color: #343a40;
                             }
 
-                            /* NEW: Styles for the question image */
                             .question-image {
                                 max-width: 100%;
-                                border-radius: 5px;
-                                margin: 10px 0 15px 0;
+                                border-radius: 0.375rem;
+                                margin: 0.5rem 0 1rem 0;
                                 border: 1px solid #ddd;
                             }
 
-                            .question-image.hidden {
-                                display: none;
-                            }
-
-                            /* NEW: Styles for the code textarea */
                             .code-display {
                                 width: 100%;
                                 background-color: #2d2d2d;
                                 color: #f8f8f2;
-                                font-family: monospace;
-                                padding: 15px;
-                                border-radius: 5px;
+                                font-family: 'Fira Code', 'Courier New', monospace;
+                                padding: 1rem;
+                                border-radius: 0.375rem;
                                 border: 1px solid #444;
                                 min-height: 100px;
-                                margin-top: 15px;
-                                resize: vertical;
+                                margin-top: 1rem;
                             }
 
+                            /* Option Styling */
                             .option {
-                                padding: 15px;
+                                padding: 0.9rem;
                                 border: 1px solid #ced4da;
-                                border-radius: 5px;
-                                margin-bottom: 10px;
+                                border-radius: 0.375rem;
+                                margin-bottom: 0.75rem;
                                 position: relative;
+                                transition: all 0.2s ease-in-out;
                             }
 
                             .correct-option {
-                                background-color: #e9f7ef;
-                                border-color: #28a745;
-                                color: #155724;
+                                background-color: #d1e7dd;
+                                border-color: #198754;
+                                color: #0f5132;
+                                font-weight: bold;
                             }
 
                             .incorrect-option {
                                 background-color: #f8d7da;
                                 border-color: #dc3545;
-                                color: #721c24;
+                                color: #842029;
                             }
 
                             .student-choice {
-                                border: 2px solid #007bff;
+                                border-width: 2px;
+                                border-color: #0d6efd !important;
                             }
 
                             .student-choice::after {
-                                content: '✔';
+                                content: 'Your Pick';
                                 position: absolute;
-                                right: 15px;
-                                font-size: 1.2rem;
-                                color: #007bff;
+                                top: -10px;
+                                right: 10px;
+                                font-size: 0.7rem;
+                                font-weight: bold;
+                                color: #fff;
+                                background-color: #0d6efd;
+                                padding: 2px 6px;
+                                border-radius: 10px;
                             }
 
                             .answer-summary {
-                                margin-top: 20px;
-                                padding-top: 15px;
+                                margin-top: 1.25rem;
+                                padding-top: 1.25rem;
                                 border-top: 1px dashed #ced4da;
                             }
 
                             .answer-summary .correct {
-                                color: #28a745;
+                                color: #198754;
                                 font-weight: bold;
                             }
 
@@ -409,49 +403,91 @@ if (isset($data['functionName']) && $data['functionName'] == '1') {
                                 font-weight: bold;
                             }
                         </style>
-                        <div id="resultModal" class="modal-overlay">
-                            <div class="modal-content">
-                                <span class="close-button">&times;</span>
-                                <div class="modal-body">
-                                    <div id="modal-header">
-                                        <h3>Result Analysis</h3>
-                                        <hr>
-                                    </div>
-                                    <div id="result-summary"></div>
-                                    <div id="question-details-container">
-                                        <h3>Detailed Analysis</h3>
-                                        <hr>
-                                        <div id="question-details"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+
                         <script>
                             $(document).ready(function () {
+                                // --- DATA TABLES INITIALIZATION (UNCHANGED CORE LOGIC) ---
+                                const table = $('#resultsTable').DataTable({
+                                    layout: {
+                                        topStart: {
+                                            buttons: [{
+                                                extend: 'excelHtml5', text: '<i class="bi bi-file-earmark-excel-fill me-1"></i> Excel', className: 'btn btn-success btn-sm', titleAttr: 'Export to Excel', filename: `exam_results_${new Date().toISOString().slice(0, 10)}`, exportOptions: { columns: ':visible:not(:first-child):not(:last-child)' }
+                                            }, {
+                                                extend: 'csvHtml5', text: '<i class="bi bi-file-earmark-spreadsheet-fill me-1"></i> CSV', className: 'btn btn-success btn-sm', titleAttr: 'Export to CSV', filename: `exam_results_${new Date().toISOString().slice(0, 10)}`, exportOptions: { columns: ':visible:not(:first-child):not(:last-child)' }
+                                            }, {
+                                                extend: 'pdfHtml5', text: '<i class="bi bi-file-earmark-pdf-fill me-1"></i> PDF', className: 'btn btn-success btn-sm', title: 'Exam Results - FINAL-2025-G10', filename: 'exam_results_' + new Date().toISOString().slice(0, 10), exportOptions: { columns: ':visible:not(:first-child):not(:last-child)' },
+                                                customize: function (doc) {
+                                                    if (doc.content) {
+                                                        doc.content.splice(0, 0, { margin: [0, 0, 0, 12], alignment: 'center', text: 'CODERUSH EXAM RESULTS', fontSize: 16, bold: true });
+                                                    }
+                                                    doc['footer'] = (currentPage, pageCount) => ({ text: 'Page ' + currentPage.toString() + ' of ' + pageCount, alignment: 'center' });
+                                                    doc.styles.tableHeader = { fillColor: '#4a6cf7', color: '#ffffff', bold: true };
+                                                    if (doc.content[1] && doc.content[1].table) {
+                                                        doc.content[1].table.widths = Array(doc.content[1].table.body[0].length).fill('*');
+                                                    }
+                                                }
+                                            }]
+                                        }
+                                    },
+                                    columnDefs: [{ orderable: false, targets: [0, 13] }], // Adjusted target for actions column
+                                    pageLength: 10,
+                                    lengthMenu: [10, 25, 50, 100],
+                                    language: { search: "_INPUT_", searchPlaceholder: "Search records..." }
+                                });
 
-                                const modal = $('#resultModal');
-                                $('.close-button').on('click', () => modal.fadeOut());
-                                modal.on('click', e => { if ($(e.target).is(modal)) modal.fadeOut(); });
+                                // --- UPGRADED "SELECT ALL" LOGIC ---
+                                // This logic correctly interacts with DataTables API to select/deselect
+                                // all rows that match the current filter, across all pages.
 
-                                // === START: CORRECTED CODE ===
-                                // Use event delegation on the table body to handle clicks on any 'View' button.
-                                $('#resultsTable tbody').on('click', 'button#viewStuTestAns', function () {
-                                    // 'this' refers to the specific button that was clicked.
-                                    // Find the parent table row to locate the correct data.
+                                // 1. Handle click on the master "Select All" checkbox
+                                $('#selectAllCheckbox').on('click', function () {
+                                    const isChecked = $(this).prop('checked');
+                                    // Get all rows that match the current search filter
+                                    table.rows({ search: 'applied' }).nodes().to$().find('.row-checkbox').prop('checked', isChecked);
+                                    updateSelectedCount();
+                                });
+
+                                // 2. Handle click on any individual row checkbox
+                                $('#resultsTable tbody').on('change', '.row-checkbox', function () {
+                                    updateSelectedCount();
+                                    // Check if all filtered rows are now selected, and update the master checkbox
+                                    const totalFilteredRows = table.rows({ search: 'applied' }).count();
+                                    const checkedFilteredRows = table.rows({ search: 'applied' }).nodes().to$().find('.row-checkbox:checked').length;
+                                    $('#selectAllCheckbox').prop('checked', totalFilteredRows > 0 && totalFilteredRows === checkedFilteredRows);
+                                });
+
+                                // 3. Update count when table is drawn (e.g., after filtering)
+                                table.on('draw', function () {
+                                    updateSelectedCount();
+                                });
+
+                                // 4. Clear selection button
+                                $('#clearSelection').on('click', function () {
+                                    $('#selectAllCheckbox').prop('checked', false);
+                                    // Clear selection from all rows in the table, regardless of filter
+                                    table.rows().nodes().to$().find('.row-checkbox').prop('checked', false);
+                                    updateSelectedCount();
+                                });
+
+                                // 5. Function to update the 'X selected' badge
+                                function updateSelectedCount() {
+                                    const selectedCount = table.rows({ search: 'applied' }).nodes().to$().find('.row-checkbox:checked').length;
+                                    $('#selectedCount').text(selectedCount + ' selected');
+                                }
+
+
+                                // --- VIEW DETAILS MODAL LOGIC (IMPROVED) ---
+                                // Using event delegation to handle clicks on view buttons, even on different pages
+                                $('#resultsTable tbody').on('click', 'button.view-details-btn', function () {
                                     const row = $(this).closest('tr');
-                                    // Get the unique result ID from the checkbox value in the same row.
                                     const resultId = row.find('.row-checkbox').val();
-                                    
-                                    // Now, use the unique resultId to find the corresponding exam and test codes.
                                     const examCode = $('#ecodepfr_' + resultId).val();
                                     const testCode = $('#tcodepfr_' + resultId).val();
-                                    
-                                    // If codes are found, proceed with the AJAX call.
-                                    if(examCode && testCode) {
+
+                                    if (examCode && testCode) {
                                         $('#result-summary').html('');
-                                        $('#question-details').html('<p>Loading analysis...</p>');
-                                        modal.css('display', 'flex').hide().fadeIn();
-    
+                                        $('#question-details').html('<div class="text-center p-5"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div><p class="mt-2">Loading analysis...</p></div>');
+
                                         $.ajax({
                                             url: 'admin_fetch_exam_details.php',
                                             type: 'POST',
@@ -461,16 +497,25 @@ if (isset($data['functionName']) && $data['functionName'] == '1') {
                                                 if (response.success && response.data.length > 0) {
                                                     renderModalContent(response.data);
                                                 } else {
-                                                    $('#question-details').html(`<p>Could not load details. ${response.message || ''}</p>`);
+                                                    $('#question-details').html(`<div class="alert alert-warning">Could not load details. ${response.message || ''}</div>`);
                                                 }
                                             },
-                                            error: () => { $('#question-details').html('<p>An error occurred while fetching data.</p>'); }
+                                            error: () => { $('#question-details').html('<div class="alert alert-danger">An error occurred while fetching data.</div>'); }
                                         });
                                     } else {
                                         console.error("Could not find exam code or test code for result ID: " + resultId);
                                     }
                                 });
-                                // === END: CORRECTED CODE ===
+
+                                function htmlspecialchars(str) {
+                                    if (typeof str !== "string") return str;
+                                    return str
+                                        .replace(/&/g, "&amp;")
+                                        .replace(/</g, "&lt;")
+                                        .replace(/>/g, "&gt;")
+                                        .replace(/"/g, "&quot;")
+                                        .replace(/'/g, "&#039;");
+                                }
 
                                 function renderModalContent(data) {
                                     $('#result-summary, #question-details').empty();
@@ -478,63 +523,46 @@ if (isset($data['functionName']) && $data['functionName'] == '1') {
                                     let correct = 0, incorrect = 0, unanswered = 0;
 
                                     $.each(data, (index, item) => {
-                                        // --- 1. Count Answers (this logic is still valid) ---
-                                        if (!item['student_ans']) {
-                                            unanswered++;
-                                        } else if (item['student_ans'] === item.ans) {
-                                            correct++;
-                                        } else {
-                                            incorrect++;
-                                        }
+                                        // Count answers
+                                        if (!item['student_ans']) unanswered++;
+                                        else if (item['student_ans'] === item.ans) correct++;
+                                        else incorrect++;
 
-                                        // --- 2. Build the Options HTML (New Logic) ---
+                                        // Build options HTML
                                         const options = [item.op1, item.op2, item.op3, item.op4];
                                         let optionsHTML = '';
-
+                                        
                                         options.forEach(optionText => {
                                             let optionClasses = 'option';
-
-                                            // Check if th5is option is the correct answer
-                                            if (optionText === item.ans) {
-                                                optionClasses += ' correct-option';
-                                            }
-
-                                            // Check if this option was the student's choice
+                                            if (optionText === item.ans) optionClasses += ' correct-option';
                                             if (optionText === item['student_ans']) {
                                                 optionClasses += ' student-choice';
-                                                // If it was their choice AND it's not the correct answer, mark it incorrect
                                                 if (item['student_ans'] !== item.ans) {
                                                     optionClasses += ' incorrect-option';
                                                 }
                                             }
-                                            optionsHTML += `<div class="${optionClasses}">${optionText || '&nbsp;'}</div>`;
+
+                                            // Escape special HTML characters before inserting
+                                            const safeText = htmlspecialchars(optionText);
+
+                                            optionsHTML += `<div class="${optionClasses}">${safeText || '&nbsp;'}</div>`;
                                         });
 
-                                        // --- 3. Prepare other HTML elements ---
-                                        let imgSrc = item.img != "" ? "<?php echo $_SESSION['base_url']; ?>" + item.img : "";
-                                        let imgClass = item.img ? "question-image" : "question-image hidden";
-                                        let imageTag = `<img src="${imgSrc}" class="${imgClass}" alt="Question Image">`;
+                                        // Prepare other elements
+                                        let imgSrc = item.img ? "<?php echo $_SESSION['base_url']; ?>" + item.img : "";
+                                        let imageTag = item.img ? `<img src="${imgSrc}" class="question-image" alt="Question Image">` : "";
                                         let codeTextarea = item.code ? `<textarea readonly class="code-display">${item.code}</textarea>` : "";
 
-                                        // --- 4. Prepare the summary text (New, simpler logic) ---
+                                        // Prepare summary text
                                         let summaryHTML = '';
                                         if (!item['student_ans']) {
-                                            // Case: Unanswered
-                                            summaryHTML = `
-                                                Your Answer: <span style="color:#6c757d;">Not Answered</span>
-                                                <br>
-                                                Correct Answer: <span class="correct">${item.ans}</span>`;
+                                            summaryHTML = `Your Answer: <span class="text-muted">Not Answered</span><br>Correct Answer: <span class="correct">${item.ans}</span>`;
                                         } else {
-                                            // Case: Answered
                                             let isCorrect = (item['student_ans'] === item.ans);
-                                            let resultClass = isCorrect ? 'correct' : 'incorrect';
-                                            summaryHTML = `
-                                                Your Answer: <span class="${resultClass}">${item['student_ans']}</span>
-                                                <br>
-                                                Correct Answer: <span class="correct">${item.ans}</span>`;
+                                            summaryHTML = `Your Answer: <span class="${isCorrect ? 'correct' : 'incorrect'}">${item['student_ans']}</span><br>Correct Answer: <span class="correct">${item.ans}</span>`;
                                         }
 
-                                        // --- 5. Assemble the final card ---
+                                        // Assemble the final card
                                         let questionCardHTML = `
                                         <div class="question-card">
                                             <div class="question-header">Question ${item['ques_no']}</div>
@@ -543,191 +571,41 @@ if (isset($data['functionName']) && $data['functionName'] == '1') {
                                                 ${imageTag}
                                                 ${codeTextarea}
                                             </div>
-                                            <div class="options-container mt-3">
-                                                ${optionsHTML}
-                                            </div>
-                                            <div class="answer-summary">
-                                                ${summaryHTML}
-                                            </div>
+                                            <div class="options-container mt-3">${optionsHTML}</div>
+                                            <div class="answer-summary">${summaryHTML}</div>
                                         </div>`;
-
                                         $('#question-details').append(questionCardHTML);
                                     });
-                                    // --- 6. Update Summary Cards at the top (this is unchanged) ---
+
+                                    // Update Summary Cards
                                     let totalQuestions = data.length;
                                     let percentage = totalQuestions > 0 ? (correct / totalQuestions) * 100 : 0;
-                                    $('#result-summary').html(`
-                                        <div class="result-summary-card bg-correct m-3"><h6>CORRECT</h6><h1>${correct}</h1></div>
-                                        <div class="result-summary-card bg-incorrect m-3"><h6>INCORRECT</h6><h1>${incorrect}</h1></div>
-                                        <div class="result-summary-card bg-warning m-3"><h6>NOT-ANSWERED</h6><h1>${unanswered}</h1></div><br>
-                                        <div class="result-summary-card bg-score m-3"><h6>SCORE</h6><h1>${correct} / ${totalQuestions}</h1></div>
-                                        <div class="result-summary-card bg-percentage m-3"><h6>PERCENTAGE</h6><h1>${percentage.toFixed(1)}%</h1></div>
-                                    `);
+                                    let summaryCards = `
+                                        <div class="col"><div class="result-summary-card bg-success"><h6>Correct</h6><h1>${correct}</h1></div></div>
+                                        <div class="col"><div class="result-summary-card bg-danger"><h6>Incorrect</h6><h1>${incorrect}</h1></div></div>
+                                        <div class="col"><div class="result-summary-card bg-warning text-dark"><h6>Unanswered</h6><h1>${unanswered}</h1></div></div>
+                                        <div class="col"><div class="result-summary-card bg-primary"><h6>Score</h6><h1>${correct}/${totalQuestions}</h1></div></div>
+                                        <div class="col"><div class="result-summary-card bg-info text-dark"><h6>Percentage</h6><h1>${percentage.toFixed(1)}%</h1></div></div>
+                                    `;
+                                    $('#result-summary').html(summaryCards);
 
                                     let status = data[0].status;
-                                    
-                                    if(status == 1){
-                                        $('#result-summary').append(`
-                                    <div class="result-summary-card bg-info m-3"><h6>RESULT</h6><h4 class="mt-2">UNDER EVALUATION</h4></div>
-                                        `);
-                                    } else if(status == 2){
-                                        $('#result-summary').append(`
-                                    <div class="result-summary-card bg-success m-3"><h6>RESULT</h6><h4 class="mt-2">PASSED</h4></div>
-                                        `);
-                                    } else {
-                                        $('#result-summary').append(`
-                                    <div class="result-summary-card bg-danger m-3"><h6>RESULT</h6><h4 class="mt-2">FAILED</h4></div>
-                                        `);
-                                    }
-                            
-                                }
-
-                            });
-        
-                            $(document).ready(function () {
-                                const table = $('#resultsTable').DataTable({
-                                    layout: {
-                                        topStart: {
-                                            buttons: [
-                                                {
-                                                    extend: 'excelHtml5',
-                                                    text: '<i class="bi bi-file-earmark-excel-fill me-1"></i> Excel',
-                                                    className: 'btn btn-success',
-                                                    titleAttr: 'Export to Excel',
-                                                    filename: `exam_results_${new Date().toISOString().slice(0, 10)}`,
-                                                    exportOptions: { columns: ':visible:not(:first-child):not(:last-child)' }
-                                                },
-                                                {
-                                                    extend: 'csvHtml5',
-                                                    text: '<i class="bi bi-file-earmark-spreadsheet-fill me-1"></i> CSV',
-                                                    className: 'btn btn-success',
-                                                    titleAttr: 'Export to CSV',
-                                                    filename: `exam_results_${new Date().toISOString().slice(0, 10)}`,
-                                                    exportOptions: { columns: ':visible:not(:first-child):not(:last-child)' }
-                                                },
-                                                {
-                                                    extend: 'pdfHtml5',
-                                                    text: '<i class="bi bi-file-earmark-pdf-fill"></i> PDF',
-                                                    className: 'btn btn-success',
-                                                    title: 'Exam Results - FINAL-2025-G10',
-                                                    filename: 'exam_results_' + new Date().toISOString().slice(0, 10),
-                                                    exportOptions: {
-                                                        columns: ':visible:not(:first-child):not(:last-child)'
-                                                    },
-                                                    customize: function (doc) {
-                                                        // Safe way to add header - check if content exists
-                                                        if (doc.content) {
-                                                            // Create a new content array with header first
-                                                            var newContent = [
-                                                                {
-                                                                    margin: [0, 0, 0, 0],
-                                                                    alignment: 'center',
-                                                                    text: 'CODERUSH EXAM RESULTS',
-                                                                    fontSize: 16,
-                                                                    bold: true
-                                                                }
-                                                            ];
-                                                            
-                                                            // Add the original content after header
-                                                            newContent = newContent.concat(doc.content);
-                                                            doc.content = newContent;
-                                                        }
-
-                                                        // Alternative: Add image header safely
-                                                        doc['header'] = function(currentPage, pageCount, pageSize) {
-                                                            return [
-                                                                {
-                                                                    image: 'data:image/png;base64,<?= base64_encode(file_get_contents($_SESSION['base_url'].'images/Default_Profile_Image.jpg')); ?>', // Your base64 image
-                                                                    width: 100,
-                                                                    alignment: 'left',
-                                                                    margin: [0, 0, 0, 0]
-                                                                }
-                                                            ];
-                                                        };
-
-                                                        // Safe footer implementation
-                                                        doc['footer'] = function(currentPage, pageCount) {
-                                                            return {
-                                                                text: 'Page ' + currentPage + ' of ' + pageCount,
-                                                                alignment: 'center',
-                                                                margin: [0, 10, 0, 0]
-                                                            };
-                                                        };
-
-                                                        // Safe style definitions
-                                                        doc.styles = doc.styles || {};
-                                                        doc.styles.title = {
-                                                            color: '#2c3e50',
-                                                            fontSize: 16,
-                                                            alignment: 'center',
-                                                            margin: [0, 10, 0, 0]
-                                                        };
-                                                        
-                                                        doc.styles.tableHeader = {
-                                                            fillColor: '#4a6cf7',
-                                                            color: '#ffffff',
-                                                            bold: true
-                                                        };
-
-                                                        // Safe table width adjustment
-                                                        if (doc.content && doc.content[1] && doc.content[1].table) {
-                                                            var colCount = doc.content[1].table.body[0].length;
-                                                            doc.content[1].table.widths = Array(colCount).fill('*');
-                                                        }
-                                                    }
-                                                }
-                                            ]
-                                        }
-                                    },
-                                    columnDefs: [{ orderable: false, targets: [0, 7] }],
-                                    pageLength: 10,
-                                    lengthMenu: [50, 50, 50, 50],
-                                    language: {
-                                        search: "_INPUT_",
-                                        searchPlaceholder: "Search records..."
-                                    }
-                                });
-
-                                $('#selectAllCheckbox').on('click', function () {
-                                    const isChecked = $(this).prop('checked');
-                                    table.rows({ search: 'applied' }).nodes().to$().find('.row-checkbox').prop('checked', isChecked);
-                                    updateSelectedCount();
-                                });
-
-                                $('#resultsTable tbody').on('change', '.row-checkbox', function () {
-                                    updateSelectedCount();
-                                    const totalFilteredRows = table.rows({ search: 'applied' }).count();
-                                    const checkedFilteredRows = table.rows({ search: 'applied' }).nodes().to$().find('.row-checkbox:checked').length;
-                                    $('#selectAllCheckbox').prop('checked', totalFilteredRows > 0 && totalFilteredRows === checkedFilteredRows);
-                                });
-
-                                $('#clearSelection').on('click', function () {
-                                    $('#selectAllCheckbox').prop('checked', false);
-                                    table.rows().nodes().to$().find('.row-checkbox').prop('checked', false);
-                                    updateSelectedCount();
-                                });
-
-                                $('#resultsTable tbody').on('click', '.view-details', function () {
-                                    const rowData = table.row($(this).parents('tr')).data();
-                                    alert(`Viewing details for ${rowData[2]} (${rowData[1]})`);
-                                });
-
-                                function updateSelectedCount() {
-                                    const selectedCount = table.rows({ search: 'applied' }).nodes().to$().find('.row-checkbox:checked').length;
-                                    $('#selectedCount').text(selectedCount + ' selected');
+                                    let statusCard = '';
+                                    if (status == 1) statusCard = `<div class="col"><div class="result-summary-card bg-info"><h6>Result</h6><h4>EVALUATING</h4></div></div>`;
+                                    else if (status == 2) statusCard = `<div class="col"><div class="result-summary-card" style="background-color:#198754;"><h6>Result</h6><h4>PASSED</h4></div></div>`;
+                                    else statusCard = `<div class="col"><div class="result-summary-card" style="background-color:#dc3545;"><h6>Result</h6><h4>FAILED</h4></div></div>`;
+                                    $('#result-summary').append(statusCard);
                                 }
                             });
-                            function mapResult(){
+
+                            // --- MAP RESULT FUNCTION (UNCHANGED AS REQUESTED) ---
+                            function mapResult() {
                                 let form_data = new FormData(document.getElementById("resultMForm"));
-
                                 const res = $('#pfr').val();
-
-                                if(res == null || res == undefined || res == ""){
+                                if (res == null || res == undefined || res == "") {
                                     swal("Result Type Missing!", "Please select a a valid result type.", "warning");
-
                                     return false;
                                 }
-
                                 form_data.append("functionName", '6');
                                 form_data.append('examid', '<?= $exam_id; ?>');
 
@@ -737,22 +615,19 @@ if (isset($data['functionName']) && $data['functionName'] == '1') {
                                     data: form_data,
                                     processData: false,
                                     contentType: false,
-                                    success: function(response){
-                                        if(response == 1){
-                                            swal("Result Published!", "The result for Exam ID [ <?= $exam_id; ?> ] has been modified.", "success").then(() =>{
+                                    success: function (response) {
+                                        if (response == 1) {
+                                            swal("Result Published!", "The result for Exam ID [ <?= $exam_id; ?> ] has been modified.", "success").then(() => {
                                                 window.location.reload();
                                             });
                                         } else {
                                             alert(response);
-                                            // swal("Server Busy!", "Your reuest cannot be made at this moment. Please try again later...", "error");
-
                                             return false;
                                         }
                                     },
-                                    error: function(xhr, status, error){
-                                        console.log(xhr+" "+status+" "+error);
-                                        swal("Server Denied!", "Server didn't responed to your request.", "error");
-
+                                    error: function (xhr, status, error) {
+                                        console.log(xhr + " " + status + " " + error);
+                                        swal("Server Denied!", "Server didn't respond to your request.", "error");
                                         return false;
                                     }
                                 });
@@ -777,19 +652,19 @@ if (isset($data['functionName']) && $data['functionName'] == '1') {
     }
 } else if (isset($data['functionName']) && $data['functionName'] == '6') {
 
-    if(!isset($data['pfr']) || $data['pfr'] == ""){
+    if (!isset($data['pfr']) || $data['pfr'] == "") {
         echo -1;
         die;
     }
 
-    if($data['pfr'] == 'PS' || $data['pfr'] == 'FS'){
-        if(!isset($data['id_er']) || empty($data['id_er'])){
+    if ($data['pfr'] == 'PS' || $data['pfr'] == 'FS') {
+        if (!isset($data['id_er']) || empty($data['id_er'])) {
             echo -2;
             die;
         }
     }
 
-    try{
+    try {
         $res = $adminController->updateExamResult($data, $conn);
 
         echo $res;

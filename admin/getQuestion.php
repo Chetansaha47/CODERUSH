@@ -40,13 +40,54 @@ if (!isset($_SESSION['u_type'])) {
 
             <!-- Results Table -->
 
-            <!-- DataTables CSS -->
-            <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
-
-            <!-- DataTables JS -->
-            <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
-
             <style>
+                /* --- Improved Table Design --- */
+                .table-info {
+                    width: 100%;
+                    border-collapse: collapse;
+                    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+                    background-color: #fff;
+                }
+
+                .table-info thead tr {
+                    background-color: #343a40;
+                    /* Dark header */
+                    color: #ffffff;
+                    text-align: center;
+                    font-weight: bold;
+                }
+
+                .table-info th,
+                .table-info td {
+                    padding: 12px 15px;
+                    border: 1px solid #e0e0e0;
+                    font-size: 14px;
+                    vertical-align: middle;
+                    /* Center content vertically */
+                }
+
+                .table-info tbody tr {
+                    border-bottom: 1px solid #dddddd;
+                }
+
+                .table-info tbody tr:nth-of-type(even) {
+                    background-color: #f8f9fa;
+                    /* Light gray for even rows */
+                }
+
+                .table-info tbody tr:hover {
+                    background-color: #e9ecef;
+                    /* Hover effect */
+                }
+
+                /* --- Checkbox Styling --- */
+                input[type="checkbox"] {
+                    transform: scale(1.3);
+                    cursor: pointer;
+                }
+
+                /* --- Image Thumbnail --- */
                 .thumb {
                     width: 60px;
                     height: 60px;
@@ -60,10 +101,18 @@ if (!isset($_SESSION['u_type'])) {
 
                 .thumb:hover {
                     transform: scale(1.1);
-                    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
                 }
 
-                /* --- Modal Styling --- */
+                /* --- Save Button --- */
+                .btn-danger {
+                    padding: 10px 25px;
+                    border-radius: 5px;
+                    font-size: 16px;
+                    transition: all 0.3s;
+                }
+
+                /* --- Modal Styling (Unchanged) --- */
                 .modal {
                     display: none;
                     position: fixed;
@@ -114,15 +163,15 @@ if (!isset($_SESSION['u_type'])) {
                 }
             </style>
 
-            <div id="results" style="margin-top:20px;">
+            <div id="results">
                 <div class="card" style="border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,0.1);">
                     <div class="card-body">
                         <div class="table-responsive">
                             <form onsubmit="return false;" id="mapQuestionsTestForm" method="post" enctype="multipart/form-data">
-                                <table id="tab_record" class="table-info" style="width:100%; border-collapse:collapse;">
-                                    <thead style="background:#343a40; color:#fff; text-align:center;">
+                                <table id="tab_record-mq" class="table-info" style="width:100%;">
+                                    <thead>
                                         <tr>
-                                            <th scope="col">All<br><input type="checkbox" name="sample" id="select_all"></th>
+                                            <th scope="col">All<br><input type="checkbox" id="select_all"></th>
                                             <th scope="col">Type</th>
                                             <th scope="col">Question</th>
                                             <th scope="col">Code</th>
@@ -180,27 +229,53 @@ if (!isset($_SESSION['u_type'])) {
                 <img class="modal-content" id="modalImg">
             </div>
 
-            <!-- JS for DataTable and Checkbox -->
             <script>
+                // Initialize DataTable and get a reference to its API instance
+                const table = new DataTable('#tab_record-mq', {
+                    "columnDefs": [{
+                        "targets": [5], // Target the column with the hidden category ID
+                        "visible": false,
+                        "searchable": false
+                    }]
+                });
+
                 $(document).ready(function () {
-                    new DataTable('#tab_record');
 
-                    // Select All checkbox
-                    const selectAll = $('#select_all');
-                    const checkboxes = $('.checkbox');
+                    // --- ACCURATE SELECT ALL LOGIC FOR DATATABLES (ALL PAGES) ---
 
-                    selectAll.on('change', function () {
-                        checkboxes.prop('checked', this.checked);
+                    // Handle click on "Select all" checkbox in the header
+                    $('#select_all').on('change', function () {
+                        // Use the DataTables API to select all nodes (rows)
+                        const allCheckboxes = table.rows({ search: 'applied' }).nodes().to$().find('input[type="checkbox"].checkbox');
+                        // Set their 'checked' property to match the "Select all" checkbox
+                        allCheckboxes.prop('checked', this.checked);
                     });
 
-                    checkboxes.on('change', function () {
-                        selectAll.prop('checked', checkboxes.length === $('.checkbox:checked').length);
+                    // Handle click on individual checkboxes in the table body
+                    // We use event delegation on the tbody because rows are added/removed by DataTables
+                    $('#tab_record-mq tbody').on('change', 'input[type="checkbox"].checkbox', function () {
+                        // Get the total number of checkboxes in the entire table (respecting any active search filter)
+                        const totalCheckboxes = table.rows({ search: 'applied' }).nodes().length;
+                        // Get the total number of checkboxes that are currently checked
+                        const checkedCheckboxes = table.rows({ search: 'applied' }).nodes().to$().find('input[type="checkbox"].checkbox:checked').length;
+
+                        // If the number of checked boxes equals the total, check the "Select all" checkbox.
+                        // Otherwise, uncheck it.
+                        $('#select_all').prop('checked', totalCheckboxes > 0 && totalCheckboxes === checkedCheckboxes);
+                    });
+
+                    // When the table is redrawn (e.g., pagination, search), re-evaluate the "select all" checkbox state
+                    table.on('draw', function () {
+                        // Re-run the check logic after a draw
+                        const totalCheckboxes = table.rows({ search: 'applied' }).nodes().length;
+                        const checkedCheckboxes = table.rows({ search: 'applied' }).nodes().to$().find('input[type="checkbox"].checkbox:checked').length;
+                        $('#select_all').prop('checked', totalCheckboxes > 0 && totalCheckboxes === checkedCheckboxes);
                     });
                 });
 
+                // --- AJAX Function (Unchanged) ---
                 function mapQuestionsTest(formid) {
                     let form_data = new FormData(document.getElementById(formid));
-
                     form_data.append('submitrec', true);
 
                     $.ajax({
@@ -216,7 +291,6 @@ if (!isset($_SESSION['u_type'])) {
                                 })
                             } else {
                                 alert(response);
-                                // swal('Warning!', 'Something went wrong! Try again!', 'warning');
                                 return false;
                             }
                         },
@@ -227,11 +301,11 @@ if (!isset($_SESSION['u_type'])) {
                     });
                 }
 
-                // --- Modern Image Modal Logic ---
+                // --- Modern Image Modal Logic (Unchanged) ---
                 const modal = document.getElementById("imgModal");
                 const modalImg = document.getElementById("modalImg");
                 const closeModal = document.querySelector("#imgModal .close");
-                const tableBody = document.querySelector("#tab_record tbody");
+                const tableBody = document.querySelector("#tab_record-mq tbody");
 
                 // Event delegation for opening the modal
                 if (tableBody) {
@@ -243,7 +317,7 @@ if (!isset($_SESSION['u_type'])) {
                     });
                 }
 
-                // Close the modal
+                // Close the modal function
                 const closeTheModal = () => {
                     modal.style.display = "none";
                 }
@@ -257,37 +331,5 @@ if (!isset($_SESSION['u_type'])) {
                     }
                 }
             </script>
-
-            <style>
-                #tab_record th,
-                #tab_record td {
-                    padding: 10px;
-                    border: 1px solid #dee2e6;
-                    font-size: 14px;
-                }
-
-                #tab_record tr:nth-child(even) {
-                    background-color: #f9f9f9;
-                }
-
-                #tab_record tr:hover {
-                    background-color: #f1f1f1;
-                }
-
-                .btn-danger {
-                    padding: 8px 20px;
-                    border-radius: 5px;
-                    background-color: #dc3545;
-                    color: #fff;
-                    border: none;
-                    cursor: pointer;
-                    font-size: 14px;
-                    transition: all 0.3s;
-                }
-
-                .btn-danger:hover {
-                    background-color: #c82333;
-                }
-            </style>
 
 <?php } ?>
