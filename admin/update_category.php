@@ -1,12 +1,12 @@
 <?php
 session_start();
-if (!isset($_SESSION['u_type'])) {
+if (!isset($_SESSION['user_type'])) {
     header('Location: ' . $_SESSION['base_url'] . 'student/index.php');
     exit();
-} else if (isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "student") {
+} else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] != 'admin' && $_SESSION['user_type'] == "student") {
     header("Location: " . $_SESSION['base_url'] . "student/container.php");
     exit();
-} else if (isset($_SESSION['u_type']) &&  $_SESSION['u_type'] != 'admin' && $_SESSION['u_type'] == "teacher") {
+} else if (isset($_SESSION['user_type']) &&  $_SESSION['user_type'] != 'admin' && $_SESSION['user_type'] == "teacher") {
     header("Location: " . $_SESSION['base_url'] . "container.php");
     exit();
 } else {

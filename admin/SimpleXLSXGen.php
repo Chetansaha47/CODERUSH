@@ -1,5 +1,5 @@
 <?php session_start(['cookie_lifetime'=>10]);
-if((isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin') || !isset($_SESSION['u_type'])){
+if((isset($_SESSION['user_type']) && $_SESSION['user_type'] != 'admin') || !isset($_SESSION['user_type'])){
     header("location:../student/index.php");
 } else {
 /** @noinspection PhpMissingFieldTypeInspection */

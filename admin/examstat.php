@@ -1,6 +1,6 @@
 i<?php
     session_start();
-    if ((isset($_SESSION['u_type']) && $_SESSION['u_type'] != 'admin') || !isset($_SESSION['u_type'])) {
+    if ((isset($_SESSION['user_type']) && $_SESSION['user_type'] != 'admin') || !isset($_SESSION['user_type'])) {
         header("location:" .
             $_SESSION['base_url']
             . "student/index.php");

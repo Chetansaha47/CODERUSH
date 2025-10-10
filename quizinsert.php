@@ -199,6 +199,9 @@ $email = $_SESSION['email'];
             // --- UNCHANGED PHP LOGIC ---
             $STH = $conn->prepare("SELECT MAX(Q_ID) + 1 as 'ID' FROM tab_mcq where v_lock='v'");
             $exe = $STH->execute();
+
+            $_SESSION['Q_id'] = 1;
+            
             if ($result = $STH->fetch(PDO::FETCH_ASSOC)) {
               if (!empty($result['ID'])) {
                 $_SESSION['Q_id'] = $result['ID'];

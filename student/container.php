@@ -9,9 +9,9 @@ if (isset($_SESSION['examid']) && !empty($_SESSION['examid']) && isset($_SESSION
 if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'student') {
 	include 'dashboard.php';
 } else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 1) {
-  header("location:" . $_SESSION['base_url'] . "teacher/container.php");
+  header("location:" . $_SESSION['base_url'] . "container.php");
 } else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'teacher' && $_SESSION['view_f'] == 0) {
-  header("location:" . $_SESSION['base_url'] . "teacher/editprofile.php");
+  header("location:" . $_SESSION['base_url'] . "editprofile.php");
 } else if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == 'admin') {
   header("location:" . $_SESSION['base_url'] . "admin/container.php");
   exit();
